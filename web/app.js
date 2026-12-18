@@ -1105,6 +1105,165 @@ Item Level: 85
 
     $("btn-export-json").addEventListener("click", handleExportJson);
     $("btn-top-export").addEventListener("click", handleExportJson);
+
+    // Center view switcher: Deterministic (default) vs Optional AI Guide
+    document.querySelectorAll(".center-view-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const view = tab.dataset.centerView;
+        document.querySelectorAll(".center-view-tab").forEach((t) => {
+          const active = t.dataset.centerView === view;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        $("center-view-deterministic").classList.toggle("hidden", view !== "deterministic");
+        $("center-view-ai").classList.toggle("hidden", view !== "ai");
+      });
+    });
+
+    // AI Provider config
+    const LS_KEY = "poecraft_gemini_api_key";
+    const savedKey = window.localStorage.getItem(LS_KEY);
+    if (savedKey) {
+      $("ai-api-key").value = savedKey;
+      $("ai-remember-key").checked = true;
+    }
+
+    const syncAiProviderFields = () => {
+      const prov = $("ai-provider").value;
+      const isGemini = prov === "gemini";
+      $("ai-apikey-field").classList.toggle("hidden", !isGemini);
+      $("ai-remember-wrap").classList.toggle("hidden", !isGemini);
+      $("ai-ollama-url-field").classList.toggle("hidden", isGemini);
+      const modelInput = $("ai-model");
+      if (isGemini && (!modelInput.value.trim() || modelInput.value.trim() === "qwen3.5:4b")) {
+        modelInput.value = "gemini-2.5-flash";
+      } else if (!isGemini && (!modelInput.value.trim() || modelInput.value.trim() === "gemini-2.5-flash")) {
+        modelInput.value = "qwen3.5:4b";
+      }
+    };
+
+    $("ai-provider").addEventListener("change", syncAiProviderFields);
+    $("ai-remember-key").addEventListener("change", () => {
+      if ($("ai-remember-key").checked && $("ai-api-key").value.trim()) {
+        window.localStorage.setItem(LS_KEY, $("ai-api-key").value.trim());
+      } else {
+        window.localStorage.removeItem(LS_KEY);
+      }
+    });
+    $("ai-api-key").addEventListener("input", () => {
+      if ($("ai-remember-key").checked) {
+        const val = $("ai-api-key").value.trim();
+        if (val) window.localStorage.setItem(LS_KEY, val);
+        else window.localStorage.removeItem(LS_KEY);
+      }
+    });
+
+    const escapeHtml = (str) =>
+      String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const renderSimpleMarkdown = (md) => {
+      const escaped = escapeHtml(md || "");
+      const lines = escaped.split("\n");
+      const out = [];
+      let inUl = false;
+      const closeUl = () => {
+        if (inUl) {
+          out.push("</ul>");
+          inUl = false;
+        }
+      };
+      const inlineFmt = (txt) =>
+        txt
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+      lines.forEach((raw) => {
+        const line = raw.trim();
+        if (!line) {
+          closeUl();
+          return;
+        }
+        if (line.startsWith("### ")) {
+          closeUl();
+          out.push(`<h4>${inlineFmt(line.slice(4))}</h4>`);
+        } else if (line.startsWith("## ") || line.startsWith("# ")) {
+          closeUl();
+          out.push(`<h3>${inlineFmt(line.replace(/^#+\s+/, ""))}</h3>`);
+        } else if (/^[-*]\s+/.test(line)) {
+          if (!inUl) {
+            out.push("<ul>");
+            inUl = true;
+          }
+          out.push(`<li>${inlineFmt(line.replace(/^[-*]\s+/, ""))}</li>`);
+        } else {
+          closeUl();
+          out.push(`<p>${inlineFmt(line)}</p>`);
+        }
+      });
+      closeUl();
+      return out.join("");
+    };
+
+    $("btn-generate-ai").addEventListener("click", async () => {
+      const errBox = $("ai-error");
+      const loading = $("ai-loading");
+      const outCard = $("ai-output-card");
+      errBox.classList.add("hidden");
+      outCard.classList.add("hidden");
+
+      if (!state.currentItem) {
+        errBox.textContent = "Selecione uma base/afixos ou cole um item antes de gerar o guia com IA.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const provider = $("ai-provider").value;
+      const model = $("ai-model").value.trim();
+      const apiKey = $("ai-api-key").value.trim();
+      const ollamaUrl = $("ai-ollama-url").value.trim();
+
+      $("ai-loading-text").textContent =
+        provider === "gemini"
+          ? `Consultando Google AI Studio (${model || "gemini-2.5-flash"})...`
+          : `Consultando Ollama local (${model || "qwen3.5:4b"})...`;
+      loading.classList.remove("hidden");
+      $("btn-generate-ai").disabled = true;
+
+      try {
+        const targetIds = [
+          ...(state.currentItem.prefixes || []),
+          ...(state.currentItem.suffixes || []),
+        ]
+          .map((m) => m.id || m.group)
+          .filter(Boolean);
+
+        const res = await apiPost("/api/ai-guide", {
+          provider,
+          model,
+          api_key: provider === "gemini" ? apiKey : undefined,
+          ollama_url: provider === "ollama" ? ollamaUrl : undefined,
+          item_state: {
+            ...state.currentItem,
+            max_req_level: state.maxReqLevel,
+          },
+          target_mod_ids: targetIds,
+        });
+
+        $("ai-output-meta").textContent = `Provedor: ${res.provider === "gemini" ? "Google AI Studio" : "Ollama Local"} · Modelo: ${res.model} · Contexto real RePoE: ${res.prompt_chars} caracteres`;
+        $("ai-output-content").innerHTML = renderSimpleMarkdown(res.guide);
+        outCard.classList.remove("hidden");
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove("hidden");
+      } finally {
+        loading.classList.add("hidden");
+        $("btn-generate-ai").disabled = false;
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {

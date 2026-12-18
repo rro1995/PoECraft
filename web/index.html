@@ -62,7 +62,7 @@
         <div id="paste-status-pill" class="status-pill hidden"></div>
         <div class="strip-actions">
           <button id="btn-toggle-paste-box" class="btn-outline btn-sm hidden">Mostrar / Ocultar Texto</button>
-          <button id="btn-parse" class="btn-gradient">🔍 Analisar Item</button>
+          <button id="btn-parse" class="btn-gradient">🔍 Calcular (Sem IA)</button>
           <button id="btn-clear-paste" class="btn-outline">🗑 Limpar</button>
         </div>
       </div>
@@ -85,7 +85,7 @@
         </div>
         <div class="strip-actions">
           <span id="builder-limits-badge" class="status-pill info">Limites: 3P / 3S</span>
-          <button id="btn-plan-builder" class="btn-gradient">⚡ Atualizar Guia</button>
+          <button id="btn-plan-builder" class="btn-gradient">⚡ Calcular (Sem IA)</button>
           <button id="btn-reset-builder" class="btn-outline">↺ Resetar Mods</button>
         </div>
       </div>
@@ -143,36 +143,105 @@
         </div>
       </aside>
 
-      <!-- COLUMN 2: HERO CENTER — PASSO A PASSO PARA CRAFTAR -->
+      <!-- COLUMN 2: HERO CENTER — DETERMINÍSTICO (PADRÃO) + ABA SEPARADA DE IA OPCIONAL -->
       <section class="col-center">
         <div class="hero-plan-card">
-          <div class="hero-plan-header">
-            <h2>⚡ PASSO A PASSO PARA CRAFTAR ESTE ITEM</h2>
-            <div id="plan-method-tabs" class="method-tabs hidden"></div>
-            <div id="plan-strategy-pill" class="hero-strategy-pill">
-              Aguardando item ou modificadores selecionados...
-            </div>
-            <div id="plan-ilvl-banner" class="ilvl-banner hidden"></div>
-            <div id="plan-method-summary" class="method-summary hidden"></div>
+          <div class="center-view-tabs" role="tablist">
+            <button id="view-tab-det" class="center-view-tab active" data-center-view="deterministic" role="tab" aria-selected="true">
+              ⚡ Guia Determinístico (Sem IA)
+            </button>
+            <button id="view-tab-ai" class="center-view-tab" data-center-view="ai" role="tab" aria-selected="false">
+              ✨ Guia com IA (Opcional)
+            </button>
           </div>
 
-          <div id="plan-timeline" class="timeline-list">
-            <div class="empty-state hero-empty">
-              Cole qualquer item do PoE 1 acima (ou clique em <strong>Honour Nails</strong>, <strong>Gale Shard</strong>, <strong>Eternal Sword</strong> ou <strong>Quicksilver Flask</strong>) para gerar o guia determinístico passo a passo.
+          <!-- VIEW 1: DETERMINISTIC ENGINE (DEFAULT) -->
+          <div id="center-view-deterministic">
+            <div class="hero-plan-header">
+              <h2>⚡ PASSO A PASSO PARA CRAFTAR ESTE ITEM</h2>
+              <div id="plan-method-tabs" class="method-tabs hidden"></div>
+              <div id="plan-strategy-pill" class="hero-strategy-pill">
+                Aguardando item ou modificadores selecionados...
+              </div>
+              <div id="plan-ilvl-banner" class="ilvl-banner hidden"></div>
+              <div id="plan-method-summary" class="method-summary hidden"></div>
+            </div>
+
+            <div id="plan-timeline" class="timeline-list">
+              <div class="empty-state hero-empty">
+                Cole qualquer item do PoE 1 acima (ou clique em <strong>Honour Nails</strong>, <strong>Gale Shard</strong>, <strong>Eternal Sword</strong> ou <strong>Quicksilver Flask</strong>) para gerar o guia determinístico passo a passo.
+              </div>
+            </div>
+
+            <div id="avoid-methods-box" class="avoid-box hidden"></div>
+            <div id="mc-results-box" class="mc-box hidden"></div>
+            <div id="alternatives-box" class="alt-box hidden"></div>
+
+            <div class="hero-footer-actions">
+              <button id="btn-run-mc" class="btn-gradient btn-lg" disabled>
+                ⚙ Simular Craft Completo (Monte Carlo)
+              </button>
+              <button id="btn-toggle-alts" class="btn-outline btn-lg" disabled>
+                💡 Dicas Extras (Bench / Eldritch)
+              </button>
             </div>
           </div>
 
-          <div id="avoid-methods-box" class="avoid-box hidden"></div>
-          <div id="mc-results-box" class="mc-box hidden"></div>
-          <div id="alternatives-box" class="alt-box hidden"></div>
+          <!-- VIEW 2: OPTIONAL AI GUIDE (SEPARATED FROM DETERMINISTIC RESULT) -->
+          <div id="center-view-ai" class="hidden">
+            <div class="hero-plan-header">
+              <h2>✨ GUIA COM IA (OPCIONAL)</h2>
+              <div class="hero-strategy-pill">
+                Alimentado exclusivamente pelo pool filtrado do RePoE 3.30, restrições reais e custos calculados
+              </div>
+            </div>
 
-          <div class="hero-footer-actions">
-            <button id="btn-run-mc" class="btn-gradient btn-lg" disabled>
-              ⚙ Simular Craft Completo (Monte Carlo)
-            </button>
-            <button id="btn-toggle-alts" class="btn-outline btn-lg" disabled>
-              💡 Dicas Extras (Bench / Eldritch)
-            </button>
+            <div class="ai-config-card">
+              <div class="ai-form-grid">
+                <label class="field">
+                  <span>Provedor de IA</span>
+                  <select id="ai-provider">
+                    <option value="gemini">Google AI Studio (Gemini API)</option>
+                    <option value="ollama">Ollama Local</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Modelo (editável)</span>
+                  <input id="ai-model" type="text" value="gemini-2.5-flash" placeholder="ex: gemini-2.5-flash ou qwen3.5:4b" />
+                </label>
+
+                <label class="field" id="ai-apikey-field">
+                  <span>API Key (opcional se GEMINI_API_KEY estiver no ambiente)</span>
+                  <input id="ai-api-key" type="password" autocomplete="off" placeholder="Cole sua chave do Google AI Studio..." />
+                </label>
+
+                <label class="field hidden" id="ai-ollama-url-field">
+                  <span>URL do Ollama Local</span>
+                  <input id="ai-ollama-url" type="text" value="http://localhost:11434" placeholder="http://localhost:11434" />
+                </label>
+              </div>
+
+              <div class="ai-actions-row">
+                <label class="ai-remember-check" id="ai-remember-wrap">
+                  <input id="ai-remember-key" type="checkbox" />
+                  <span>Salvar API Key apenas no navegador (localStorage)</span>
+                </label>
+                <button id="btn-generate-ai" class="btn-gradient">✨ Gerar guia com IA</button>
+              </div>
+            </div>
+
+            <div id="ai-loading" class="ai-loading hidden">
+              <span class="spinner"></span>
+              <span id="ai-loading-text">Gerando guia com IA usando dados reais do RePoE...</span>
+            </div>
+
+            <div id="ai-error" class="alert-error hidden"></div>
+
+            <div id="ai-output-card" class="ai-output-card hidden">
+              <div class="ai-output-meta" id="ai-output-meta"></div>
+              <div class="ai-output-content" id="ai-output-content"></div>
+            </div>
           </div>
         </div>
       </section>

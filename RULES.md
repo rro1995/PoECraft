@@ -1,8 +1,10 @@
 # PoECraft — Regras e Convenções do Projeto
 
 ## 1. Requisitos Técnicos
-- **100% determinístico e sem IA**: o projeto não deve usar LLMs, chamadas a APIs de IA, nem heurísticas opacas baseadas em modelos generativos. Todo o parsing, cálculo de pool, probabilidades e planejamento passo a passo de craft deve ser determinístico, offline e baseado exclusivamente nas regras do Path of Exile 1 e nos dados do RePoE em `schemas/`.
-- **Python 3.11+**, utilizando **apenas a biblioteca padrão** no importador (`scripts/`), motor (`src/`) e testes (`tests/`).
+- **Motor determinístico 100% sem IA**: todo o núcleo de cálculo (`src/pool.py`, `src/planner.py`, `src/parser.py`, `src/math_engine.py`, `src/three_plans.py`, `src/plan_metrics.py`) deve continuar 100% determinístico, offline e baseado exclusivamente nas regras do Path of Exile 1 e nos dados do RePoE em `schemas/`.
+- **Camada de IA estritamente opcional (`src/ai_advisor.py`)**: acionada apenas pelo botão dedicado na interface (suportando **Google AI Studio / Gemini API** e **Ollama local**), sempre alimentada exclusivamente pelo contexto real filtrado do RePoE (`item_state`, `filtered_pool`, `target_mod_ids`, `costs` e top rotas determinísticas do `planner.py`), instruída a nunca inventar regras fora desses dados.
+- **Segurança de credenciais**: nunca salvar chaves de API em arquivos versionados; usar variável de ambiente `GEMINI_API_KEY` ou campo `password` opcional na sessão da interface (salvo em `localStorage` apenas se o usuário marcar).
+- **Python 3.11+ (apenas biblioteca padrão)**: `urllib.request`, `json`, `os`, `fractions`, `pathlib`, etc. — zero dependências externas em `scripts/`, `src/` e `tests/`.
 - **Frontend (`web/`)**: HTML5, CSS3 e JavaScript vanilla (sem bundler nem frameworks externos), consumindo a API JSON local de `src/server.py`.
 
 ## 2. Regras de Importação RePoE (`scripts/import_repoe.py`)

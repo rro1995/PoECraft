@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
+from src.ai_advisor import AIAdvisorError, generate_ai_guide
 from src.catalog import Catalog
 from src.economy import EconomyClient, EconomySnapshot, EconomyUnavailableError
 from src.parser import parse_item_text
@@ -167,6 +168,74 @@ class PoECraftApp:
                     budget_divines=float(budget_div) if budget_div is not None else None,
                 )
                 return HTTPStatus.OK, result
+            except (ValueError, KeyError, TypeError) as exc:
+                return HTTPStatus.BAD_REQUEST, {"error": str(exc)}
+
+        if path == "/api/ai-guide":
+            provider = str(payload.get("provider") or "gemini")
+            item_state = payload.get("item_state")
+            if not isinstance(item_state, dict) or not item_state.get("item_class"):
+                return HTTPStatus.BAD_REQUEST, {"error": "Missing item_state with item_class."}
+            try:
+                item_class = str(item_state["item_class"])
+                base_name = item_state.get("base_name")
+                raw_ilvl = item_state.get("item_level")
+                raw_req_lvl = item_state.get("max_req_level")
+                prefixes = list(item_state.get("prefixes") or [])
+                suffixes = list(item_state.get("suffixes") or [])
+                influences = list(item_state.get("influences") or [])
+
+                filtered_pool = compute_mod_pool(
+                    self.catalog,
+                    item_class=item_class,
+                    base_name=base_name,
+                    tags=item_state.get("tags"),
+                    item_level=int(raw_ilvl) if raw_ilvl not in (None, "") else None,
+                    max_req_level=int(raw_req_lvl) if raw_req_lvl not in (None, "") else None,
+                    influences=influences,
+                    prefixes=prefixes,
+                    suffixes=suffixes,
+                )
+
+                deterministic_plan: dict[str, Any] = {}
+                if prefixes or suffixes:
+                    raw_plan = plan_craft(
+                        self.catalog,
+                        item_class=item_class,
+                        base_name=base_name,
+                        tags=item_state.get("tags"),
+                        item_level=int(raw_ilvl) if raw_ilvl not in (None, "") else None,
+                        max_req_level=int(raw_req_lvl) if raw_req_lvl not in (None, "") else None,
+                        influences=influences,
+                        prefixes=prefixes,
+                        suffixes=suffixes,
+                    )
+                    deterministic_plan = enrich_plan_with_metrics(raw_plan, self._get_economy_safe())
+
+                target_mod_ids = payload.get("target_mod_ids")
+                if not isinstance(target_mod_ids, list) or not target_mod_ids:
+                    target_mod_ids = [
+                        str(m.get("id") or m.get("group") or "")
+                        for m in (prefixes + suffixes)
+                        if m.get("id") or m.get("group")
+                    ]
+
+                ai_result = generate_ai_guide(
+                    provider,
+                    {
+                        "model": payload.get("model"),
+                        "api_key": payload.get("api_key"),
+                        "ollama_url": payload.get("ollama_url"),
+                        "item_state": item_state,
+                        "target_mod_ids": target_mod_ids,
+                        "filtered_pool": filtered_pool,
+                        "deterministic_routes": deterministic_plan,
+                        "costs": deterministic_plan.get("metrics"),
+                    },
+                )
+                return HTTPStatus.OK, ai_result
+            except AIAdvisorError as exc:
+                return exc.status_code, {"error": str(exc)}
             except (ValueError, KeyError, TypeError) as exc:
                 return HTTPStatus.BAD_REQUEST, {"error": str(exc)}
 
