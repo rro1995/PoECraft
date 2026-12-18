@@ -81,10 +81,11 @@
       <div class="strip-top-row">
         <div class="strip-title-group">
           <span class="strip-title">MONTAR ITEM MANUALMENTE</span>
-          <span id="builder-limits-badge" class="status-pill info">Limites: 3P / 3S</span>
+          <span class="strip-sub">Influências, fontes e ilvl ideal são detectados automaticamente pelos afixos escolhidos</span>
         </div>
         <div class="strip-actions">
-          <button id="btn-plan-builder" class="btn-gradient">⚡ Gerar Passo a Passo</button>
+          <span id="builder-limits-badge" class="status-pill info">Limites: 3P / 3S</span>
+          <button id="btn-plan-builder" class="btn-gradient">⚡ Atualizar Guia</button>
           <button id="btn-reset-builder" class="btn-outline">↺ Resetar Mods</button>
         </div>
       </div>
@@ -98,30 +99,26 @@
           <span>Base</span>
           <select id="builder-base"></select>
         </label>
-        <label class="field field-sm">
-          <span>Item Level</span>
-          <input id="builder-ilvl" type="number" min="1" max="100" value="86" />
+        <label class="field field-req">
+          <span>Level Req Máx (opcional)</span>
+          <input
+            id="builder-req-lvl"
+            type="number"
+            min="1"
+            max="100"
+            placeholder="Vazio = maior tier"
+          />
         </label>
 
-        <div class="filter-inline" id="influences-container">
-          <span class="filter-label">Influências:</span>
-          <label><input type="checkbox" name="influence" value="shaper" /> Shaper</label>
-          <label><input type="checkbox" name="influence" value="elder" /> Elder</label>
-          <label><input type="checkbox" name="influence" value="crusader" /> Crusader</label>
-          <label><input type="checkbox" name="influence" value="redeemer" /> Redeemer</label>
-          <label><input type="checkbox" name="influence" value="hunter" /> Hunter</label>
-          <label><input type="checkbox" name="influence" value="warlord" /> Warlord</label>
-        </div>
-
-        <div class="filter-inline">
-          <span class="filter-label">Fontes:</span>
-          <label><input type="checkbox" name="source" value="natural" checked /> Natural</label>
-          <label><input type="checkbox" name="source" value="influence" checked /> Influência</label>
-          <label><input type="checkbox" name="source" value="essence" /> Essência</label>
-          <label><input type="checkbox" name="source" value="fossil" /> Fóssil</label>
-          <label><input type="checkbox" name="source" value="veiled" /> Veiled</label>
-          <label><input type="checkbox" name="source" value="bench" /> Bench</label>
-          <label><input type="checkbox" name="source" value="harvest" /> Harvest</label>
+        <div class="auto-badges-group">
+          <div class="auto-pill" id="auto-ilvl-pill" title="Calculado automaticamente com base nos tiers escolhidos">
+            <span class="auto-pill-label">ilvl Ideal:</span>
+            <strong id="auto-ilvl-value">Auto</strong>
+          </div>
+          <div class="auto-pill" id="auto-inf-pill" title="Detectado automaticamente ao selecionar afixos com influência">
+            <span class="auto-pill-label">Influências:</span>
+            <strong id="auto-inf-value">Nenhuma (auto)</strong>
+          </div>
         </div>
       </div>
       <div id="builder-error" class="alert-error hidden"></div>
@@ -141,7 +138,7 @@
         <div class="panel-card">
           <div class="card-kicker">MÉTRICAS &amp; CUSTOS</div>
           <div id="metrics-card-body">
-            <div class="empty-state">Analise um item ou gere o passo a passo para ver custos e chances.</div>
+            <div class="empty-state">Analise um item ou selecione afixos para ver custos e chances.</div>
           </div>
         </div>
       </aside>
@@ -151,9 +148,12 @@
         <div class="hero-plan-card">
           <div class="hero-plan-header">
             <h2>⚡ PASSO A PASSO PARA CRAFTAR ESTE ITEM</h2>
+            <div id="plan-method-tabs" class="method-tabs hidden"></div>
             <div id="plan-strategy-pill" class="hero-strategy-pill">
               Aguardando item ou modificadores selecionados...
             </div>
+            <div id="plan-ilvl-banner" class="ilvl-banner hidden"></div>
+            <div id="plan-method-summary" class="method-summary hidden"></div>
           </div>
 
           <div id="plan-timeline" class="timeline-list">
@@ -162,6 +162,7 @@
             </div>
           </div>
 
+          <div id="avoid-methods-box" class="avoid-box hidden"></div>
           <div id="mc-results-box" class="mc-box hidden"></div>
           <div id="alternatives-box" class="alt-box hidden"></div>
 
@@ -170,7 +171,7 @@
               ⚙ Simular Craft Completo (Monte Carlo)
             </button>
             <button id="btn-toggle-alts" class="btn-outline btn-lg" disabled>
-              🔀 Rotas Alternativas
+              💡 Dicas Extras (Bench / Eldritch)
             </button>
           </div>
         </div>
@@ -186,7 +187,7 @@
             <input
               id="mod-search-input"
               type="search"
-              placeholder="Buscar afixo (ex: life, crit, speed, T1)..."
+              placeholder="Buscar afixo (ex: fire, life, crit, shaper, T1)..."
             />
           </div>
 
@@ -194,9 +195,22 @@
             <button class="chip active" data-chip="">Todos</button>
             <button class="chip" data-chip="life">Vida</button>
             <button class="chip" data-chip="critical">Crítico</button>
-            <button class="chip" data-chip="resistance">Resistência</button>
-            <button class="chip" data-chip="speed">Velocidade</button>
+            <button class="chip" data-chip="fire">Fogo</button>
+            <button class="chip" data-chip="cold">Gelo</button>
+            <button class="chip" data-chip="lightning">Raio</button>
+            <button class="chip" data-chip="resistance">Resist</button>
+            <button class="chip" data-chip="speed">Speed</button>
             <button class="chip" data-chip="physical">Físico</button>
+          </div>
+
+          <div class="chip-row source-chips" id="source-chips">
+            <button class="chip chip-src active" data-src="">Todas Fontes</button>
+            <button class="chip chip-src" data-src="natural">Natural</button>
+            <button class="chip chip-src" data-src="influence">Influência</button>
+            <button class="chip chip-src" data-src="essence">Essência</button>
+            <button class="chip chip-src" data-src="fossil">Fóssil</button>
+            <button class="chip chip-src" data-src="veiled">Veiled</button>
+            <button class="chip chip-src" data-src="bench">Bench</button>
           </div>
 
           <div id="pool-scroll-area" class="pool-scroll-area">

@@ -1,11 +1,21 @@
-"""Dynamic mod pool calculator respecting item_class limits, tags, ilvl, and influences."""
+"""Dynamic mod pool calculator respecting item_class limits, tags, ilvl, equip level, and auto-influences."""
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 from typing import Any
 
 from src.catalog import Catalog
+
+ALL_CONQUEROR_INFLUENCES: tuple[str, ...] = (
+    "shaper",
+    "elder",
+    "crusader",
+    "redeemer",
+    "hunter",
+    "warlord",
+)
 
 INFLUENCE_REPOE_TAGS: dict[str, tuple[str, ...]] = {
     "shaper": ("shaper",),
@@ -15,6 +25,39 @@ INFLUENCE_REPOE_TAGS: dict[str, tuple[str, ...]] = {
     "hunter": ("basilisk", "hunter"),
     "warlord": ("adjudicator", "warlord"),
 }
+
+
+def mod_equip_level(required_level: int) -> int:
+    """Path of Exile 1 equip level requirement for a mod of given ilvl/required_level: floor(0.8 * L)."""
+    if required_level <= 1:
+        return 1
+    return max(1, math.floor(required_level * 0.8))
+
+
+def max_ilvl_for_equip_level(max_req_level: int) -> int:
+    """Highest mod required_level (ilvl) that still satisfies floor(0.8 * ilvl) <= max_req_level."""
+    if max_req_level <= 1:
+        return 1
+    best = 1
+    for ilvl in range(1, 101):
+        if mod_equip_level(ilvl) <= max_req_level:
+            best = ilvl
+        else:
+            break
+    return best
+
+
+def extract_required_influences(mods: Sequence[dict[str, Any] | str]) -> list[str]:
+    """Automatically extract distinct Conqueror/Shaper/Elder influences from selected mods."""
+    found: list[str] = []
+    for m in mods:
+        if isinstance(m, dict):
+            inf = m.get("influence")
+            if inf:
+                low = str(inf).lower().strip()
+                if low in INFLUENCE_REPOE_TAGS and low not in found:
+                    found.append(low)
+    return found
 
 
 def build_effective_tags(base_tags: list[str], influences: list[str]) -> set[str]:
@@ -48,8 +91,10 @@ def compute_mod_pool(
     item_class: str,
     base_name: str | None = None,
     tags: list[str] | None = None,
-    item_level: int = 86,
+    item_level: int | None = 86,
+    max_req_level: int | None = None,
     influences: list[str] | None = None,
+    auto_influences: bool = False,
     prefixes: Sequence[dict[str, Any] | str] | None = None,
     suffixes: Sequence[dict[str, Any] | str] | None = None,
     allowed_sources: list[str] | None = None,
@@ -75,11 +120,32 @@ def compute_mod_pool(
             resolved_base = class_bases[0]
 
     base_tags = list(tags) if tags is not None else list((resolved_base or {}).get("tags", ["default"]))
-    active_influences = [inf.lower() for inf in (influences or [])] if supports_influences else []
-    effective_tags = build_effective_tags(base_tags, active_influences)
 
     existing_prefixes = list(prefixes or [])
     existing_suffixes = list(suffixes or [])
+
+    # Detect influences from selected mods + explicit influences
+    detected_influences: list[str] = []
+    if supports_influences:
+        for inf in list(influences or []) + extract_required_influences(existing_prefixes + existing_suffixes):
+            low = inf.lower().strip()
+            if low in INFLUENCE_REPOE_TAGS and low not in detected_influences:
+                detected_influences.append(low)
+
+    # In auto_influences mode (Builder): if < 2 influences picked, expose all 6 influences so the user can pick freely
+    if supports_influences and auto_influences and len(detected_influences) < 2:
+        browsable_influences = list(ALL_CONQUEROR_INFLUENCES)
+    else:
+        browsable_influences = list(detected_influences)
+
+    # Determine effective ilvl ceiling
+    if max_req_level is not None and max_req_level > 0:
+        req_ilvl_cap = max_ilvl_for_equip_level(max_req_level)
+        effective_ilvl = min(item_level, req_ilvl_cap) if item_level is not None else req_ilvl_cap
+    else:
+        effective_ilvl = item_level if item_level is not None else 100
+
+    natural_effective_tags = build_effective_tags(base_tags, detected_influences)
 
     used_groups: set[str] = set()
     for mod in existing_prefixes + existing_suffixes:
@@ -114,21 +180,31 @@ def compute_mod_pool(
                 continue
 
             group_inf = group_obj.get("influence")
-            if group_inf and group_inf not in active_influences:
+            if group_inf and group_inf not in browsable_influences:
                 continue
+
+            # Evaluate spawn weights using base_tags + group's influence (when browsing in auto_influences mode)
+            eval_tags = (
+                build_effective_tags(base_tags, [str(group_inf)])
+                if group_inf
+                else natural_effective_tags
+            )
 
             eligible_tiers: list[dict[str, Any]] = []
             group_weight = 0
 
             for tier in group_obj.get("tiers", []):
                 req_lvl = int(tier.get("required_level", 1))
-                if req_lvl > item_level:
+                eq_lvl = mod_equip_level(req_lvl)
+                if req_lvl > effective_ilvl:
+                    continue
+                if max_req_level is not None and max_req_level > 0 and eq_lvl > max_req_level:
                     continue
 
                 if source == "essence":
-                    weight = max(1, compute_spawn_weight(tier.get("spawn_weights") or [], effective_tags))
+                    weight = max(1, compute_spawn_weight(tier.get("spawn_weights") or [], eval_tags))
                 else:
-                    weight = compute_spawn_weight(tier.get("spawn_weights") or [], effective_tags)
+                    weight = compute_spawn_weight(tier.get("spawn_weights") or [], eval_tags)
                     if weight <= 0:
                         continue
 
@@ -137,8 +213,10 @@ def compute_mod_pool(
                     "id": tier["id"],
                     "name": tier["name"],
                     "required_level": req_lvl,
+                    "equip_level": eq_lvl,
                     "source": source,
                     "influence": group_inf,
+                    "essence_name": tier.get("essence_name"),
                     "weight": weight,
                     "text_template": tier.get("text_template", ""),
                     "text_pattern": tier.get("text_pattern", ""),
@@ -148,7 +226,9 @@ def compute_mod_pool(
                 group_weight += weight
 
             if eligible_tiers:
-                total_weight += group_weight
+                # Only natural + currently-detected influence weights count toward real roll denominator
+                if source == "natural" or (group_inf and group_inf in detected_influences):
+                    total_weight += group_weight
                 eligible_groups.append(
                     {
                         "group": group_name,
@@ -160,13 +240,15 @@ def compute_mod_pool(
                     }
                 )
 
+        # Fallback denominator if only special sources (e.g. veiled/fossil) were requested
+        denom = total_weight if total_weight > 0 else sum(g["total_weight"] for g in eligible_groups)
         for grp in eligible_groups:
-            grp["chance_pct"] = round((grp["total_weight"] / total_weight) * 100.0, 2) if total_weight > 0 else 0.0
+            grp["chance_pct"] = round((grp["total_weight"] / denom) * 100.0, 2) if denom > 0 else 0.0
             for tier in grp["tiers"]:
-                tier["chance_pct"] = round((tier["weight"] / total_weight) * 100.0, 2) if total_weight > 0 else 0.0
+                tier["chance_pct"] = round((tier["weight"] / denom) * 100.0, 2) if denom > 0 else 0.0
 
-        eligible_groups.sort(key=lambda g: (-g["total_weight"], g["group"]))
-        return eligible_groups, total_weight
+        eligible_groups.sort(key=lambda g: (0 if g["source"] == "natural" else 1, -g["total_weight"], g["group"]))
+        return eligible_groups, denom
 
     avail_prefixes, prefix_total_weight = _filter_side(mod_catalog.get("prefixes", []), open_prefixes)
     avail_suffixes, suffix_total_weight = _filter_side(mod_catalog.get("suffixes", []), open_suffixes)
@@ -174,8 +256,11 @@ def compute_mod_pool(
     return {
         "item_class": resolved_class,
         "base_name": (resolved_base or {}).get("name", base_name or resolved_class),
-        "item_level": item_level,
-        "influences": active_influences,
+        "base_drop_level": int((resolved_base or {}).get("drop_level", 1)),
+        "item_level": effective_ilvl,
+        "max_req_level": max_req_level,
+        "influences": detected_influences,
+        "detected_influences": detected_influences,
         "supports_influences": supports_influences,
         "max_prefixes": max_prefixes,
         "max_suffixes": max_suffixes,

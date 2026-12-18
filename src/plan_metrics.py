@@ -1,4 +1,4 @@
-"""Compute real economy cost metrics and Monte Carlo simulations for any craft plan."""
+"""Compute real economy cost metrics and Monte Carlo simulations for multi-method craft plans."""
 
 from __future__ import annotations
 
@@ -16,6 +16,8 @@ def _infer_step_currency(method: str) -> tuple[str, Fraction]:
         return "Fracturing Orb", Fraction(1, 1)
     if "awakener" in low:
         return "Awakener's Orb", Fraction(1, 1)
+    if "recombinator" in low:
+        return "Chaos Orb", Fraction(8, 1)
     if "veiled" in low and "cannot be changed" in low:
         return "Veiled Exalted Orb+Metacraft", Fraction(1, 1)
     if "veiled" in low:
@@ -26,8 +28,18 @@ def _infer_step_currency(method: str) -> tuple[str, Fraction]:
         return "Eldritch Chaos Orb", Fraction(1, 1)
     if "hollow" in low or "fóssil" in low or "fossil" in low or "resonator" in low:
         return "Hollow Fossil", Fraction(1, 1)
-    if "essence" in low:
+    if "deafening essence of wrath" in low:
+        return "Deafening Essence of Wrath", Fraction(1, 1)
+    if "deafening essence of anger" in low:
+        return "Deafening Essence of Anger", Fraction(1, 1)
+    if "deafening essence of hatred" in low:
+        return "Deafening Essence of Hatred", Fraction(1, 1)
+    if "essence of desolation" in low:
         return "Essence of Desolation", Fraction(1, 1)
+    if "essence of insanity" in low:
+        return "Essence of Insanity", Fraction(1, 1)
+    if "essence" in low:
+        return "Deafening Essence of Wrath", Fraction(1, 1)
     if "alteration" in low:
         return "Orb of Alteration", Fraction(1, 1)
     if "augmentation" in low:
@@ -62,12 +74,10 @@ def _cost_per_attempt(currency_key: str, qty: Fraction, economy: EconomySnapshot
     return unit * qty
 
 
-def enrich_plan_with_metrics(
-    plan: dict[str, Any],
+def _compute_steps_metrics(
+    steps: list[dict[str, Any]],
     economy: EconomySnapshot | None,
-) -> dict[str, Any]:
-    """Attach exact Fraction-based expected costs, currency breakdown, and overall metrics to a plan."""
-    enriched = dict(plan)
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     steps_out: list[dict[str, Any]] = []
     total_attempts = 0.0
     total_cost_chaos = Fraction(0, 1)
@@ -76,7 +86,7 @@ def enrich_plan_with_metrics(
     combined_prob = 1.0
     has_prob = False
 
-    for step in plan.get("steps") or []:
+    for step in steps:
         s = dict(step)
         chance = s.get("chance_pct")
         attempts = s.get("expected_attempts")
@@ -99,29 +109,34 @@ def enrich_plan_with_metrics(
         elif qty > 0:
             all_priced = False
 
-        # Record currency usage breakdown
         if qty > 0:
             if currency_key == "Veiled Exalted Orb+Metacraft":
                 for sub_name, sub_qty in (("Divine Orb", 2.0 * eff_attempts), ("Veiled Exalted Orb", eff_attempts)):
                     rec = breakdown_map.setdefault(sub_name, {"name": sub_name, "count": 0.0})
                     rec["count"] = round(rec["count"] + sub_qty, 1)
             else:
-                display_name = "Crafting Bench" if "bench" in str(s.get("method", "")).lower() else currency_key
+                low_m = str(s.get("method", "")).lower()
+                display_name = (
+                    "Recombinator"
+                    if "recombinator" in low_m
+                    else "Crafting Bench"
+                    if "bench" in low_m
+                    else currency_key
+                )
                 rec = breakdown_map.setdefault(display_name, {"name": display_name, "count": 0.0})
                 rec["count"] = round(rec["count"] + float(qty) * eff_attempts, 1)
 
         steps_out.append(s)
 
     divine_chaos = economy.divine_chaos if economy else None
-    total_chaos_float = round(float(total_cost_chaos), 1) if (economy is not None) else None
+    total_chaos_float = round(float(total_cost_chaos), 1) if economy is not None else None
     total_divines_float = (
         round(float(total_cost_chaos) / divine_chaos, 2)
         if (economy is not None and divine_chaos and divine_chaos > 0)
         else None
     )
 
-    enriched["steps"] = steps_out
-    enriched["metrics"] = {
+    metrics = {
         "prices_available": economy is not None,
         "all_steps_priced": all_priced,
         "league": economy.league if economy else None,
@@ -133,6 +148,29 @@ def enrich_plan_with_metrics(
         "combined_stage_chance_pct": round(combined_prob * 100.0, 2) if has_prob else 100.0,
         "currency_breakdown": list(breakdown_map.values()),
     }
+    return steps_out, metrics
+
+
+def enrich_plan_with_metrics(
+    plan: dict[str, Any],
+    economy: EconomySnapshot | None,
+) -> dict[str, Any]:
+    """Attach exact Fraction-based expected costs and breakdowns to a plan and all its methods."""
+    enriched = dict(plan)
+    steps_out, metrics = _compute_steps_metrics(list(plan.get("steps") or []), economy)
+    enriched["steps"] = steps_out
+    enriched["metrics"] = metrics
+
+    methods_out: list[dict[str, Any]] = []
+    for method in plan.get("methods") or []:
+        m_copy = dict(method)
+        m_steps, m_metrics = _compute_steps_metrics(list(method.get("steps") or []), economy)
+        m_copy["steps"] = m_steps
+        m_copy["metrics"] = m_metrics
+        methods_out.append(m_copy)
+    if methods_out:
+        enriched["methods"] = methods_out
+
     return enriched
 
 
@@ -143,7 +181,7 @@ def simulate_enriched_plan(
     seed: int = 33042,
     budget_divines: float | None = None,
 ) -> dict[str, Any]:
-    """Run seeded Monte Carlo simulation directly on an enriched plan."""
+    """Run seeded Monte Carlo simulation directly on an enriched plan (or single method object)."""
     metrics = plan.get("metrics") or {}
     divine_chaos = float(metrics.get("divine_chaos") or 0.0)
     stages: list[MonteCarloStage] = []
@@ -155,8 +193,18 @@ def simulate_enriched_plan(
         else:
             prob = Fraction(1, 1)
         cost_try = s.get("cost_per_attempt_chaos")
-        cost_frac = Fraction(str(round(float(cost_try), 2))) if isinstance(cost_try, (int, float)) and cost_try >= 0 else Fraction(1, 1)
-        stages.append(MonteCarloStage(name=str(s.get("title", "Step")), success_prob=prob, cost_per_attempt_chaos=cost_frac))
+        cost_frac = (
+            Fraction(str(round(float(cost_try), 2)))
+            if isinstance(cost_try, (int, float)) and cost_try >= 0
+            else Fraction(1, 1)
+        )
+        stages.append(
+            MonteCarloStage(
+                name=str(s.get("title", "Step")),
+                success_prob=prob,
+                cost_per_attempt_chaos=cost_frac,
+            )
+        )
 
     if not stages:
         raise ValueError("Plano sem etapas para simular.")

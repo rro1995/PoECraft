@@ -157,6 +157,79 @@ Item Level: 83
         self.assertNotIn("Regal", plan["strategy"])
         self.assertNotIn("Exalt", plan["strategy"])
 
+    def test_plan_tri_ele_bow_has_method1_recombinator_matron_warning_and_optimal_ilvl(self) -> None:
+        bow_mods = self.catalog.get_mods("Bow")
+        fire = next(g for g in bow_mods["prefixes"] if g["group"] == "FireDamage" and g["source"] == "natural")["tiers"][0]
+        cold = next(g for g in bow_mods["prefixes"] if g["group"] == "ColdDamage" and g["source"] == "natural")["tiers"][0]
+        light = next(g for g in bow_mods["prefixes"] if g["group"] == "LightningDamage" and g["source"] == "natural")["tiers"][0]
+
+        plan = plan_craft(
+            self.catalog,
+            item_class="Bow",
+            base_name="Spine Bow",
+            prefixes=[fire, cold, light],
+            suffixes=[],
+        )
+        # Optimal ilvl should be 82 (exact max required_level of T1 ele prefixes), not 86
+        self.assertEqual(plan["recommended_ilvl"], 82)
+        # Must provide Method 1 (Fracture + Essence) AND Method 2 (Recombinator)
+        method_ids = [m["id"] for m in plan["methods"]]
+        self.assertEqual(method_ids, ["primary", "recombinator"])
+        self.assertIn("Essência Elemental", plan["methods"][0]["title"])
+        # Must warn NOT to use Wild Bristle Matron when prefixes are full
+        all_tips = " ".join(s.get("tip", "") for s in plan["methods"][0]["steps"])
+        self.assertIn("Não use Wild Bristle Matron", all_tips)
+        # Must include "Por que evitar outros caminhos"
+        self.assertGreaterEqual(len(plan["avoid_methods"]), 2)
+
+    def test_wand_max_req_level_22_picks_best_tier_for_equip_level(self) -> None:
+        from src.pool import compute_mod_pool, mod_equip_level
+
+        pool = compute_mod_pool(
+            self.catalog,
+            item_class="Wand",
+            base_name="Quartz Wand",
+            item_level=None,
+            max_req_level=22,
+            auto_influences=True,
+        )
+        # Every returned tier in pool must be equippable at character level <= 22
+        for grp in pool["available_prefixes"] + pool["available_suffixes"]:
+            for t in grp["tiers"]:
+                self.assertLessEqual(mod_equip_level(t["required_level"]), 22)
+
+        # Even if user passes T1 Fire Damage, planner caps it to best tier equippable at level 22
+        wand_mods = self.catalog.get_mods("Wand")
+        t1_fire = next(g for g in wand_mods["prefixes"] if g["group"] == "FireDamage" and g["source"] == "natural")["tiers"][0]
+        plan = plan_craft(
+            self.catalog,
+            item_class="Wand",
+            base_name="Imbued Wand",  # drop_level 59 -> should auto-suggest <= 22 base
+            max_req_level=22,
+            prefixes=[t1_fire],
+            suffixes=[],
+        )
+        self.assertLessEqual(plan["item_equip_level"], 22)
+        self.assertEqual(plan["max_safe_ilvl"], 28)
+        self.assertLessEqual(plan["recommended_ilvl"], 28)
+        self.assertNotEqual(plan["base_name"], "Imbued Wand")
+
+    def test_auto_detects_influence_from_chosen_mod(self) -> None:
+        sword_mods = self.catalog.get_mods("One Hand Sword")
+        shaper_p = next(g for g in sword_mods["prefixes"] if g.get("influence") == "shaper")["tiers"][0]
+
+        # Note: influences=[] passed explicitly -> planner must auto-detect "shaper" from the mod!
+        plan = plan_craft(
+            self.catalog,
+            item_class="One Hand Sword",
+            base_name="Eternal Sword",
+            influences=[],
+            prefixes=[shaper_p],
+            suffixes=[],
+        )
+        self.assertEqual(plan["detected_influences"], ["shaper"])
+        self.assertTrue(any("Fracturing Orb" in av["method"] for av in plan["avoid_methods"]))
+
 
 if __name__ == "__main__":
     unittest.main()

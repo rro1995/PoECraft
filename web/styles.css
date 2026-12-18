@@ -1119,3 +1119,168 @@ body {
   border: 1px solid rgba(34, 211, 238, 0.45);
   color: var(--cyan);
 }
+
+.field-req {
+  min-width: 175px;
+  max-width: 195px;
+}
+
+.auto-badges-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.auto-pill {
+  background: #0d1323;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.42rem 0.72rem;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.auto-pill-label {
+  color: var(--muted);
+}
+
+.auto-pill strong {
+  color: var(--cyan);
+}
+
+.auto-pill.has-inf {
+  border-color: rgba(168, 85, 247, 0.6);
+  background: rgba(168, 85, 247, 0.12);
+}
+
+.auto-pill.has-inf strong {
+  color: #e9d5ff;
+}
+
+/* Method Tabs inside Hero Card */
+.method-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.method-tab {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.15s;
+}
+
+.method-tab:hover {
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+.method-tab.active {
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.28), rgba(139, 92, 246, 0.28));
+  border-color: var(--cyan);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
+}
+
+.method-tab-badge {
+  font-size: 0.66rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #7dd3fc;
+}
+
+.ilvl-banner {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 8px;
+  padding: 0.38rem 0.7rem;
+  text-align: left;
+}
+
+.method-summary {
+  margin-top: 0.45rem;
+  font-size: 0.79rem;
+  color: #cbd5e1;
+  text-align: left;
+}
+
+.avoid-box {
+  margin-top: 0.85rem;
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.avoid-box h4 {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  color: #fda4af;
+}
+
+.avoid-box ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.avoid-box li {
+  margin-bottom: 0.3rem;
+  color: #e2e8f0;
+}
+
+.source-chips {
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.chip-src.active {
+  background: rgba(168, 85, 247, 0.2);
+  border-color: var(--purple);
+  color: #f3e8ff;
+}
+
+.src-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  margin-left: 0.3rem;
+  background: rgba(168, 85, 247, 0.2);
+  color: #e9d5ff;
+  vertical-align: middle;
+}
+
+.src-tag.essence {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+.src-tag.bench {
+  background: rgba(250, 204, 21, 0.2);
+  color: #fde68a;
+}
+
+.step-desc {
+  white-space: pre-line;
+}
+

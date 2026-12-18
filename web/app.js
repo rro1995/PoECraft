@@ -80,21 +80,22 @@ Item Level: 85
     iconsMap: {},
     baseIconsMap: { bases: {}, class_fallback: {} },
     basesByClass: {},
-    // Builder state
+    // Builder state (auto influences & auto ilvl!)
     selectedClass: null,
     selectedBase: null,
-    ilvl: 86,
-    influences: [],
-    sources: ["natural", "influence"],
+    maxReqLevel: null, // null = highest tier available
+    detectedInfluences: [],
     selectedPrefixes: [],
     selectedSuffixes: [],
     // Active dashboard state
     currentItem: null,
     currentPool: null,
     currentPlan: null,
+    activeMethodIdx: 0,
     completedSteps: new Set(),
     searchQuery: "",
     activeChip: "",
+    activeSourceChip: "",
     pasteCollapsed: false,
   };
 
@@ -116,6 +117,22 @@ Item Level: 85
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
     return data;
+  }
+
+  function getActiveMethodObj() {
+    if (!state.currentPlan) return null;
+    const methods = state.currentPlan.methods || [];
+    if (methods.length) {
+      return methods[Math.min(state.activeMethodIdx, methods.length - 1)];
+    }
+    return {
+      id: "primary",
+      title: `Método 1: ${state.currentPlan.strategy}`,
+      summary: "",
+      strategy: state.currentPlan.strategy,
+      steps: state.currentPlan.steps || [],
+      metrics: state.currentPlan.metrics || {},
+    };
   }
 
   function getItemClassSvg(itemClass) {
@@ -169,6 +186,7 @@ Item Level: 85
       ["eldritch exalted", "Eldritch Exalted Orb"],
       ["eldritch annul", "Eldritch Orb of Annulment"],
       ["awakener", "Awakener's Orb"],
+      ["scouring", "Orb of Scouring"],
       ["alteration", "Orb of Alteration"],
       ["augmentation", "Orb of Augmentation"],
       ["regal", "Regal Orb"],
@@ -177,9 +195,12 @@ Item Level: 85
       ["divine", "Divine Orb"],
       ["instilling", "Instilling Orb"],
       ["enkindling", "Enkindling Orb"],
-      ["desolation", "Essence of Desolation"],
-      ["insanity", "Essence of Insanity"],
-      ["essence", "Essence of Desolation"],
+      ["essence of wrath", "Deafening Essence of Wrath"],
+      ["essence of anger", "Deafening Essence of Anger"],
+      ["essence of hatred", "Deafening Essence of Hatred"],
+      ["essence of desolation", "Essence of Desolation"],
+      ["essence of insanity", "Essence of Insanity"],
+      ["essence", "Deafening Essence of Wrath"],
     ];
 
     const seen = new Set();
@@ -192,13 +213,41 @@ Item Level: 85
     });
 
     if (matched.length) return matched.join("");
+    if (text.includes("recombinator")) {
+      return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="12" r="5" stroke="#22d3ee" stroke-width="1.8" fill="rgba(34,211,238,0.12)"/><circle cx="16" cy="12" r="5" stroke="#a855f7" stroke-width="1.8" fill="rgba(168,85,247,0.12)"/></svg>`;
+    }
     if (text.includes("harvest")) {
       return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#102a22" stroke="#10b981" stroke-width="1.8"/><path d="M12 6C9 9 9 14 12 18C15 14 15 9 12 6Z" fill="#10b981"/></svg>`;
     }
-    if (text.includes("bench") || text.includes("metacraft")) {
+    if (text.includes("bench") || text.includes("metacraft") || text.includes("cannot be changed")) {
       return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" fill="#192134" stroke="#22d3ee" stroke-width="1.8"/><path d="M7 10H17M7 14H13" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"/></svg>`;
     }
     return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#192134" stroke="#a855f7" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="#22d3ee"/></svg>`;
+  }
+
+  function updateAutoBadges() {
+    const ilvlEl = $("auto-ilvl-value");
+    const infEl = $("auto-inf-value");
+    const infPill = $("auto-inf-pill");
+
+    if (state.currentPlan) {
+      const rec = state.currentPlan.recommended_ilvl;
+      const safe = state.currentPlan.max_safe_ilvl;
+      ilvlEl.textContent = safe && safe >= rec ? `${rec}–${safe} (Req ≤ ${state.maxReqLevel})` : `${rec}`;
+    } else if (state.maxReqLevel) {
+      ilvlEl.textContent = `Req Lvl ≤ ${state.maxReqLevel}`;
+    } else {
+      ilvlEl.textContent = "Auto (melhor tier)";
+    }
+
+    const infs = state.detectedInfluences || [];
+    if (infs.length) {
+      infEl.textContent = infs.map((i) => i.charAt(0).toUpperCase() + i.slice(1)).join(" + ");
+      infPill.classList.add("has-inf");
+    } else {
+      infEl.textContent = "Nenhuma (auto)";
+      infPill.classList.remove("has-inf");
+    }
   }
 
   // ===== RENDER COLUMN 1: ITEM DETECTADO =====
@@ -225,14 +274,23 @@ Item Level: 85
       if (e === "searing_exarch") badges.push(`<span class="mini-badge exarch">Searing Exarch</span>`);
       if (e === "eater_of_worlds") badges.push(`<span class="mini-badge eater">Eater of Worlds</span>`);
     });
-    (item.influences || []).forEach((inf) => {
-      badges.push(`<span class="mini-badge">${inf}</span>`);
+    const infList = state.currentPlan?.detected_influences?.length
+      ? state.currentPlan.detected_influences
+      : item.influences || [];
+    infList.forEach((inf) => {
+      badges.push(`<span class="mini-badge">${inf.charAt(0).toUpperCase() + inf.slice(1)}</span>`);
     });
     if (item.is_fractured) {
       badges.push(`<span class="mini-badge fractured">Fractured</span>`);
     }
 
-    const metaParts = [`Item Level: ${item.item_level}`, item.item_class];
+    const displayIlvl = state.currentPlan?.recommended_ilvl || item.item_level;
+    const displayReqLvl = state.currentPlan?.item_equip_level;
+    const metaParts = [
+      state.mode === "builder" ? `ilvl Ideal: ${displayIlvl}` : `Item Level: ${item.item_level}`,
+      item.item_class,
+    ];
+    if (displayReqLvl) metaParts.push(`Req Lvl ${displayReqLvl}`);
     if (item.quality) metaParts.push(`Q+${item.quality}%`);
     if (item.sockets) metaParts.push(item.sockets);
 
@@ -242,11 +300,12 @@ Item Level: 85
         .map((m, idx) => {
           const txt = m.text || m.text_template || m.group;
           const tier = m.tier ? `T${m.tier}: ` : "";
+          const infTag = m.influence ? ` <span class="src-tag">${m.influence}</span>` : "";
           const rmBtn =
             state.mode === "builder"
               ? `<button class="rm-x" data-rm-affix="${kind}" data-rm-idx="${idx}" title="Remover">×</button>`
               : "";
-          return `<li class="item-mod-li ${kind}"><span>• ${tier}${txt} [${labelTag}${idx + 1}]</span>${rmBtn}</li>`;
+          return `<li class="item-mod-li ${kind}"><span>• ${tier}${txt} [${labelTag}${idx + 1}]${infTag}</span>${rmBtn}</li>`;
         })
         .join("");
     };
@@ -256,7 +315,7 @@ Item Level: 85
          <ul class="item-mod-ul">${implicits.map((l) => `<li class="item-mod-li implicit">• ${l}</li>`).join("")}</ul>`
       : "";
 
-    const warnNotes = [...(item.warnings || [])];
+    const warnNotes = [...(item.warnings || []), ...(state.currentPlan?.warnings || [])];
     if (item.unmatched_lines && item.unmatched_lines.length) {
       warnNotes.push(`Não reconhecido: ${item.unmatched_lines.join(" | ")}`);
     }
@@ -303,14 +362,15 @@ Item Level: 85
   function renderMetricsCard() {
     const body = $("metrics-card-body");
     const plan = state.currentPlan;
+    const activeMethod = getActiveMethodObj();
     const item = state.currentItem;
 
-    if (!plan || !item) {
-      body.innerHTML = `<div class="empty-state">Analise um item ou gere o passo a passo para ver métricas e custos.</div>`;
+    if (!plan || !activeMethod || !item) {
+      body.innerHTML = `<div class="empty-state">Analise um item ou selecione afixos para ver métricas e custos.</div>`;
       return;
     }
 
-    const m = plan.metrics || {};
+    const m = activeMethod.metrics || plan.metrics || {};
     let costMain = "Sem preços";
     let costSub = "poe.ninja offline";
     if (m.prices_available && m.total_expected_cost_chaos != null) {
@@ -354,14 +414,14 @@ Item Level: 85
           <span class="kpi-sub">${costSub}</span>
         </div>
         <div class="kpi-box">
-          <span class="kpi-label">Chance / Ciclo</span>
-          <span class="kpi-value">${chanceStr}</span>
-          <span class="kpi-sub">ilvl ${plan.min_item_level}+</span>
+          <span class="kpi-label">ilvl Ideal</span>
+          <span class="kpi-value">ilvl ${plan.recommended_ilvl || plan.min_item_level}</span>
+          <span class="kpi-sub">Req Lvl ${plan.item_equip_level || "—"}</span>
         </div>
         <div class="kpi-box">
           <span class="kpi-label">Tentativas Médias</span>
           <span class="kpi-value">${rollsStr}</span>
-          <span class="kpi-sub">${(plan.steps || []).length} passos</span>
+          <span class="kpi-sub">Chance: ${chanceStr}</span>
         </div>
       </div>
       <ul class="target-checklist">${checklistHtml}</ul>
@@ -369,28 +429,59 @@ Item Level: 85
     `;
   }
 
-  // ===== RENDER COLUMN 2 (HERO): PASSO A PASSO TIMELINE =====
+  // ===== RENDER COLUMN 2 (HERO): PASSO A PASSO + MÉTODOS + POR QUE EVITAR =====
   function renderPlanHero() {
+    const tabsEl = $("plan-method-tabs");
     const pill = $("plan-strategy-pill");
+    const ilvlBanner = $("plan-ilvl-banner");
+    const summaryEl = $("plan-method-summary");
     const timeline = $("plan-timeline");
+    const avoidBox = $("avoid-methods-box");
     const mcBox = $("mc-results-box");
     const altBox = $("alternatives-box");
     const btnMc = $("btn-run-mc");
     const btnAlt = $("btn-toggle-alts");
     const plan = state.currentPlan;
+    const activeMethod = getActiveMethodObj();
 
     mcBox.classList.add("hidden");
     altBox.classList.add("hidden");
 
-    if (!plan) {
+    if (!plan || !activeMethod) {
+      tabsEl.classList.add("hidden");
+      ilvlBanner.classList.add("hidden");
+      summaryEl.classList.add("hidden");
+      avoidBox.classList.add("hidden");
       pill.textContent = "Aguardando item ou modificadores selecionados...";
-      timeline.innerHTML = `<div class="empty-state">Selecione afixos ou cole um item do PoE 1 para ver o guia passo a passo.</div>`;
+      timeline.innerHTML = `<div class="empty-state">Selecione afixos ou cole um item do PoE 1 para ver os métodos de craft (Base Fraturada/Essência, Recombinator e Por que evitar outros caminhos).</div>`;
       btnMc.disabled = true;
       btnAlt.disabled = true;
       return;
     }
 
-    const m = plan.metrics || {};
+    // Method Tabs (Método 1, Método 2: Recombinator)
+    const methods = plan.methods || [];
+    if (methods.length > 1) {
+      tabsEl.innerHTML = "";
+      methods.forEach((mObj, idx) => {
+        const btn = document.createElement("button");
+        btn.className = `method-tab ${idx === state.activeMethodIdx ? "active" : ""}`;
+        const shortTitle = mObj.title.length > 38 ? `${mObj.title.slice(0, 38)}…` : mObj.title;
+        btn.innerHTML = `<span>${shortTitle}</span>${mObj.badge ? `<span class="method-tab-badge">${mObj.badge}</span>` : ""}`;
+        btn.addEventListener("click", () => {
+          state.activeMethodIdx = idx;
+          state.completedSteps = new Set([1]);
+          renderPlanHero();
+          renderMetricsCard();
+        });
+        tabsEl.appendChild(btn);
+      });
+      tabsEl.classList.remove("hidden");
+    } else {
+      tabsEl.classList.add("hidden");
+    }
+
+    const m = activeMethod.metrics || plan.metrics || {};
     let costTag = "";
     if (m.prices_available && m.total_expected_cost_chaos != null) {
       costTag =
@@ -398,12 +489,26 @@ Item Level: 85
           ? ` · Custo Estimado: ~${m.total_expected_cost_divines} Divines`
           : ` · Custo Estimado: ~${Math.round(m.total_expected_cost_chaos)} Chaos`;
     }
-    pill.textContent = `Método Principal: ${plan.strategy}${costTag}`;
+    pill.textContent = `${activeMethod.title}${costTag}`;
+
+    if (plan.ilvl_reason) {
+      ilvlBanner.innerHTML = `🎯 <strong>Melhor ilvl:</strong> ${plan.ilvl_reason}.`;
+      ilvlBanner.classList.remove("hidden");
+    } else {
+      ilvlBanner.classList.add("hidden");
+    }
+
+    if (activeMethod.summary) {
+      summaryEl.textContent = activeMethod.summary;
+      summaryEl.classList.remove("hidden");
+    } else {
+      summaryEl.classList.add("hidden");
+    }
+
     btnMc.disabled = false;
     btnAlt.disabled = !(plan.alternatives && plan.alternatives.length);
 
-    const steps = plan.steps || [];
-    // Find first non-completed step -> active
+    const steps = activeMethod.steps || [];
     let firstPendingIdx = steps.findIndex((s) => !state.completedSteps.has(s.step));
     if (firstPendingIdx === -1) firstPendingIdx = steps.length;
 
@@ -490,9 +595,22 @@ Item Level: 85
       timeline.appendChild(row);
     });
 
+    // "Por que evitar outros caminhos"
+    if (plan.avoid_methods && plan.avoid_methods.length) {
+      avoidBox.innerHTML = `
+        <h4>⚠ Por que evitar outros caminhos</h4>
+        <ul>
+          ${plan.avoid_methods.map((av) => `<li><strong>${av.method}:</strong> ${av.reason}</li>`).join("")}
+        </ul>
+      `;
+      avoidBox.classList.remove("hidden");
+    } else {
+      avoidBox.classList.add("hidden");
+    }
+
     if (plan.alternatives && plan.alternatives.length) {
       altBox.innerHTML = `
-        <strong style="color:var(--cyan)">🔀 Rotas Alternativas &amp; Dicas de Economia:</strong>
+        <strong style="color:var(--cyan)">💡 Dicas Extras (Crafting Bench / Harvest / Eldritch):</strong>
         <ul style="margin:0.4rem 0 0;padding-left:1.15rem">
           ${plan.alternatives.map((a) => `<li style="margin-bottom:0.25rem">${a}</li>`).join("")}
         </ul>
@@ -513,7 +631,11 @@ Item Level: 85
 
     const combinedQuery = `${state.activeChip} ${state.searchQuery}`.trim().toLowerCase();
     const tokens = combinedQuery ? combinedQuery.split(/\s+/).filter(Boolean) : [];
-    const matchesSearch = (haystack) => !tokens.length || tokens.every((t) => haystack.includes(t));
+    const srcFilter = state.activeSourceChip;
+    const matchesSearch = (haystack, source) => {
+      if (srcFilter && source !== srcFilter) return false;
+      return !tokens.length || tokens.every((t) => haystack.includes(t));
+    };
 
     const interactive = state.mode === "builder";
     area.innerHTML = "";
@@ -546,31 +668,31 @@ Item Level: 85
       stack.className = "mod-cards-stack";
       let countShown = 0;
 
-      // 1. Show active mods on item with "Ativo" badge
+      // 1. Active mods on item
       side.activeMods.forEach((m) => {
         const text = m.text || m.text_template || m.group;
-        const hay = `${text} ${m.group || ""} ${m.source || ""} t${m.tier || ""}`.toLowerCase();
-        if (!matchesSearch(hay)) return;
+        const hay = `${text} ${m.group || ""} ${m.source || ""} ${m.influence || ""} t${m.tier || ""}`.toLowerCase();
+        if (!matchesSearch(hay, m.source || "natural")) return;
         countShown++;
         const card = document.createElement("div");
         card.className = "mod-pool-card active-mod";
         card.innerHTML = `
           <div class="mod-pool-main">
             <div class="mod-pool-title">T${m.tier || 1} · ${text}</div>
-            <div class="mod-pool-sub">Fonte: ${m.source || "natural"} · ilvl ${m.required_level || 1}</div>
+            <div class="mod-pool-sub">Fonte: ${m.influence || m.source || "natural"} · ilvl ${m.required_level || 1}</div>
           </div>
           <span class="active-pill">Ativo</span>
         `;
         stack.appendChild(card);
       });
 
-      // 2. Show available pool tiers (limit to 45 cards per side for snappy UI)
+      // 2. Available pool tiers (limit to 60 cards per side for smooth performance)
       for (const grp of side.groups) {
-        if (countShown >= 45) break;
+        if (countShown >= 60) break;
         for (const tier of grp.tiers || []) {
-          if (countShown >= 45) break;
-          const hay = `${grp.group} ${grp.source} ${grp.influence || ""} t${tier.tier} ${tier.text_template || ""}`.toLowerCase();
-          if (!matchesSearch(hay)) continue;
+          if (countShown >= 60) break;
+          const hay = `${grp.group} ${grp.source} ${grp.influence || ""} ${tier.essence_name || ""} t${tier.tier} ${tier.text_template || ""}`.toLowerCase();
+          if (!matchesSearch(hay, grp.source)) continue;
           countShown++;
 
           const el = document.createElement(interactive ? "button" : "div");
@@ -589,11 +711,21 @@ Item Level: 85
             });
           }
 
+          let badgeTag = "";
+          if (grp.influence) {
+            badgeTag = `<span class="src-tag">${grp.influence}</span>`;
+          } else if (grp.source === "essence") {
+            badgeTag = `<span class="src-tag essence">${tier.essence_name || "essence"}</span>`;
+          } else if (grp.source !== "natural") {
+            badgeTag = `<span class="src-tag ${grp.source}">${grp.source}</span>`;
+          }
+
+          const eqStr = tier.equip_level ? `Req Lvl ${tier.equip_level}` : `ilvl ${tier.required_level}`;
           const rightBadge = interactive && side.canAdd ? `<span class="add-pill">+ Add</span>` : "";
           el.innerHTML = `
             <div class="mod-pool-main">
-              <div class="mod-pool-title">T${tier.tier} · ${tier.text_template}</div>
-              <div class="mod-pool-sub">Peso: ${tier.weight} &nbsp; Chance: ${tier.chance_pct}% · ${grp.source}</div>
+              <div class="mod-pool-title">T${tier.tier} · ${tier.text_template}${badgeTag}</div>
+              <div class="mod-pool-sub">Peso: ${tier.weight} · Chance: ${tier.chance_pct}% · ${eqStr} (ilvl ${tier.required_level})</div>
             </div>
             ${rightBadge}
           `;
@@ -605,7 +737,7 @@ Item Level: 85
         const empty = document.createElement("div");
         empty.className = "empty-state";
         empty.textContent = side.canAdd
-          ? "Nenhum afixo encontrado para esse filtro."
+          ? "Nenhum afixo encontrado para esse filtro / Level Req."
           : "Limite máximo atingido.";
         stack.appendChild(empty);
       }
@@ -646,6 +778,7 @@ Item Level: 85
       const data = await apiPost("/api/parse", { text });
       state.currentItem = data.item;
       state.currentPool = data.pool;
+      state.activeMethodIdx = 0;
       state.completedSteps = new Set([1]);
 
       statusPill.textContent = `✓ Item detectado: ${data.item.name || data.item.base_name} (${data.item.base_name} · ilvl ${data.item.item_level} · ${data.item.rarity})`;
@@ -678,6 +811,34 @@ Item Level: 85
     }
   }
 
+  function populateBaseSelectForClass(itemClass) {
+    const bases = state.basesByClass[itemClass] || [];
+    const sel = $("builder-base");
+    const prev = state.selectedBase;
+    sel.innerHTML = "";
+
+    const reqCap = state.maxReqLevel;
+    const eligible = reqCap ? bases.filter((b) => b.drop_level <= reqCap) : bases;
+    const listToShow = eligible.length ? eligible : bases;
+
+    listToShow.forEach((b) => {
+      const opt = document.createElement("option");
+      opt.value = b.name;
+      opt.textContent = `${b.name} (req lvl ${b.drop_level})`;
+      sel.appendChild(opt);
+    });
+
+    if (prev && listToShow.some((b) => b.name === prev)) {
+      sel.value = prev;
+      state.selectedBase = prev;
+    } else {
+      // Pick highest equippable base by default
+      const best = listToShow[listToShow.length - 1];
+      state.selectedBase = best?.name || null;
+      if (state.selectedBase) sel.value = state.selectedBase;
+    }
+  }
+
   async function syncBuilderItem() {
     if (!state.selectedClass) return;
     const meta = state.catalog?.classes?.[state.selectedClass];
@@ -685,40 +846,32 @@ Item Level: 85
     const maxS = meta ? meta.max_suffixes : 3;
     $("builder-limits-badge").textContent = `Limites: ${maxP}P / ${maxS}S`;
 
-    state.currentItem = {
-      name: state.selectedBase || state.selectedClass,
-      base_name: state.selectedBase || "",
-      item_class: state.selectedClass,
-      rarity: maxP === 1 ? "Magic" : "Rare",
-      item_level: state.ilvl,
-      influences: state.influences,
-      max_prefixes: maxP,
-      max_suffixes: maxS,
-      prefixes: state.selectedPrefixes,
-      suffixes: state.selectedSuffixes,
-      implicits: [],
-    };
-
+    // Pool automatically exposes ALL sources & ALL influences (capped to 2 once 2 influences are picked)
     state.currentPool = await apiPost("/api/pool", {
       item_class: state.selectedClass,
       base_name: state.selectedBase,
-      item_level: state.ilvl,
-      influences: state.influences,
+      item_level: null,
+      max_req_level: state.maxReqLevel,
+      auto_influences: true,
       prefixes: state.selectedPrefixes,
       suffixes: state.selectedSuffixes,
-      sources: state.sources,
+      sources: null,
     });
+
+    state.detectedInfluences = state.currentPool.detected_influences || [];
 
     if (state.selectedPrefixes.length || state.selectedSuffixes.length) {
       try {
         state.currentPlan = await apiPost("/api/plan", {
           item_class: state.selectedClass,
           base_name: state.selectedBase,
-          item_level: state.ilvl,
-          influences: state.influences,
+          item_level: null,
+          max_req_level: state.maxReqLevel,
+          influences: state.detectedInfluences,
           prefixes: state.selectedPrefixes,
           suffixes: state.selectedSuffixes,
         });
+        state.activeMethodIdx = 0;
         state.completedSteps = new Set([1]);
       } catch {
         state.currentPlan = null;
@@ -727,6 +880,21 @@ Item Level: 85
       state.currentPlan = null;
     }
 
+    state.currentItem = {
+      name: state.currentPlan?.base_name || state.selectedBase || state.selectedClass,
+      base_name: state.currentPlan?.base_name || state.selectedBase || "",
+      item_class: state.selectedClass,
+      rarity: maxP === 1 ? "Magic" : "Rare",
+      item_level: state.currentPlan?.recommended_ilvl || state.currentPool.item_level || 86,
+      influences: state.detectedInfluences,
+      max_prefixes: maxP,
+      max_suffixes: maxS,
+      prefixes: state.selectedPrefixes,
+      suffixes: state.selectedSuffixes,
+      implicits: [],
+    };
+
+    updateAutoBadges();
     renderItemCard();
     renderMetricsCard();
     renderPlanHero();
@@ -738,35 +906,17 @@ Item Level: 85
       const data = await apiGet(`/api/bases?item_class=${encodeURIComponent(itemClass)}`);
       state.basesByClass[itemClass] = data.bases || [];
     }
-    const bases = state.basesByClass[itemClass];
-    const sel = $("builder-base");
-    sel.innerHTML = "";
-    bases.forEach((b) => {
-      const opt = document.createElement("option");
-      opt.value = b.name;
-      opt.textContent = `${b.name} (drop lvl ${b.drop_level})`;
-      sel.appendChild(opt);
-    });
-    state.selectedBase = bases[0]?.name || null;
-
-    const meta = state.catalog?.classes?.[itemClass];
-    const supportsInf = Boolean(meta?.supports_influences);
-    const infBox = $("influences-container");
-    infBox.classList.toggle("disabled", !supportsInf);
-    infBox.querySelectorAll('input[name="influence"]').forEach((cb) => {
-      cb.disabled = !supportsInf;
-      if (!supportsInf) cb.checked = false;
-    });
-    if (!supportsInf) state.influences = [];
+    populateBaseSelectForClass(itemClass);
   }
 
   async function handleRunMonteCarlo() {
-    if (!state.currentPlan) return;
+    const activeMethod = getActiveMethodObj();
+    if (!activeMethod) return;
     const mcBox = $("mc-results-box");
     mcBox.classList.remove("hidden");
-    mcBox.innerHTML = `<span style="color:var(--cyan)">Rodando 4.000 simulações Monte Carlo (seed fixa 33042)...</span>`;
+    mcBox.innerHTML = `<span style="color:var(--cyan)">Rodando 4.000 simulações Monte Carlo para ${activeMethod.title} (seed fixa 33042)...</span>`;
     try {
-      const res = await apiPost("/api/simulate", { plan: state.currentPlan, trials: 4000, seed: 33042 });
+      const res = await apiPost("/api/simulate", { plan: activeMethod, trials: 4000, seed: 33042 });
       const fmt = (chaos, divs) => (divs != null && divs >= 0.5 ? `~${divs} Div (${Math.round(chaos)}c)` : `~${Math.round(chaos)}c`);
       mcBox.innerHTML = `
         <strong style="color:var(--cyan)">📊 Resultado Monte Carlo (${res.trials} simulações · seed ${res.seed})</strong>
@@ -850,7 +1000,6 @@ Item Level: 85
       await loadBasesForClass(firstClass);
     }
 
-    // Auto-load Honour Nails example on first open so dashboard looks alive immediately
     $("paste-input").value = SAMPLES.gloves;
     await handleParse();
   }
@@ -871,6 +1020,8 @@ Item Level: 85
     $("btn-new-craft").addEventListener("click", () => {
       state.selectedPrefixes = [];
       state.selectedSuffixes = [];
+      state.maxReqLevel = null;
+      $("builder-req-lvl").value = "";
       switchMode("builder");
     });
 
@@ -908,27 +1059,13 @@ Item Level: 85
       await syncBuilderItem();
     });
 
-    $("builder-ilvl").addEventListener("input", async (e) => {
-      state.ilvl = Math.max(1, Math.min(100, Number(e.target.value) || 1));
+    $("builder-req-lvl").addEventListener("input", async (e) => {
+      const raw = e.target.value.trim();
+      state.maxReqLevel = raw ? Math.max(1, Math.min(100, Number(raw))) : null;
+      if (state.selectedClass) {
+        populateBaseSelectForClass(state.selectedClass);
+      }
       await syncBuilderItem();
-    });
-
-    document.querySelectorAll('input[name="influence"]').forEach((cb) => {
-      cb.addEventListener("change", async () => {
-        state.influences = Array.from(
-          document.querySelectorAll('input[name="influence"]:checked')
-        ).map((el) => el.value);
-        await syncBuilderItem();
-      });
-    });
-
-    document.querySelectorAll('input[name="source"]').forEach((cb) => {
-      cb.addEventListener("change", async () => {
-        state.sources = Array.from(
-          document.querySelectorAll('input[name="source"]:checked')
-        ).map((el) => el.value);
-        await syncBuilderItem();
-      });
     });
 
     $("btn-plan-builder").addEventListener("click", syncBuilderItem);
@@ -948,6 +1085,15 @@ Item Level: 85
         document.querySelectorAll("#quick-chips .chip").forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
         state.activeChip = chip.dataset.chip || "";
+        renderPoolSidebar();
+      });
+    });
+
+    document.querySelectorAll("#source-chips .chip-src").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#source-chips .chip-src").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.activeSourceChip = chip.dataset.src || "";
         renderPoolSidebar();
       });
     });

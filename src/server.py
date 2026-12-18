@@ -110,13 +110,17 @@ class PoECraftApp:
             if not item_class:
                 return HTTPStatus.BAD_REQUEST, {"error": "Missing item_class."}
             try:
+                raw_ilvl = payload.get("item_level")
+                raw_req_lvl = payload.get("max_req_level")
                 pool = compute_mod_pool(
                     self.catalog,
                     item_class=str(item_class),
                     base_name=payload.get("base_name"),
                     tags=payload.get("tags"),
-                    item_level=int(payload.get("item_level", 86)),
+                    item_level=int(raw_ilvl) if raw_ilvl not in (None, "") else None,
+                    max_req_level=int(raw_req_lvl) if raw_req_lvl not in (None, "") else None,
                     influences=payload.get("influences") or [],
+                    auto_influences=bool(payload.get("auto_influences", False)),
                     prefixes=payload.get("prefixes") or [],
                     suffixes=payload.get("suffixes") or [],
                     allowed_sources=payload.get("sources"),
@@ -130,12 +134,15 @@ class PoECraftApp:
             if not item_class:
                 return HTTPStatus.BAD_REQUEST, {"error": "Missing item_class."}
             try:
+                raw_ilvl = payload.get("item_level")
+                raw_req_lvl = payload.get("max_req_level")
                 plan = plan_craft(
                     self.catalog,
                     item_class=str(item_class),
                     base_name=payload.get("base_name"),
                     tags=payload.get("tags"),
-                    item_level=int(payload.get("item_level", 86)),
+                    item_level=int(raw_ilvl) if raw_ilvl not in (None, "") else None,
+                    max_req_level=int(raw_req_lvl) if raw_req_lvl not in (None, "") else None,
                     influences=payload.get("influences") or [],
                     prefixes=payload.get("prefixes") or [],
                     suffixes=payload.get("suffixes") or [],
