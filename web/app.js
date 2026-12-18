@@ -49,6 +49,10 @@ Item Level: 85
     sources: ["natural", "influence"],
     selectedPrefixes: [],
     selectedSuffixes: [],
+    builderSearch: "",
+    pasteSearch: "",
+    lastBuilderPool: null,
+    lastPastePool: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -81,20 +85,40 @@ Item Level: 85
     $("mode-builder").classList.toggle("hidden", mode !== "builder");
   }
 
-  function renderPool(container, pool, interactive) {
+  function filterGroupsByQuery(groups, query) {
+    const q = (query || "").trim().toLowerCase();
+    if (!q) return groups;
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const filtered = [];
+
+    groups.forEach((grp) => {
+      const grpMeta = `${grp.group} ${grp.source} ${grp.influence || ""}`.toLowerCase();
+      const matchingTiers = grp.tiers.filter((tier) => {
+        const haystack = `${grpMeta} t${tier.tier} ilvl ${tier.required_level} ${tier.text_template || ""}`.toLowerCase();
+        return tokens.every((tok) => haystack.includes(tok));
+      });
+      if (matchingTiers.length) {
+        filtered.push({ ...grp, tiers: matchingTiers });
+      }
+    });
+    return filtered;
+  }
+
+  function renderPool(container, pool, interactive, searchQuery = "") {
+    if (!pool) return;
     container.innerHTML = "";
     const sides = [
       {
         title: `Prefixos abertos (${pool.open_prefixes}/${pool.max_prefixes})`,
         cls: "prefix-title",
-        groups: pool.available_prefixes,
+        groups: filterGroupsByQuery(pool.available_prefixes, searchQuery),
         affix: "prefix",
         canAdd: pool.open_prefixes > 0,
       },
       {
         title: `Sufixos abertos (${pool.open_suffixes}/${pool.max_suffixes})`,
         cls: "suffix-title",
-        groups: pool.available_suffixes,
+        groups: filterGroupsByQuery(pool.available_suffixes, searchQuery),
         affix: "suffix",
         canAdd: pool.open_suffixes > 0,
       },
@@ -110,9 +134,13 @@ Item Level: 85
       if (!side.groups.length) {
         const empty = document.createElement("p");
         empty.className = "mod-meta";
-        empty.textContent = side.canAdd
-          ? "Nenhum mod elegível com os filtros atuais."
-          : "Limite máximo atingido para esta classe.";
+        if (!side.canAdd) {
+          empty.textContent = "Limite máximo atingido para esta classe.";
+        } else if ((searchQuery || "").trim()) {
+          empty.textContent = "Nenhum afixo encontrado para essa pesquisa.";
+        } else {
+          empty.textContent = "Nenhum mod elegível com os filtros atuais.";
+        }
         col.appendChild(empty);
       } else {
         side.groups.forEach((grp) => {
@@ -164,6 +192,7 @@ Item Level: 85
     try {
       const data = await apiPost("/api/parse", { text });
       const { item, pool } = data;
+      state.lastPastePool = pool;
 
       $("paste-item-summary").innerHTML = `
         <p><strong>${item.name || item.base_name}</strong> (${item.base_name})</p>
@@ -187,7 +216,7 @@ Item Level: 85
         mods.forEach((m) => {
           const li = document.createElement("li");
           li.className = "mod-item";
-          li.innerHTML = `<div>${m.text}<span class="mod-meta">T${m.tier} · ${m.name} · ${m.source}</span></div>`;
+          li.innerHTML = `<div>${m.text}<span class="mod-meta">T${m.tier} · ${m.source}</span></div>`;
           ul.appendChild(li);
         });
       };
@@ -208,7 +237,7 @@ Item Level: 85
         warnContainer.appendChild(div);
       }
 
-      renderPool($("paste-pool-view"), pool, false);
+      renderPool($("paste-pool-view"), pool, false, state.pasteSearch);
       resultBox.classList.remove("hidden");
     } catch (err) {
       errBox.textContent = err.message;
@@ -231,7 +260,7 @@ Item Level: 85
     $("builder-prefix-count").textContent = `${state.selectedPrefixes.length}/${maxP}`;
     $("builder-suffix-count").textContent = `${state.selectedSuffixes.length}/${maxS}`;
 
-    const draw = (ul, list, affix) => {
+    const draw = (ul, list) => {
       ul.innerHTML = "";
       if (!list.length) {
         ul.innerHTML = `<li class="mod-meta">Nenhum selecionado</li>`;
@@ -241,7 +270,7 @@ Item Level: 85
         const li = document.createElement("li");
         li.className = "mod-item";
         const info = document.createElement("div");
-        info.innerHTML = `${mod.text_template}<span class="mod-meta">T${mod.tier} · ${mod.name} · ${mod.group}</span>`;
+        info.innerHTML = `${mod.text_template}<span class="mod-meta">T${mod.tier} · ilvl ${mod.required_level} · ${mod.source}</span>`;
         const btn = document.createElement("button");
         btn.className = "btn-remove";
         btn.textContent = "Remover";
@@ -256,8 +285,8 @@ Item Level: 85
       });
     };
 
-    draw($("builder-selected-prefixes"), state.selectedPrefixes, "prefix");
-    draw($("builder-selected-suffixes"), state.selectedSuffixes, "suffix");
+    draw($("builder-selected-prefixes"), state.selectedPrefixes);
+    draw($("builder-selected-suffixes"), state.selectedSuffixes);
   }
 
   function addBuilderMod(affix, grp, tier) {
@@ -285,7 +314,8 @@ Item Level: 85
       suffixes: state.selectedSuffixes,
       sources: state.sources,
     });
-    renderPool($("builder-pool-view"), pool, true);
+    state.lastBuilderPool = pool;
+    renderPool($("builder-pool-view"), pool, true, state.builderSearch);
   }
 
   async function loadBasesForClass(itemClass) {
@@ -366,8 +396,25 @@ Item Level: 85
     $("btn-parse").addEventListener("click", handleParse);
     $("btn-clear-paste").addEventListener("click", () => {
       $("paste-input").value = "";
+      $("paste-search").value = "";
+      state.pasteSearch = "";
+      state.lastPastePool = null;
       $("paste-result").classList.add("hidden");
       $("paste-error").classList.add("hidden");
+    });
+
+    $("paste-search").addEventListener("input", (e) => {
+      state.pasteSearch = e.target.value;
+      if (state.lastPastePool) {
+        renderPool($("paste-pool-view"), state.lastPastePool, false, state.pasteSearch);
+      }
+    });
+
+    $("builder-search").addEventListener("input", (e) => {
+      state.builderSearch = e.target.value;
+      if (state.lastBuilderPool) {
+        renderPool($("builder-pool-view"), state.lastBuilderPool, true, state.builderSearch);
+      }
     });
 
     $("builder-class").addEventListener("change", async (e) => {
