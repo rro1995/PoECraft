@@ -135,6 +135,28 @@ Shaper Item"""
         self.assertEqual(status, HTTPStatus.OK)
         self.assertGreaterEqual(len(plan["steps"]), 3)
 
+    def test_plan_jewel_two_mods_matches_alt_aug_strategy(self) -> None:
+        raw = """Item Class: Jewels
+Rarity: Magic
+Vivid Crimson Jewel of Potency
+--------
+Item Level: 83
+--------
+7% increased maximum Life
++11% to Global Critical Strike Multiplier"""
+        parsed = parse_item_text(raw, self.catalog)
+        plan = plan_craft(
+            self.catalog,
+            item_class=parsed["item_class"],
+            base_name=parsed["base_name"],
+            item_level=parsed["item_level"],
+            prefixes=parsed["prefixes"],
+            suffixes=parsed["suffixes"],
+        )
+        self.assertEqual(plan["strategy"], "Alt-Aug (Alteration + Augmentation)")
+        self.assertNotIn("Regal", plan["strategy"])
+        self.assertNotIn("Exalt", plan["strategy"])
+
 
 if __name__ == "__main__":
     unittest.main()

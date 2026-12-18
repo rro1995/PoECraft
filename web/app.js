@@ -42,6 +42,7 @@ Item Level: 85
   const state = {
     catalog: null,
     iconsMap: {},
+    baseIconsMap: { bases: {}, class_fallback: {} },
     basesByClass: {},
     selectedClass: null,
     selectedBase: null,
@@ -57,6 +58,19 @@ Item Level: 85
   };
 
   const $ = (id) => document.getElementById(id);
+
+  function getItemArtHtml(item) {
+    const baseName = item?.base_name || "";
+    const itemClass = item?.item_class || "";
+    const imgUrl =
+      state.baseIconsMap?.bases?.[baseName] ||
+      state.baseIconsMap?.class_fallback?.[itemClass] ||
+      null;
+    if (imgUrl) {
+      return `<img src="${imgUrl}" alt="${baseName || itemClass}" title="${baseName || itemClass}" />`;
+    }
+    return getItemClassSvg(itemClass);
+  }
 
   function getItemClassSvg(itemClass) {
     const cls = (itemClass || "").toLowerCase();
@@ -208,7 +222,7 @@ Item Level: 85
 
     container.innerHTML = `
       <div class="poe-tooltip-header ${isMagic ? "magic" : ""}">
-        <div class="poe-item-art" title="${item.item_class}">${getItemClassSvg(item.item_class)}</div>
+        <div class="poe-item-art" title="${item.base_name || item.item_class}">${getItemArtHtml(item)}</div>
         <div class="poe-tooltip-titles">
           <div class="poe-item-name">${item.name || item.base_name}</div>
           <div class="poe-item-base">${item.base_name}</div>
@@ -633,6 +647,11 @@ Item Level: 85
     } catch {
       state.iconsMap = {};
     }
+    try {
+      state.baseIconsMap = await apiGet("/base_icons_map.json");
+    } catch {
+      state.baseIconsMap = { bases: {}, class_fallback: {} };
+    }
     state.catalog = await apiGet("/api/catalog");
     const classSelect = $("builder-class");
     classSelect.innerHTML = "";
@@ -720,11 +739,13 @@ Item Level: 85
 
     $("builder-base").addEventListener("change", async (e) => {
       state.selectedBase = e.target.value;
+      renderSelectedMods();
       await refreshBuilderPool();
     });
 
     $("builder-ilvl").addEventListener("input", async (e) => {
       state.ilvl = Math.max(1, Math.min(100, Number(e.target.value) || 1));
+      renderSelectedMods();
       await refreshBuilderPool();
     });
 

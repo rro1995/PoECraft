@@ -373,11 +373,6 @@ def plan_craft(
     if max_p == 2 and max_s == 2:
         harvest_hint, fossil_hint = _detect_craft_tag_hint(all_targets)
         use_fracture = len(all_targets) >= 3
-        strategy = (
-            f"Base Fraturada + {harvest_hint or 'Alt-Regal / Harvest'}"
-            if use_fracture
-            else "Alt-Aug-Regal + Exalt"
-        )
 
         # Rank target mods by rarity (lowest hit chance first)
         scored: list[tuple[float, dict[str, Any]]] = []
@@ -389,6 +384,11 @@ def plan_craft(
         scored.sort(key=lambda pair: pair[0])
 
         if use_fracture:
+            strategy = (
+                f"Base Fraturada + {harvest_hint or 'Alt-Regal'} + Exalt"
+                if len(all_targets) == 4
+                else f"Base Fraturada + {harvest_hint or 'Alt-Regal'}"
+            )
             rarest_pct, rarest_mod = scored[0]
             remaining = [m for _, m in scored[1:]]
             steps.append(
@@ -436,6 +436,13 @@ def plan_craft(
                 "Sem base fraturada: role 2 mods com Alteration + Augmentation, aplique Regal Orb para o 3º mod e Exalted Orb para o 4º."
             )
         else:
+            if len(scored) == 1:
+                strategy = "Orb of Alteration"
+            elif scored[1][1]["affix"] != scored[0][1]["affix"]:
+                strategy = "Alt-Aug (Alteration + Augmentation)"
+            else:
+                strategy = "Alt + Regal"
+
             steps.append(
                 _step(
                     step_no,
@@ -446,36 +453,46 @@ def plan_craft(
             )
             step_no += 1
             first_pct, first_mod = scored[0]
-            steps.append(
-                _step(
-                    step_no,
-                    f"Rolar {_mod_label(first_mod)}",
-                    "Orb of Alteration + Augmentation",
-                    (
-                        f"Use Orb of Alteration até acertar {_mod_label(first_mod)}"
-                        + (
-                            f" e Orb of Augmentation para buscar {_mod_label(scored[1][1])}."
-                            if len(scored) >= 2 and scored[1][1]["affix"] != first_mod["affix"]
-                            else "."
-                        )
-                    ),
-                    chance_pct=first_pct or None,
-                    expected_attempts=_expected_attempts(first_pct),
-                )
-            )
-            if len(scored) >= 2 and scored[1][1]["affix"] == first_mod["affix"]:
-                step_no += 1
+            if len(scored) >= 2 and scored[1][1]["affix"] != first_mod["affix"]:
                 second_pct, second_mod = scored[1]
                 steps.append(
                     _step(
                         step_no,
-                        f"Acertar o 2º {first_mod['affix']}: {_mod_label(second_mod)}",
-                        "Regal Orb",
-                        f"Como ambos são {first_mod['affix']}es, aplique Regal Orb para tentar adicionar {_mod_label(second_mod)}.",
-                        chance_pct=second_pct or None,
-                        expected_attempts=_expected_attempts(second_pct),
+                        f"Rolar {_mod_label(first_mod)} e completar com {_mod_label(second_mod)}",
+                        "Orb of Alteration + Augmentation",
+                        (
+                            f"Use Orb of Alteration até acertar {_mod_label(first_mod)} e aplique Orb of Augmentation "
+                            f"quando o outro lado estiver aberto para buscar {_mod_label(second_mod)} "
+                            f"(chance do 2º mod: {second_pct}%)."
+                        ),
+                        chance_pct=first_pct or None,
+                        expected_attempts=_expected_attempts(first_pct),
                     )
                 )
+            else:
+                steps.append(
+                    _step(
+                        step_no,
+                        f"Rolar {_mod_label(first_mod)}",
+                        "Orb of Alteration",
+                        f"Use Orb of Alteration até acertar {_mod_label(first_mod)}.",
+                        chance_pct=first_pct or None,
+                        expected_attempts=_expected_attempts(first_pct),
+                    )
+                )
+                if len(scored) >= 2 and scored[1][1]["affix"] == first_mod["affix"]:
+                    step_no += 1
+                    second_pct, second_mod = scored[1]
+                    steps.append(
+                        _step(
+                            step_no,
+                            f"Acertar o 2º {first_mod['affix']}: {_mod_label(second_mod)}",
+                            "Regal Orb",
+                            f"Como ambos são {first_mod['affix']}es, aplique Regal Orb para tentar adicionar {_mod_label(second_mod)}.",
+                            chance_pct=second_pct or None,
+                            expected_attempts=_expected_attempts(second_pct),
+                        )
+                    )
             if harvest_hint:
                 alternatives.append(f"Alternativa rápida: usar {harvest_hint} diretamente em uma joia Rare.")
 
@@ -825,6 +842,10 @@ def plan_craft(
             step_no += 1
 
     # --- STEP 4: Final Bench Craft ---
+    open_p_slots = max(0, max_p - len(target_prefixes))
+    open_s_slots = max(0, max_s - len(target_suffixes))
+    total_open = open_p_slots + open_s_slots
+
     if bench_mods:
         bench_desc = ", ".join(_mod_label(m) for m in bench_mods)
         steps.append(
@@ -832,21 +853,42 @@ def plan_craft(
                 step_no,
                 f"Finalizar na Crafting Bench: {bench_desc}",
                 "Crafting Bench",
-                f"Com todos os outros afixos prontos e o slot aberto, aplique {bench_desc} diretamente na Crafting Bench.",
+                f"Com todos os outros afixos prontos e o slot aberto, aplique {bench_desc} diretamente na Crafting Bench (custo fixo e zero RNG).",
+                tip="Antes de gastar Exalted Orb em qualquer slot aberto restante, sempre use Bench Block na Crafting Bench para remover o maior grupo indesejado do pool.",
             )
         )
         step_no += 1
-    elif len(target_prefixes) < max_p or len(target_suffixes) < max_s:
-        open_side = "prefixo" if len(target_prefixes) < max_p else "sufixo"
+    elif total_open >= 2:
         steps.append(
             _step(
                 step_no,
-                f"Finalizar slot aberto ({open_side}) na Crafting Bench",
+                "Finalizar com Crafting Bench (ou Multimod)",
                 "Crafting Bench",
-                f"Você ainda terá espaço aberto de {open_side}: finalize com um mod útil da Crafting Bench (ou Bench Block + Exalted Orb).",
+                (
+                    f"O item ainda tem {open_p_slots} prefixo(s) e {open_s_slots} sufixo(s) livres. "
+                    "Você pode finalizar de forma segura aplicando 'Can have up to 3 Crafted Modifiers' (Multimod — 2 Divines) "
+                    "+ 2 afixos garantidos na Crafting Bench, ou aplicar 1 Bench Block + Exalted Orb e finalizar o último slot na Bench."
+                ),
+                tip="A Crafting Bench elimina RNG nos últimos 1–2 afixos e costuma ser muito mais barata do que rolar tudo na sorte.",
             )
         )
         step_no += 1
+    elif total_open == 1:
+        open_side = "prefixo" if open_p_slots > 0 else "sufixo"
+        steps.append(
+            _step(
+                step_no,
+                f"Finalizar o último slot ({open_side}) na Crafting Bench",
+                "Crafting Bench",
+                f"Deixe este último slot de {open_side} para a Crafting Bench (ex.: Vida, Resistência, Velocidade de Ataque/Cast ou Conversão de Dano) — barato e 100% garantido.",
+            )
+        )
+        step_no += 1
+
+    # Always highlight Bench Craft + Harvest Resistance Swap tip for gear/accessories
+    alternatives.append(
+        "Dica de economia com Crafting Bench: sempre verifique se algum afixo-alvo (Resistência, Atributo, Vida, Conversão ou Attack/Cast Speed) pode ser deixado por último na Crafting Bench, e se qualquer Resistência Elemental pode ser trocada via Harvest."
+    )
 
     # Helpful Eldritch Currency alternative for non-influenced armour slots
     if not req_influences and resolved_class in {"Helmet", "Body Armour", "Gloves", "Boots"}:

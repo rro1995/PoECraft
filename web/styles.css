@@ -471,9 +471,28 @@ textarea {
   padding: 4px;
 }
 
-.poe-item-art svg {
-  width: 46px;
-  height: 46px;
+.poe-item-art svg,
+.poe-item-art img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-self: start;
+}
+
+.pool-card {
+  align-self: start;
+}
+
+.pool-scroll {
+  max-height: 640px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .poe-tooltip-titles {
