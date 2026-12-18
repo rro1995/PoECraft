@@ -255,30 +255,37 @@ class TestAIAdvisor(unittest.TestCase):
         self.assertEqual(ctx_bad.exception.status_code, 400)
 
         # POST /api/ai-guide via PoECraftApp with Ollama mocked
-        app = PoECraftApp(schemas_dir=SCHEMAS_DIR, enable_economy=False)
-        ring_mods = app.catalog.get_mods("Ring")
-        p1 = ring_mods["prefixes"][0]["tiers"][0]
-        fake_ollama = _FakeHTTPResponse({"response": "Passo 1: Base Amethyst Ring"})
-        with patch("urllib.request.urlopen", return_value=fake_ollama):
-            status, body = app.handle_post_api(
-                "/api/ai-guide",
-                {
-                    "provider": "ollama",
-                    "model": "qwen3.5:4b",
-                    "ollama_url": "http://localhost:11434",
-                    "item_state": {
-                        "item_class": "Ring",
-                        "base_name": "Amethyst Ring",
-                        "item_level": 84,
-                        "prefixes": [p1],
-                        "suffixes": [],
-                    },
-                    "target_mod_ids": [p1["id"]],
-                },
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            app = PoECraftApp(
+                schemas_dir=SCHEMAS_DIR,
+                enable_economy=False,
+                history_path=Path(tmp) / "ai_history.json",
             )
-            self.assertEqual(status, HTTPStatus.OK)
-            self.assertEqual(body["provider"], "ollama")
-            self.assertIn("Passo 1", body["guide"])
+            ring_mods = app.catalog.get_mods("Ring")
+            p1 = ring_mods["prefixes"][0]["tiers"][0]
+            fake_ollama = _FakeHTTPResponse({"response": "Passo 1: Base Amethyst Ring"})
+            with patch("urllib.request.urlopen", return_value=fake_ollama):
+                status, body = app.handle_post_api(
+                    "/api/ai-guide",
+                    {
+                        "provider": "ollama",
+                        "model": "qwen3.5:4b",
+                        "ollama_url": "http://localhost:11434",
+                        "item_state": {
+                            "item_class": "Ring",
+                            "base_name": "Amethyst Ring",
+                            "item_level": 84,
+                            "prefixes": [p1],
+                            "suffixes": [],
+                        },
+                        "target_mod_ids": [p1["id"]],
+                    },
+                )
+                self.assertEqual(status, HTTPStatus.OK)
+                self.assertEqual(body["provider"], "ollama")
+                self.assertIn("Passo 1", body["guide"])
 
 
 if __name__ == "__main__":

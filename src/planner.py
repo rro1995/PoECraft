@@ -387,9 +387,9 @@ def _build_recombinator_method(
 
     if max_p == 3 and max_s == 3:
         matron_tip = (
-            "Não use Wild Bristle Matron aqui: com prefixos cheios, a besta sorteia aleatoriamente entre os 4 metamods de sufixo em vez de garantir Prefixes Cannot Be Changed."
-            if lock_craft == "Prefixes Cannot Be Changed"
-            else "Com os 3 sufixos cheios, você pode usar a fera Wild Bristle Matron no Menagerie para garantir Suffixes Cannot Be Changed mais barato que 2 Divines."
+            "Atenção 3.30: Não use Wild Bristle Matron para forçar metamod — no patch 3.30 existem locks parciais "
+            "(1/2 mods por 1/2 Divines) e a besta sorteia aleatoriamente entre os metamods disponíveis. "
+            "Se você tiver apenas 1 ou 2 mods no lado protegido, use '1/2 Prefix/Suffix Modifiers cannot be changed' (1 ou 2 Divines) em vez do lock total (4 Divines + taxa da categoria)."
         )
         if not second_mods:
             rec_steps.append(
@@ -399,7 +399,7 @@ def _build_recombinator_method(
                     f"{lock_craft} + Orb of Scouring",
                     (
                         f"Se o resultado vier com {second_label.lower()} indesejados e ao menos 1 slot aberto em {second_label.lower()}, "
-                        f"crafte '{lock_craft}' na Crafting Bench (2 Divines) e aplique Orb of Scouring. "
+                        f"crafte '{lock_craft}' na Crafting Bench (no 3.30: 4 Div + 1 Sacred em Armas, 4 Div + 4 Blessed em Armaduras/Quivers, 4 Div + 8 Exalted em Joias — ou 1/2 Divines se só proteger 1/2 mods) e aplique Orb of Scouring. "
                         f"Se os 3 {second_label.lower()} vierem cheios, use Orb of Annulment antes para tentar abrir 1 vaga."
                     ),
                     tip=matron_tip,
@@ -995,10 +995,20 @@ def plan_craft(
     lock_craft = "Prefixes Cannot Be Changed" if first_side == "prefix" else "Suffixes Cannot Be Changed"
     can_use_eldritch = (not req_influences) and (resolved_class in ELDRITCH_ARMOUR_CLASSES)
 
+    item_cat = str(meta.get("category", ""))
+    if item_cat == "weapon":
+        full_lock_cost = "4 Divines + 1 Sacred Orb"
+    elif item_cat == "accessory":
+        full_lock_cost = "4 Divines + 8 Exalted Orbs"
+    else:
+        full_lock_cost = "4 Divines + 4 Blessed Orbs"
+
     matron_tip = (
-        "Não use Wild Bristle Matron aqui: com prefixos cheios, a besta sorteia aleatoriamente entre os 4 metamods de sufixo em vez de garantir Prefixes Cannot Be Changed."
-        if lock_craft == "Prefixes Cannot Be Changed"
-        else "Dica de economia: com os 3 sufixos cheios, você pode usar a fera Wild Bristle Matron no Menagerie para garantir 'Suffixes Cannot Be Changed' mais barato que 2 Divines."
+        f"Atenção 3.30: Não use Wild Bristle Matron para forçar '{lock_craft}' — no patch 3.30 a besta sorteia "
+        f"aleatoriamente entre vários metamods (incluindo os novos locks parciais de 1/2 mods). "
+        f"Dica 3.30: se houver só 1 mod neste lado, use '1 {'Prefix' if first_side == 'prefix' else 'Suffix'} Modifier cannot be changed' (1 Divine); "
+        f"se houver 2 mods, use '2 {'Prefix' if first_side == 'prefix' else 'Suffix'} Modifiers cannot be changed' (2 Divines); "
+        f"só pague o lock total ({full_lock_cost}) se precisar proteger 3 mods."
     )
 
     first_ess = [m for m in first_mods if m in essence_excl_mods]
@@ -1411,7 +1421,7 @@ def plan_craft(
                 f"Limpar os {second_label} para ficar 0/{max_s if second_label == 'Sufixos' else max_p}",
                 f"{lock_craft} + Orb of Scouring",
                 (
-                    f"• Com pelo menos 1 {second_label[:-1].lower()} aberto: crafte '{lock_craft}' na Crafting Bench (2 Divines) "
+                    f"• Com pelo menos 1 {second_label[:-1].lower()} aberto: crafte '{lock_craft}' na Crafting Bench ({full_lock_cost} no 3.30, ou 1/2 Divines nos locks parciais se proteger apenas 1 ou 2 mods) "
                     f"e use Orb of Scouring. Os {first_label.lower()} ficam intactos e os {second_label.lower()} zeram.\n"
                     f"• Com os 3 {second_label.lower()} cheios: use um Orb of Annulment antes. Se acertar um {second_label[:-1].lower()}, "
                     "siga o passo acima; se apagar um dos mods não fraturados, volte para a etapa anterior."
@@ -1458,7 +1468,7 @@ def plan_craft(
                         (
                             f"Deixe {dominant_orb} como implícito dominante e use Eldritch Chaos Orb "
                             f"(e Eldritch Exalted Orb / Eldritch Orb of Annulment para isolar) até acertar {sec_desc} "
-                            f"nos {second_label.lower()}. Muito mais barato que pagar 2 Divines de metacraft por roll e nunca encosta nos {first_label.lower()}!"
+                            f"nos {second_label.lower()}. Muito mais barato que pagar {full_lock_cost} de metacraft no 3.30 e nunca encosta nos {first_label.lower()}!"
                         ),
                         chance_pct=sec_combined,
                         expected_attempts=_expected_attempts(sec_combined) if sec_combined else None,
@@ -1471,10 +1481,10 @@ def plan_craft(
                     _step(
                         step_no,
                         f"Travar {first_label} ({lock_craft})",
-                        "Metacraft (Crafting Bench — 2 Divines)",
+                        f"Metacraft (Crafting Bench 3.30 — {full_lock_cost})",
                         (
                             f"Com os {first_label.lower()} prontos e pelo menos 1 slot aberto em {second_label.lower()}, "
-                            f"aplique '{lock_craft}' na Crafting Bench (2 Divines). "
+                            f"aplique '{lock_craft}' na Crafting Bench ({full_lock_cost} no 3.30; se proteger só 1 ou 2 mods, use o lock parcial de 1 ou 2 Divines). "
                             f"Se os 3 {second_label.lower()} estiverem cheios, use Orb of Annulment antes para tentar abrir 1 vaga."
                         ),
                         tip=matron_tip,
@@ -1538,7 +1548,7 @@ def plan_craft(
                     f"Adicionar afixo Veiled: {veiled_desc}",
                     f"{lock_craft} + {veiled_orb_name}",
                     (
-                        f"Aplique '{lock_craft}' ({'Wild Bristle Matron se 3 sufixos cheios, ou 2 Divines na Bench' if lock_craft == 'Suffixes Cannot Be Changed' else '2 Divines na Crafting Bench'}) "
+                        f"Aplique '{lock_craft}' ({full_lock_cost} na Crafting Bench 3.30 — ou lock parcial de 1/2 Divines se proteger apenas 1 ou 2 mods) "
                         f"e use um {veiled_orb_name} "
                         + (
                             f"(50% de remover o metacraft e manter {second_non_veiled[0]['text_template']}; se apagar o mod natural, volte ao passo anterior). "
@@ -1671,11 +1681,12 @@ def plan_craft(
         )
 
     alternatives.append(
-        "Dica de economia com Crafting Bench: sempre verifique se algum afixo-alvo (Resistência, Atributo, Vida, Conversão ou Attack/Cast Speed) pode ficar por último na Crafting Bench, e lembre que qualquer Resistência Elemental pode ser trocada na Harvest."
+        "Dica de economia com Crafting Bench & Harvest (3.30): verifique se algum afixo-alvo pode ficar por último na Crafting Bench, "
+        "e lembre que qualquer Resistência Elemental pode ser trocada na Harvest (no 3.30 custa 300 Lifeforce de dois tipos diferentes)."
     )
     if can_use_eldritch:
         alternatives.append(
-            "Alternativa Eldritch: em armaduras sem influência (Helmet, Body Armour, Gloves, Boots), Eldritch Chaos / Exalted / Annulment permitem manipular prefixos ou sufixos separadamente sem pagar 2 Divines por tentativa."
+            "Alternativa Eldritch (3.30): em armaduras sem influência (Helmet, Body Armour, Gloves, Boots), Eldritch Chaos / Exalted / Annulment permitem manipular prefixos ou sufixos separadamente sem pagar 4 Divines + 4 Blessed Orbs por tentativa."
         )
 
     return {

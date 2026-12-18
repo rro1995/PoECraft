@@ -6,3 +6,8 @@ __pycache__/
 data/repoe/*.json
 data/cache/
 data/sessions/
+data/ai_history.json
+poecraft_data/
+build/
+dist/
+*.spec

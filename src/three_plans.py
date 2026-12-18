@@ -222,7 +222,7 @@ def build_three_plans(
     resonator_c = economy.get_chaos("Primitive Chaotic Resonator") or Fraction(2, 1)
 
     is_eldritch_armour = resolved_class in {"Helmet", "Body Armour", "Gloves", "Boots"}
-    metacraft_lock_c = divine_c * Fraction(2, 1)  # Suffixes/Prefixes Cannot Be Changed (allowed)
+    metacraft_lock_c = divine_c * Fraction(4, 1)  # Patch 3.30: full Prefixes/Suffixes Cannot Be Changed costs 4 Div + extra currency
 
     essence_targets = [t for t in targets if t.source == "essence"]
     fossil_targets = [t for t in targets if t.source == "fossil"]
@@ -432,7 +432,7 @@ def build_three_plans(
                         f"Rolar Prefixo T{p_tier} preservando Sufixos",
                         "Suffixes Cannot Be Changed + Harvest Reforge Life",
                         (
-                            f"Aplique 'Suffixes Cannot Be Changed' (2 Divines na Bench) e use Harvest Reforge Life até acertar T{p_tier} {nat_p.label}."
+                            f"Aplique 'Suffixes Cannot Be Changed' (4 Divines + custo da categoria na Bench 3.30) e use Harvest Reforge Life até acertar T{p_tier} {nat_p.label}."
                         ),
                         p_prob,
                         metacraft_lock_c + Fraction(10, 1),
@@ -451,7 +451,7 @@ def build_three_plans(
                     f"Adicionar Prefixo Veiled: {v_t.label}",
                     "Suffixes Cannot Be Changed + Veiled Orb + Bench Block (Jun)",
                     (
-                        f"Com os 3 sufixos prontos e o prefixo principal isolado, aplique 'Suffixes Cannot Be Changed' (2 Divines) "
+                        f"Com os 3 sufixos prontos e o prefixo principal isolado, aplique 'Suffixes Cannot Be Changed' (4 Divines + 4 Blessed em armaduras no 3.30) "
                         f"e use Veiled Orb (50% de manter o prefixo natural). Antes de dar Unveil na Jun, bloqueie na Bench o mod de maior peso "
                         f"(ex.: +Mana ou Conversion indesejada) e revele {v_t.label}."
                     ),

@@ -251,13 +251,41 @@
 
             <div id="ai-error" class="alert-error hidden"></div>
 
+            <div id="ai-history-match-banner" class="history-match-banner hidden">
+              <div class="history-match-text" id="ai-history-match-text"></div>
+              <button id="btn-load-matched-history" class="btn-outline btn-sm">📜 Abrir do Histórico (Grátis)</button>
+            </div>
+
             <div id="ai-empty-hint" class="empty-state hero-empty">
-              Cole um item ou monte seus afixos ao lado e clique em <strong>✨ Gerar guia com IA</strong>. Em caso de oscilação (HTTP 429/503), o servidor faz até 3 tentativas automáticas.
+              Cole um item ou monte seus afixos ao lado e clique em <strong>✨ Gerar guia com IA</strong>. Em caso de oscilação (HTTP 429/503), o servidor faz até 3 tentativas automáticas. Todos os guias gerados ficam salvos no histórico abaixo.
             </div>
 
             <div id="ai-output-card" class="ai-output-card hidden">
-              <div class="ai-output-meta" id="ai-output-meta"></div>
+              <div class="ai-output-header">
+                <div class="ai-output-meta" id="ai-output-meta"></div>
+                <div class="ai-output-actions">
+                  <button id="btn-copy-ai-guide" class="btn-outline btn-sm" title="Copiar guia formatado para a área de transferência">📋 Copiar</button>
+                  <button id="btn-download-ai-md" class="btn-outline btn-sm" title="Baixar guia em Markdown (.md) para ler depois ou enviar no Discord">📄 Baixar .md</button>
+                </div>
+              </div>
               <div class="ai-output-content" id="ai-output-content"></div>
+            </div>
+
+            <!-- SAVED AI GUIDE HISTORY (NO API CALL NEEDED TO REVIEW) -->
+            <div id="ai-history-section" class="history-section">
+              <div class="history-header">
+                <div class="history-title-group">
+                  <span class="card-kicker" style="margin: 0;">📜 HISTÓRICO DE GUIAS SALVOS</span>
+                  <span id="history-count-badge" class="status-pill info">0 salvos</span>
+                </div>
+                <button id="btn-clear-history" class="btn-outline btn-sm hidden">🗑 Limpar histórico</button>
+              </div>
+              <div class="history-sub">
+                Clique em qualquer item salvo para rever o guia instantaneamente <strong>sem gastar requisições da API</strong>.
+              </div>
+              <div id="ai-history-list" class="history-list">
+                <div class="empty-state">Nenhum guia salvo ainda. Gere seu primeiro guia com IA acima!</div>
+              </div>
             </div>
           </div>
         </div>
@@ -304,12 +332,40 @@
           </div>
 
           <button id="btn-export-json" class="btn-outline btn-full">
-            ⬇ Exportar Dados / JSON
+            ⬇ Exportar Guia / Backup
           </button>
         </div>
       </aside>
     </section>
   </main>
+
+  <!-- EXPORT MODAL (CLEAR EXPLANATION OF EACH EXPORT FORMAT) -->
+  <div id="export-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="export-modal-title">⬇ Exportar Item &amp; Guia de Craft</h3>
+        <button id="btn-close-export-modal" class="btn-outline btn-sm" aria-label="Fechar">✕</button>
+      </div>
+      <p class="modal-desc">
+        Escolha como deseja salvar ou compartilhar o item atual e o guia gerado pela IA:
+      </p>
+      <div class="export-options-grid">
+        <button id="btn-modal-export-md" class="export-option-btn">
+          <strong>📄 Baixar Guia Legível (.md)</strong>
+          <span>Salva o item, os mods e o passo a passo da IA em arquivo de texto/Markdown (abre no Bloco de Notas, Obsidian ou Discord).</span>
+        </button>
+        <button id="btn-modal-copy-md" class="export-option-btn">
+          <strong>📋 Copiar Guia para Área de Transferência</strong>
+          <span>Copia o resumo do item e o guia completo para colar direto no Discord, bloco de notas ou conversa.</span>
+        </button>
+        <button id="btn-modal-export-json" class="export-option-btn">
+          <strong>💾 Baixar Backup Técnico (.json)</strong>
+          <span>Salva os dados estruturados completos (item, modificadores detectados, guia da IA e metadados) para backup ou integração.</span>
+        </button>
+      </div>
+      <div id="export-modal-feedback" class="export-feedback hidden"></div>
+    </div>
+  </div>
 
   <script src="/app.js"></script>
 </body>

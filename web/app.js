@@ -97,6 +97,11 @@ Item Level: 85
     activeChip: "",
     activeSourceChip: "",
     pasteCollapsed: false,
+    // AI guide & saved history state
+    currentAiGuide: null,
+    aiHistory: [],
+    activeHistoryId: null,
+    matchedHistoryEntry: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -805,6 +810,7 @@ Item Level: 85
       renderMetricsCard();
       renderPlanHero();
       renderPoolSidebar();
+      checkHistoryMatchForCurrentItem();
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
@@ -899,6 +905,7 @@ Item Level: 85
     renderMetricsCard();
     renderPlanHero();
     renderPoolSidebar();
+    checkHistoryMatchForCurrentItem();
   }
 
   async function loadBasesForClass(itemClass) {
@@ -932,19 +939,312 @@ Item Level: 85
     }
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderSimpleMarkdown(md) {
+    const escaped = escapeHtml(md || "");
+    const lines = escaped.split("\n");
+    const out = [];
+    let inUl = false;
+    const closeUl = () => {
+      if (inUl) {
+        out.push("</ul>");
+        inUl = false;
+      }
+    };
+    const inlineFmt = (txt) =>
+      txt
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+    lines.forEach((raw) => {
+      const line = raw.trim();
+      if (!line) {
+        closeUl();
+        return;
+      }
+      if (line.startsWith("### ")) {
+        closeUl();
+        out.push(`<h4>${inlineFmt(line.slice(4))}</h4>`);
+      } else if (line.startsWith("## ") || line.startsWith("# ")) {
+        closeUl();
+        out.push(`<h3>${inlineFmt(line.replace(/^#+\s+/, ""))}</h3>`);
+      } else if (/^[-*]\s+/.test(line)) {
+        if (!inUl) {
+          out.push("<ul>");
+          inUl = true;
+        }
+        out.push(`<li>${inlineFmt(line.replace(/^[-*]\s+/, ""))}</li>`);
+      } else {
+        closeUl();
+        out.push(`<p>${inlineFmt(line)}</p>`);
+      }
+    });
+    closeUl();
+    return out.join("");
+  }
+
+  function formatHistoryDate(isoStr) {
+    if (!isoStr) return "";
+    try {
+      const d = new Date(isoStr);
+      return d.toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    } catch {
+      return isoStr;
+    }
+  }
+
+  function buildMarkdownReport() {
+    const item = state.currentItem;
+    const lines = [];
+    const title = item ? `${item.name || item.base_name} (${item.base_name || item.item_class})` : "PoECraft Item";
+    lines.push(`# PoECraft — ${title}`);
+    lines.push("");
+    if (item) {
+      lines.push(`- **Classe:** ${item.item_class || "-"}`);
+      lines.push(`- **Base:** ${item.base_name || "-"}`);
+      lines.push(`- **Item Level:** ${item.item_level || "-"}`);
+      if (item.influences && item.influences.length) {
+        lines.push(`- **Influências:** ${item.influences.join(", ")}`);
+      }
+      const mods = [...(item.prefixes || []), ...(item.suffixes || [])];
+      if (mods.length) {
+        lines.push("");
+        lines.push("## Modificadores");
+        mods.forEach((m) => {
+          const kind = (item.prefixes || []).includes(m) ? "Prefixo" : "Sufixo";
+          lines.push(`- [${kind} | T${m.tier ?? "?"}] ${m.text || m.text_template || m.id}`);
+        });
+      }
+    }
+    if (state.currentAiGuide && state.currentAiGuide.guide) {
+      lines.push("");
+      lines.push(
+        `## Guia de Craft com IA (${state.currentAiGuide.provider === "gemini" ? "Google AI Studio" : "Ollama Local"} · ${state.currentAiGuide.model})`
+      );
+      lines.push("");
+      lines.push(state.currentAiGuide.guide);
+    } else if (state.currentPlan && state.currentPlan.steps && state.currentPlan.steps.length) {
+      lines.push("");
+      lines.push(`## Guia Determinístico (${state.currentPlan.strategy})`);
+      state.currentPlan.steps.forEach((st) => {
+        lines.push(`${st.step}. **${st.title}** (${st.method}): ${st.description}`);
+      });
+    } else {
+      lines.push("");
+      lines.push("*(Nenhum guia gerado ainda para este item.)*");
+    }
+    return lines.join("\n");
+  }
+
+  function downloadFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function showExportFeedback(msg) {
+    const box = $("export-modal-feedback");
+    if (!box) return;
+    box.textContent = msg;
+    box.classList.remove("hidden");
+  }
+
+  function handleExportMarkdown() {
+    const slug = (state.currentItem?.base_name || "craft").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    downloadFile(`poecraft-${slug}.md`, buildMarkdownReport(), "text/markdown;charset=utf-8");
+    showExportFeedback(`✓ Arquivo poecraft-${slug}.md baixado com sucesso!`);
+  }
+
+  async function handleCopyMarkdown() {
+    const text = buildMarkdownReport();
+    try {
+      await navigator.clipboard.writeText(text);
+      showExportFeedback("✓ Guia copiado! Cole (Ctrl+V) no Discord ou Bloco de Notas.");
+      const quickBtn = $("btn-copy-ai-guide");
+      if (quickBtn) {
+        const orig = quickBtn.textContent;
+        quickBtn.textContent = "✓ Copiado!";
+        setTimeout(() => {
+          quickBtn.textContent = orig;
+        }, 1800);
+      }
+    } catch {
+      showExportFeedback("Não foi possível copiar automaticamente. Use 'Baixar Guia Legível (.md)'.");
+    }
+  }
+
   function handleExportJson() {
     const payload = {
       exported_at: new Date().toISOString(),
       item: state.currentItem,
+      ai_guide: state.currentAiGuide,
       plan: state.currentPlan,
     };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `poecraft-${(state.currentItem?.base_name || "plan").toLowerCase().replace(/\s+/g, "_")}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    const slug = (state.currentItem?.base_name || "plan").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+    downloadFile(`poecraft-${slug}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+    showExportFeedback(`✓ Backup poecraft-${slug}.json baixado com sucesso!`);
+  }
+
+  function openExportModal() {
+    $("export-modal-feedback").classList.add("hidden");
+    $("export-modal").classList.remove("hidden");
+  }
+
+  function closeExportModal() {
+    $("export-modal").classList.add("hidden");
+  }
+
+  function displayAiGuide(guideObj, fromHistory = false) {
+    state.currentAiGuide = guideObj;
+    const outCard = $("ai-output-card");
+    const emptyHint = $("ai-empty-hint");
+    const errBox = $("ai-error");
+    if (errBox) errBox.classList.add("hidden");
+    if (emptyHint) emptyHint.classList.add("hidden");
+
+    const provLabel = guideObj.provider === "gemini" ? "Google AI Studio" : "Ollama Local";
+    const originTag = fromHistory
+      ? `📜 Carregado do histórico (${formatHistoryDate(guideObj.created_at)}) — 0 chamadas de API`
+      : `✨ Recém-gerado e salvo no histórico`;
+    $("ai-output-meta").textContent = `${originTag} · ${provLabel} (${guideObj.model})`;
+    $("ai-output-content").innerHTML = renderSimpleMarkdown(guideObj.guide || "");
+    outCard.classList.remove("hidden");
+  }
+
+  function checkHistoryMatchForCurrentItem() {
+    const banner = $("ai-history-match-banner");
+    const bannerText = $("ai-history-match-text");
+    if (!banner || !state.currentItem) {
+      if (banner) banner.classList.add("hidden");
+      state.matchedHistoryEntry = null;
+      return;
+    }
+    const curBase = (state.currentItem.base_name || "").toLowerCase();
+    const curClass = (state.currentItem.item_class || "").toLowerCase();
+    const curMods = [...(state.currentItem.prefixes || []), ...(state.currentItem.suffixes || [])]
+      .map((m) => String(m.id || m.group || m.text || "").toLowerCase())
+      .filter(Boolean)
+      .sort()
+      .join("|");
+
+    const match = (state.aiHistory || []).find((entry) => {
+      if ((entry.base_name || "").toLowerCase() !== curBase) return false;
+      if ((entry.item_class || "").toLowerCase() !== curClass) return false;
+      const eMods = (entry.target_mod_ids || [])
+        .map((id) => String(id).toLowerCase())
+        .sort()
+        .join("|");
+      return curMods && eMods === curMods;
+    });
+
+    state.matchedHistoryEntry = match || null;
+    if (match && state.activeHistoryId !== match.id) {
+      bannerText.textContent = `📜 Você já gerou um guia para "${match.item_title}" em ${formatHistoryDate(match.created_at)} (${match.model}).`;
+      banner.classList.remove("hidden");
+    } else {
+      banner.classList.add("hidden");
+    }
+  }
+
+  function applyHistoryEntry(entry) {
+    if (!entry) return;
+    state.activeHistoryId = entry.id;
+    if (entry.item_state) {
+      state.currentItem = entry.item_state;
+      renderItemCard();
+    }
+    displayAiGuide(entry, true);
+    $("ai-history-match-banner").classList.add("hidden");
+    renderAiHistory();
+  }
+
+  async function deleteHistoryEntry(entryId) {
+    try {
+      const res = await apiPost("/api/history/delete", { id: entryId });
+      state.aiHistory = res.entries || [];
+      if (state.activeHistoryId === entryId) {
+        state.activeHistoryId = null;
+      }
+      renderAiHistory();
+      checkHistoryMatchForCurrentItem();
+    } catch {
+      // ignore transient delete errors
+    }
+  }
+
+  async function clearAiHistory() {
+    try {
+      const res = await apiPost("/api/history/delete", { clear_all: true });
+      state.aiHistory = res.entries || [];
+      state.activeHistoryId = null;
+      renderAiHistory();
+      checkHistoryMatchForCurrentItem();
+    } catch {
+      // ignore
+    }
+  }
+
+  function renderAiHistory() {
+    const listEl = $("ai-history-list");
+    const badge = $("history-count-badge");
+    const clearBtn = $("btn-clear-history");
+    if (!listEl) return;
+    const entries = state.aiHistory || [];
+    if (badge) badge.textContent = `${entries.length} ${entries.length === 1 ? "salvo" : "salvos"}`;
+    if (clearBtn) clearBtn.classList.toggle("hidden", entries.length === 0);
+
+    if (!entries.length) {
+      listEl.innerHTML = `<div class="empty-state">Nenhum guia salvo ainda. Gere seu primeiro guia com IA acima!</div>`;
+      return;
+    }
+
+    listEl.innerHTML = "";
+    entries.forEach((entry) => {
+      const row = document.createElement("div");
+      row.className = `history-item${state.activeHistoryId === entry.id ? " active" : ""}`;
+      const provLabel = entry.provider === "gemini" ? "Gemini" : "Ollama";
+      const modsPreview = (entry.mod_summary || []).slice(0, 3).join(" · ");
+      row.innerHTML = `
+        <div class="history-item-main">
+          <div class="history-item-title">${escapeHtml(entry.item_title || entry.base_name)}</div>
+          <div class="history-item-meta">${escapeHtml(entry.item_class)} · ilvl ${escapeHtml(entry.item_level ?? "?")} · ${provLabel} (${escapeHtml(entry.model)}) · ${escapeHtml(formatHistoryDate(entry.created_at))}</div>
+          ${modsPreview ? `<div class="history-item-mods">${escapeHtml(modsPreview)}</div>` : ""}
+        </div>
+        <button class="history-item-del" title="Remover do histórico">✕</button>
+      `;
+      row.addEventListener("click", () => applyHistoryEntry(entry));
+      row.querySelector(".history-item-del").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        deleteHistoryEntry(entry.id);
+      });
+      listEl.appendChild(row);
+    });
+  }
+
+  async function loadAiHistory() {
+    try {
+      const data = await apiGet("/api/history");
+      state.aiHistory = data.entries || [];
+    } catch {
+      state.aiHistory = [];
+    }
+    renderAiHistory();
   }
 
   async function initApp() {
@@ -969,6 +1269,8 @@ Item Level: 85
     } catch {
       $("economy-badge").textContent = "Preços offline";
     }
+
+    await loadAiHistory();
 
     state.catalog = await apiGet("/api/catalog");
     const classSel = $("builder-class");
@@ -1044,6 +1346,7 @@ Item Level: 85
       renderMetricsCard();
       renderPlanHero();
       renderPoolSidebar();
+      checkHistoryMatchForCurrentItem();
     });
 
     $("builder-class").addEventListener("change", async (e) => {
@@ -1103,8 +1406,24 @@ Item Level: 85
       $("alternatives-box").classList.toggle("hidden");
     });
 
-    $("btn-export-json").addEventListener("click", handleExportJson);
-    $("btn-top-export").addEventListener("click", handleExportJson);
+    // Clear Export Modal & Quick AI Guide Export Buttons
+    $("btn-export-json").addEventListener("click", openExportModal);
+    $("btn-top-export").addEventListener("click", openExportModal);
+    $("btn-close-export-modal").addEventListener("click", closeExportModal);
+    $("export-modal").addEventListener("click", (e) => {
+      if (e.target === $("export-modal")) closeExportModal();
+    });
+    $("btn-modal-export-md").addEventListener("click", handleExportMarkdown);
+    $("btn-modal-copy-md").addEventListener("click", handleCopyMarkdown);
+    $("btn-modal-export-json").addEventListener("click", handleExportJson);
+    $("btn-copy-ai-guide").addEventListener("click", handleCopyMarkdown);
+    $("btn-download-ai-md").addEventListener("click", handleExportMarkdown);
+
+    // History controls
+    $("btn-load-matched-history").addEventListener("click", () => {
+      if (state.matchedHistoryEntry) applyHistoryEntry(state.matchedHistoryEntry);
+    });
+    $("btn-clear-history").addEventListener("click", clearAiHistory);
 
     // Center view switcher: AI Guide (default) + Deterministic Engine in Standby via checkbox
     const setCenterView = (view) => {
@@ -1187,56 +1506,6 @@ Item Level: 85
       }
     });
 
-    const escapeHtml = (str) =>
-      String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-
-    const renderSimpleMarkdown = (md) => {
-      const escaped = escapeHtml(md || "");
-      const lines = escaped.split("\n");
-      const out = [];
-      let inUl = false;
-      const closeUl = () => {
-        if (inUl) {
-          out.push("</ul>");
-          inUl = false;
-        }
-      };
-      const inlineFmt = (txt) =>
-        txt
-          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-          .replace(/`([^`]+)`/g, "<code>$1</code>");
-
-      lines.forEach((raw) => {
-        const line = raw.trim();
-        if (!line) {
-          closeUl();
-          return;
-        }
-        if (line.startsWith("### ")) {
-          closeUl();
-          out.push(`<h4>${inlineFmt(line.slice(4))}</h4>`);
-        } else if (line.startsWith("## ") || line.startsWith("# ")) {
-          closeUl();
-          out.push(`<h3>${inlineFmt(line.replace(/^#+\s+/, ""))}</h3>`);
-        } else if (/^[-*]\s+/.test(line)) {
-          if (!inUl) {
-            out.push("<ul>");
-            inUl = true;
-          }
-          out.push(`<li>${inlineFmt(line.replace(/^[-*]\s+/, ""))}</li>`);
-        } else {
-          closeUl();
-          out.push(`<p>${inlineFmt(line)}</p>`);
-        }
-      });
-      closeUl();
-      return out.join("");
-    };
-
     $("btn-generate-ai").addEventListener("click", async () => {
       const errBox = $("ai-error");
       const loading = $("ai-loading");
@@ -1284,9 +1553,16 @@ Item Level: 85
           target_mod_ids: targetIds,
         });
 
-        $("ai-output-meta").textContent = `Provedor: ${res.provider === "gemini" ? "Google AI Studio" : "Ollama Local"} · Modelo: ${res.model} · Contexto real RePoE: ${res.prompt_chars} caracteres`;
-        $("ai-output-content").innerHTML = renderSimpleMarkdown(res.guide);
-        outCard.classList.remove("hidden");
+        if (res.history_entry) {
+          state.activeHistoryId = res.history_entry.id;
+          state.aiHistory = [
+            res.history_entry,
+            ...(state.aiHistory || []).filter((e) => e.id !== res.history_entry.id),
+          ];
+          renderAiHistory();
+        }
+        $("ai-history-match-banner").classList.add("hidden");
+        displayAiGuide(res, false);
       } catch (err) {
         errBox.textContent = err.message;
         errBox.classList.remove("hidden");

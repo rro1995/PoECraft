@@ -22,8 +22,12 @@ def _infer_step_currency(method: str) -> tuple[str, Fraction]:
         return "Veiled Exalted Orb+Metacraft", Fraction(1, 1)
     if "veiled" in low:
         return "Veiled Exalted Orb", Fraction(1, 1)
-    if "metacraft" in low or "cannot be changed" in low:
+    if "1 prefix" in low or "1 suffix" in low:
+        return "Divine Orb", Fraction(1, 1)
+    if "2 prefix" in low or "2 suffix" in low or "multimod" in low or "3 crafted" in low:
         return "Divine Orb", Fraction(2, 1)
+    if "metacraft" in low or "cannot be changed" in low:
+        return "Divine Orb", Fraction(4, 1)
     if "eldritch chaos" in low:
         return "Eldritch Chaos Orb", Fraction(1, 1)
     if "hollow" in low or "fóssil" in low or "fossil" in low or "resonator" in low:
@@ -67,7 +71,7 @@ def _cost_per_attempt(currency_key: str, qty: Fraction, economy: EconomySnapshot
         veiled_c = economy.get_chaos("Veiled Exalted Orb") or economy.get_chaos("Veiled Orb")
         if div_c is None or veiled_c is None:
             return None
-        return div_c * Fraction(2, 1) + veiled_c
+        return div_c * Fraction(4, 1) + veiled_c
     unit = economy.get_chaos(currency_key)
     if unit is None:
         return None
@@ -111,7 +115,7 @@ def _compute_steps_metrics(
 
         if qty > 0:
             if currency_key == "Veiled Exalted Orb+Metacraft":
-                for sub_name, sub_qty in (("Divine Orb", 2.0 * eff_attempts), ("Veiled Exalted Orb", eff_attempts)):
+                for sub_name, sub_qty in (("Divine Orb", 4.0 * eff_attempts), ("Veiled Exalted Orb", eff_attempts)):
                     rec = breakdown_map.setdefault(sub_name, {"name": sub_name, "count": 0.0})
                     rec["count"] = round(rec["count"] + sub_qty, 1)
             else:

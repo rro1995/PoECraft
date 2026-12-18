@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, urlparse
 from src.ai_advisor import AIAdvisorError, generate_ai_guide
 from src.catalog import Catalog
 from src.economy import EconomyClient, EconomySnapshot, EconomyUnavailableError
+from src.history import DEFAULT_HISTORY_PATH, AIHistoryStore
 from src.parser import parse_item_text
 from src.plan_metrics import enrich_plan_with_metrics, simulate_enriched_plan
 from src.planner import plan_craft
@@ -30,11 +31,13 @@ class PoECraftApp:
         web_dir: Path | str = Path("web"),
         *,
         enable_economy: bool = True,
+        history_path: Path | str | None = None,
     ) -> None:
         self.catalog = Catalog(schemas_dir=schemas_dir)
         self.web_dir = Path(web_dir)
         self._enable_economy = enable_economy
         self._economy_client = EconomyClient() if enable_economy else None
+        self.history_store = AIHistoryStore(history_path or DEFAULT_HISTORY_PATH)
 
     def _get_economy_safe(self) -> EconomySnapshot | None:
         if not self._enable_economy or self._economy_client is None:
@@ -47,6 +50,9 @@ class PoECraftApp:
     def handle_get_api(self, path: str, query: dict[str, list[str]]) -> tuple[int, dict[str, Any]]:
         if path == "/api/catalog":
             return HTTPStatus.OK, self.catalog.index
+
+        if path == "/api/history":
+            return HTTPStatus.OK, {"entries": self.history_store.list_entries()}
 
         if path == "/api/economy":
             snap = self._get_economy_safe()
@@ -233,11 +239,31 @@ class PoECraftApp:
                         "costs": deterministic_plan.get("metrics"),
                     },
                 )
+                saved_entry = self.history_store.save_entry(
+                    item_state=item_state,
+                    target_mod_ids=target_mod_ids,
+                    provider=str(ai_result.get("provider") or provider),
+                    model=str(ai_result.get("model") or ""),
+                    guide=str(ai_result.get("guide") or ""),
+                    prompt_chars=int(ai_result.get("prompt_chars") or 0),
+                )
+                ai_result["history_id"] = saved_entry["id"]
+                ai_result["history_entry"] = saved_entry
                 return HTTPStatus.OK, ai_result
             except AIAdvisorError as exc:
                 return exc.status_code, {"error": str(exc)}
             except (ValueError, KeyError, TypeError) as exc:
                 return HTTPStatus.BAD_REQUEST, {"error": str(exc)}
+
+        if path == "/api/history/delete":
+            if payload.get("clear_all"):
+                deleted_count = self.history_store.clear()
+                return HTTPStatus.OK, {"ok": True, "deleted": deleted_count, "entries": []}
+            entry_id = str(payload.get("id") or "").strip()
+            if not entry_id:
+                return HTTPStatus.BAD_REQUEST, {"error": "Missing history entry id."}
+            deleted = self.history_store.delete_entry(entry_id)
+            return HTTPStatus.OK, {"ok": deleted, "entries": self.history_store.list_entries()}
 
         return HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {path}"}
 
@@ -301,8 +327,9 @@ def create_server(
     port: int = 8000,
     schemas_dir: Path | str = Path("schemas"),
     web_dir: Path | str = Path("web"),
+    history_path: Path | str | None = None,
 ) -> ThreadingHTTPServer:
-    app = PoECraftApp(schemas_dir=schemas_dir, web_dir=web_dir)
+    app = PoECraftApp(schemas_dir=schemas_dir, web_dir=web_dir, history_path=history_path)
     return ThreadingHTTPServer((host, port), make_handler(app))
 
 
