@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlparse
 
 from src.catalog import Catalog
 from src.parser import parse_item_text
+from src.planner import plan_craft
 from src.pool import compute_mod_pool
 
 
@@ -89,6 +90,25 @@ class PoECraftApp:
                     allowed_sources=payload.get("sources"),
                 )
                 return HTTPStatus.OK, pool
+            except (ValueError, KeyError) as exc:
+                return HTTPStatus.BAD_REQUEST, {"error": str(exc)}
+
+        if path == "/api/plan":
+            item_class = payload.get("item_class")
+            if not item_class:
+                return HTTPStatus.BAD_REQUEST, {"error": "Missing item_class."}
+            try:
+                plan = plan_craft(
+                    self.catalog,
+                    item_class=str(item_class),
+                    base_name=payload.get("base_name"),
+                    tags=payload.get("tags"),
+                    item_level=int(payload.get("item_level", 86)),
+                    influences=payload.get("influences") or [],
+                    prefixes=payload.get("prefixes") or [],
+                    suffixes=payload.get("suffixes") or [],
+                )
+                return HTTPStatus.OK, plan
             except (ValueError, KeyError) as exc:
                 return HTTPStatus.BAD_REQUEST, {"error": str(exc)}
 

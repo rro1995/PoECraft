@@ -175,12 +175,86 @@ Item Level: 85
     });
   }
 
+  function renderCraftPlan(cardEl, strategyEl, bodyEl, plan) {
+    strategyEl.textContent = plan.strategy;
+    bodyEl.innerHTML = "";
+
+    const meta = document.createElement("p");
+    meta.className = "mod-meta";
+    meta.innerHTML = `Base: <strong>${plan.base_name}</strong> (${plan.item_class}) · Item Level mínimo necessário: <strong>ilvl ${plan.min_item_level}+</strong>`;
+    bodyEl.appendChild(meta);
+
+    if (plan.warnings && plan.warnings.length) {
+      const warn = document.createElement("div");
+      warn.className = "warning-box";
+      warn.textContent = plan.warnings.join(" — ");
+      bodyEl.appendChild(warn);
+    }
+
+    const stepsWrap = document.createElement("div");
+    stepsWrap.className = "plan-steps";
+
+    (plan.steps || []).forEach((s) => {
+      const box = document.createElement("div");
+      box.className = "plan-step";
+
+      const head = document.createElement("div");
+      head.className = "plan-step-header";
+      head.innerHTML = `<span class="plan-step-title">Passo ${s.step}: ${s.title}</span><span class="method-pill">${s.method}</span>`;
+      box.appendChild(head);
+
+      const details = document.createElement("p");
+      details.className = "plan-step-details";
+      details.textContent = s.details;
+      box.appendChild(details);
+
+      if (s.chance_pct != null || s.expected_attempts != null) {
+        const stats = document.createElement("div");
+        stats.className = "plan-step-stats";
+        const parts = [];
+        if (s.chance_pct != null) parts.push(`Chance estimada: ${s.chance_pct}%`);
+        if (s.expected_attempts != null) parts.push(`Média: ~${s.expected_attempts} tentativas`);
+        stats.textContent = parts.join(" · ");
+        box.appendChild(stats);
+      }
+
+      if (s.tip) {
+        const tip = document.createElement("div");
+        tip.className = "plan-step-tip";
+        tip.textContent = `Dica: ${s.tip}`;
+        box.appendChild(tip);
+      }
+
+      stepsWrap.appendChild(box);
+    });
+
+    bodyEl.appendChild(stepsWrap);
+
+    if (plan.alternatives && plan.alternatives.length) {
+      const alt = document.createElement("div");
+      alt.className = "plan-alternatives";
+      alt.innerHTML = `<strong>Rotas alternativas:</strong>`;
+      const ul = document.createElement("ul");
+      plan.alternatives.forEach((txt) => {
+        const li = document.createElement("li");
+        li.textContent = txt;
+        ul.appendChild(li);
+      });
+      alt.appendChild(ul);
+      bodyEl.appendChild(alt);
+    }
+
+    cardEl.classList.remove("hidden");
+  }
+
   // --- MODO PASTE ---
   async function handleParse() {
     const text = $("paste-input").value.trim();
     const errBox = $("paste-error");
     const resultBox = $("paste-result");
+    const planCard = $("paste-plan-card");
     errBox.classList.add("hidden");
+    planCard.classList.add("hidden");
 
     if (!text) {
       errBox.textContent = "Cole o texto de um item antes de analisar.";
@@ -239,6 +313,19 @@ Item Level: 85
 
       renderPool($("paste-pool-view"), pool, false, state.pasteSearch);
       resultBox.classList.remove("hidden");
+
+      if (item.prefixes.length || item.suffixes.length) {
+        const plan = await apiPost("/api/plan", {
+          item_class: item.item_class,
+          base_name: item.base_name,
+          tags: item.tags,
+          item_level: item.item_level,
+          influences: item.influences,
+          prefixes: item.prefixes,
+          suffixes: item.suffixes,
+        });
+        renderCraftPlan(planCard, $("paste-plan-strategy"), $("paste-plan-body"), plan);
+      }
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
@@ -287,6 +374,29 @@ Item Level: 85
 
     draw($("builder-selected-prefixes"), state.selectedPrefixes);
     draw($("builder-selected-suffixes"), state.selectedSuffixes);
+  }
+
+  async function handlePlanBuilder() {
+    const errBox = $("builder-plan-error");
+    const planCard = $("builder-plan-card");
+    errBox.classList.add("hidden");
+
+    try {
+      const plan = await apiPost("/api/plan", {
+        item_class: state.selectedClass,
+        base_name: state.selectedBase,
+        item_level: state.ilvl,
+        influences: state.influences,
+        prefixes: state.selectedPrefixes,
+        suffixes: state.selectedSuffixes,
+      });
+      renderCraftPlan(planCard, $("builder-plan-strategy"), $("builder-plan-body"), plan);
+      planCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (err) {
+      errBox.textContent = err.message;
+      errBox.classList.remove("hidden");
+      planCard.classList.add("hidden");
+    }
   }
 
   function addBuilderMod(affix, grp, tier) {
@@ -401,6 +511,7 @@ Item Level: 85
       state.lastPastePool = null;
       $("paste-result").classList.add("hidden");
       $("paste-error").classList.add("hidden");
+      $("paste-plan-card").classList.add("hidden");
     });
 
     $("paste-search").addEventListener("input", (e) => {
@@ -417,10 +528,14 @@ Item Level: 85
       }
     });
 
+    $("btn-plan-builder").addEventListener("click", handlePlanBuilder);
+
     $("builder-class").addEventListener("change", async (e) => {
       state.selectedClass = e.target.value;
       state.selectedPrefixes = [];
       state.selectedSuffixes = [];
+      $("builder-plan-card").classList.add("hidden");
+      $("builder-plan-error").classList.add("hidden");
       await loadBasesForClass(state.selectedClass);
       renderSelectedMods();
       await refreshBuilderPool();
@@ -457,6 +572,8 @@ Item Level: 85
     $("btn-reset-builder").addEventListener("click", async () => {
       state.selectedPrefixes = [];
       state.selectedSuffixes = [];
+      $("builder-plan-card").classList.add("hidden");
+      $("builder-plan-error").classList.add("hidden");
       renderSelectedMods();
       await refreshBuilderPool();
     });

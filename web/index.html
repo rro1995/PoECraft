@@ -77,6 +77,14 @@
           <div id="paste-pool-view" class="pool-columns"></div>
         </div>
       </div>
+
+      <div id="paste-plan-card" class="card plan-card hidden">
+        <div class="card-header-inline">
+          <h3>Passo a Passo para Craftar este Item</h3>
+          <span id="paste-plan-strategy" class="badge"></span>
+        </div>
+        <div id="paste-plan-body"></div>
+      </div>
     </section>
 
     <!-- MODO 2: MONTAR ITEM -->
@@ -130,7 +138,10 @@
         <div class="card">
           <div class="card-header-inline">
             <h3>Mods Selecionados</h3>
-            <button id="btn-reset-builder" class="btn-secondary">Resetar Mods</button>
+            <div class="actions-row">
+              <button id="btn-plan-builder" class="btn-primary">Como Craftar</button>
+              <button id="btn-reset-builder" class="btn-secondary">Resetar Mods</button>
+            </div>
           </div>
           <div class="affix-columns">
             <div>
@@ -142,6 +153,7 @@
               <ul id="builder-selected-suffixes" class="mod-list"></ul>
             </div>
           </div>
+          <div id="builder-plan-error" class="alert-error hidden"></div>
         </div>
 
         <div class="card">
@@ -154,6 +166,14 @@
           />
           <div id="builder-pool-view" class="pool-columns"></div>
         </div>
+      </div>
+
+      <div id="builder-plan-card" class="card plan-card hidden">
+        <div class="card-header-inline">
+          <h3>Passo a Passo para Craftar este Item</h3>
+          <span id="builder-plan-strategy" class="badge"></span>
+        </div>
+        <div id="builder-plan-body"></div>
       </div>
     </section>
   </main>
