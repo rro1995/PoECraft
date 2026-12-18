@@ -120,8 +120,8 @@ Shaper Item"""
         self.assertIn("error", err)
 
         ring_mods = self.catalog.get_mods("Ring")
-        p1 = ring_mods["prefixes"][0]["tiers"][0]
-        s1 = ring_mods["suffixes"][0]["tiers"][0]
+        p1 = next(g for g in ring_mods["prefixes"] if g["source"] == "natural")["tiers"][0]
+        s1 = next(g for g in ring_mods["suffixes"] if g["source"] == "natural")["tiers"][0]
         status, plan = self.app.handle_post_api(
             "/api/plan",
             {
@@ -229,6 +229,65 @@ Item Level: 83
         )
         self.assertEqual(plan["detected_influences"], ["shaper"])
         self.assertTrue(any("Fracturing Orb" in av["method"] for av in plan["avoid_methods"]))
+
+    def test_plan_honour_nails_never_uses_essence_or_alt_for_abyssal_socket(self) -> None:
+        raw = """Item Class: Gloves
+Rarity: Rare
+Honour Nails
+Phantom Mitts
+--------
+Quality: +30% (augmented)
+Evasion Rating: 307 (augmented)
+Energy Shield: 61 (augmented)
+--------
+Requirements:
+Level: 84
+Dex: 80
+Int: 80
+--------
+Sockets: G-R-R A
+--------
+Item Level: 85
+--------
+25% chance to Unnerve Enemies for 4 seconds on Hit
+35% of Physical Damage Converted to Cold Damage
+--------
+Has 1 Abyssal Socket
++129 to maximum Life
++48% to Lightning Resistance
+35% of Physical Damage Converted to Fire Damage
+5% increased Attack and Cast Speed for each Enemy within 6 metres, up to a maximum of 30%
+25% of Physical Damage Converted to Lightning Damage
+Searing Exarch Item
+Eater of Worlds Item
+--------
+Fractured Item"""
+        parsed = parse_item_text(raw, self.catalog)
+        # 25% Phys to Lightning must be parsed as bench, 35% Fire as veiled, +48% Lightning Res as natural
+        p_sources = {m["source"] for m in parsed["prefixes"]}
+        s_sources = {m["source"] for m in parsed["suffixes"]}
+        self.assertEqual(p_sources, {"natural", "veiled", "bench"})
+        self.assertEqual(s_sources, {"fossil", "natural", "essence"})
+
+        plan = plan_craft(
+            self.catalog,
+            item_class=parsed["item_class"],
+            base_name=parsed["base_name"],
+            item_level=parsed["item_level"],
+            influences=parsed["influences"],
+            prefixes=parsed["prefixes"],
+            suffixes=parsed["suffixes"],
+        )
+        m1_steps = plan["methods"][0]["steps"]
+        m1_methods = " | ".join(s["method"] for s in m1_steps)
+        self.assertIn("Essence of Desolation + Fracturing Orb", m1_methods)
+        self.assertIn("Hollow Fossil", m1_methods)
+        self.assertIn("Eldritch Chaos Orb", m1_methods)
+        self.assertIn("Veiled Exalted Orb", m1_methods)
+        self.assertIn("Crafting Bench", m1_methods)
+        # Ensure Method 2 (Recombinator) warns about 2 exclusive mods and mentions Hollow Fossil
+        m2 = plan["methods"][1]
+        self.assertIn("Hollow Fossil", m2["steps"][0]["details"])
 
 
 if __name__ == "__main__":

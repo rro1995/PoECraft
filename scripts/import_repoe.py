@@ -596,6 +596,24 @@ def _load_essence_mod_map(input_dir: Path) -> dict[tuple[str, str], str]:
     return mapping
 
 
+def _load_bench_mod_map(input_dir: Path) -> dict[tuple[str, str], dict[str, int]]:
+    """Map (item_class, mod_id) -> cost dict from optional RePoE crafting_bench_options.json."""
+    bench_path = input_dir / "crafting_bench_options.json"
+    if not bench_path.exists():
+        return {}
+    with bench_path.open("r", encoding="utf-8") as fh:
+        raw_options: list[dict[str, Any]] = json.load(fh)
+    mapping: dict[tuple[str, str], dict[str, int]] = {}
+    for opt in raw_options:
+        mod_id = (opt.get("actions") or {}).get("add_explicit_mod")
+        if not mod_id:
+            continue
+        cost = {str(k): int(v) for k, v in (opt.get("cost") or {}).items()}
+        for item_class in opt.get("item_classes") or []:
+            mapping[(str(item_class), str(mod_id))] = cost
+    return mapping
+
+
 def import_repoe(input_dir: Path, output_dir: Path) -> dict[str, Any]:
     """Run the full RePoE import pipeline and write schemas to output_dir."""
     base_items_path = input_dir / "base_items.json"
@@ -614,6 +632,7 @@ def import_repoe(input_dir: Path, output_dir: Path) -> dict[str, Any]:
         raw_translations: list[dict[str, Any]] = json.load(fh)
 
     essence_mod_map = _load_essence_mod_map(input_dir)
+    bench_mod_map = _load_bench_mod_map(input_dir)
     translator = StatTranslator(raw_translations)
 
     # 1. Filter valid craftable bases
@@ -700,18 +719,37 @@ def import_repoe(input_dir: Path, output_dir: Path) -> dict[str, Any]:
 
         for mod_id, mod in valid_mods:
             essence_name = essence_mod_map.get((item_class, mod_id))
-            if essence_name:
+            bench_cost = bench_mod_map.get((item_class, mod_id))
+
+            natural_matches, matched_influence = _match_mod_to_class(
+                mod_id, mod, spec, class_base_tag_sets
+            )
+
+            if bench_cost is not None and str(mod.get("domain", "")).lower() == "crafted":
                 matches = True
+                source = "bench"
                 matched_influence = None
+                is_essence_exclusive = False
+            elif natural_matches:
+                # Preserve natural/influence/fossil/veiled source even if an Essence can also grant the same mod!
+                matches = True
+                source = _classify_mod_source(mod_id, mod, matched_influence)
+                is_essence_exclusive = bool(mod.get("is_essence_only", False))
+            elif essence_name:
+                # True Essence-exclusive mod (spawn_weights are all 0)
+                matches = True
+                source = "essence"
+                matched_influence = None
+                is_essence_exclusive = True
             else:
-                matches, matched_influence = _match_mod_to_class(
-                    mod_id, mod, spec, class_base_tag_sets
-                )
+                matches = False
+                source = "natural"
+                is_essence_exclusive = False
+
             if not matches:
                 continue
 
             affix = str(mod["generation_type"]).lower()
-            source = "essence" if essence_name else _classify_mod_source(mod_id, mod, matched_influence)
             groups = _mod_groups(mod, mod_id)
             primary_group = groups[0]
             stats = mod.get("stats") or []
@@ -727,7 +765,7 @@ def import_repoe(input_dir: Path, output_dir: Path) -> dict[str, Any]:
                 "domain": str(mod.get("domain", "item")),
                 "source": source,
                 "influence": matched_influence,
-                "is_essence_only": bool(mod.get("is_essence_only", False) or essence_name),
+                "is_essence_only": is_essence_exclusive,
                 "essence_name": essence_name,
                 "placeholder": False,
                 "spawn_weights": [

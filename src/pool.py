@@ -201,7 +201,7 @@ def compute_mod_pool(
                 if max_req_level is not None and max_req_level > 0 and eq_lvl > max_req_level:
                     continue
 
-                if source == "essence":
+                if source in {"essence", "bench"}:
                     weight = max(1, compute_spawn_weight(tier.get("spawn_weights") or [], eval_tags))
                 else:
                     weight = compute_spawn_weight(tier.get("spawn_weights") or [], eval_tags)

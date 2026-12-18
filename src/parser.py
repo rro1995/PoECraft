@@ -142,22 +142,28 @@ def _match_text_against_patterns(
         vals = _extract_values(m)
         score = 0
         if _values_fit_tier(vals, tier):
-            score += 12
+            score += 30
+        else:
+            score -= 25
         tier_inf = tier.get("influence")
         if tier_inf:
             if tier_inf in influences:
-                score += 8
+                score += 10
             else:
-                # Strongly penalize Conqueror/Shaper/Elder mod when item doesn't have that influence
-                score -= 20
-        if mod_tag == "crafted" and tier.get("source") == "bench":
-            score += 10
-        elif mod_tag != "crafted":
-            if tier.get("source") == "natural":
+                score -= 30
+        source = str(tier.get("source", "natural"))
+        if mod_tag == "crafted":
+            score += 20 if source == "bench" else -10
+        else:
+            if source == "natural":
+                score += 8
+            elif source == "fossil":
+                score += 6
+            elif source == "veiled":
                 score += 5
-            elif tier.get("source") in {"veiled", "essence", "fossil"}:
+            elif source == "bench":
                 score += 4
-            elif tier.get("source") == "bench":
+            elif source == "essence":
                 score += 3
         if int(tier.get("required_level", 1)) <= item_level:
             score += 2

@@ -2211,6 +2211,246 @@
   ],
   "suffixes": [
     {
+      "group": "FlaskReflectReductionDuringFlaskEffect",
+      "affix": "suffix",
+      "source": "bench",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "JunMaster2LocalFlaskReducedReflectDuringEffect",
+          "name": "of Craft",
+          "group": "FlaskReflectReductionDuringFlaskEffect",
+          "groups": [
+            "FlaskReflectReductionDuringFlaskEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 60,
+          "domain": "crafted",
+          "source": "bench",
+          "influence": null,
+          "is_essence_only": false,
+          "essence_name": null,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_-%_of_your_damage_cannot_be_reflected",
+              "min": -55,
+              "max": -45
+            }
+          ],
+          "text_template": "Prevent +(45-55)% of Reflected Damage during Effect",
+          "text_pattern": "^Prevent\\ \\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Reflected\\ Damage\\ during\\ Effect$",
+          "line_patterns": [
+            "^Prevent\\ \\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Reflected\\ Damage\\ during\\ Effect$"
+          ],
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "group": "LocalFlaskAvoidStunChanceAndMovementSpeedDuringFlaskEffect",
+      "affix": "suffix",
+      "source": "bench",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "JunMaster2LocalFlaskAvoidStunChanceDuringFlaskEffect1",
+          "name": "of Craft",
+          "group": "LocalFlaskAvoidStunChanceAndMovementSpeedDuringFlaskEffect",
+          "groups": [
+            "LocalFlaskAvoidStunChanceAndMovementSpeedDuringFlaskEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 60,
+          "domain": "crafted",
+          "source": "bench",
+          "influence": null,
+          "is_essence_only": false,
+          "essence_name": null,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_avoid_stun_chance_%_during_flask_effect",
+              "min": 50,
+              "max": 50
+            }
+          ],
+          "text_template": "50% Chance to Avoid being Stunned during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$"
+          ],
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "group": "LocalFlaskItemFoundRarityDuringFlaskEffect",
+      "affix": "suffix",
+      "source": "bench",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "JunMaster2LocalFlaskItemFoundRarityDuringFlaskEffect1",
+          "name": "of Craft",
+          "group": "LocalFlaskItemFoundRarityDuringFlaskEffect",
+          "groups": [
+            "LocalFlaskItemFoundRarityDuringFlaskEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 60,
+          "domain": "crafted",
+          "source": "bench",
+          "influence": null,
+          "is_essence_only": false,
+          "essence_name": null,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_item_found_rarity_+%_during_flask_effect",
+              "min": 20,
+              "max": 30
+            }
+          ],
+          "text_template": "+(20-30)% to [PlayerItemRarity|Item Rarity] during Effect",
+          "text_pattern": "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ to\\ \\[PlayerItemRarity\\|Item\\ Rarity\\]\\ during\\ Effect$",
+          "line_patterns": [
+            "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ to\\ \\[PlayerItemRarity\\|Item\\ Rarity\\]\\ during\\ Effect$"
+          ],
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "group": "LocalFlaskLifeLeechOnDamageTakenPermyriadDuringFlaskEffect",
+      "affix": "suffix",
+      "source": "bench",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "JunMaster2LocalFlaskLifeLeechOnDamageTakenPermyriadDuringFlaskEffect1",
+          "name": "of Craft",
+          "group": "LocalFlaskLifeLeechOnDamageTakenPermyriadDuringFlaskEffect",
+          "groups": [
+            "LocalFlaskLifeLeechOnDamageTakenPermyriadDuringFlaskEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 60,
+          "domain": "crafted",
+          "source": "bench",
+          "influence": null,
+          "is_essence_only": false,
+          "essence_name": null,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_life_leech_on_damage_taken_%_permyriad_during_flask_effect",
+              "min": 1500,
+              "max": 1500
+            }
+          ],
+          "text_template": "15% of Damage Taken from Hits is Leeched as Life during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Damage\\ Taken\\ from\\ Hits\\ is\\ Leeched\\ as\\ Life\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Damage\\ Taken\\ from\\ Hits\\ is\\ Leeched\\ as\\ Life\\ during\\ Effect$"
+          ],
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "group": "LocalFlaskLifeRegenerationPerMinuteDuringFlaskEffect",
+      "affix": "suffix",
+      "source": "bench",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "JunMaster2LocalFlaskLifeRegenerationPerMinuteDuringFlaskEffect1_",
+          "name": "of Craft",
+          "group": "LocalFlaskLifeRegenerationPerMinuteDuringFlaskEffect",
+          "groups": [
+            "LocalFlaskLifeRegenerationPerMinuteDuringFlaskEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 60,
+          "domain": "crafted",
+          "source": "bench",
+          "influence": null,
+          "is_essence_only": false,
+          "essence_name": null,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_life_regeneration_per_minute_%_during_flask_effect",
+              "min": 180,
+              "max": 180
+            }
+          ],
+          "text_template": "Regenerate 3% of Life per second during Effect",
+          "text_pattern": "^Regenerate\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Life\\ per\\ second\\ during\\ Effect$",
+          "line_patterns": [
+            "^Regenerate\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Life\\ per\\ second\\ during\\ Effect$"
+          ],
+          "tier": 1
+        }
+      ]
+    },
+    {
       "group": "FlaskCurseImmunity",
       "affix": "suffix",
       "source": "natural",
