@@ -212,7 +212,7 @@ def build_three_plans(
     # Pull live prices (in Chaos) from snapshot — never hardcoded
     divine_c = _price_or_raise(economy, "Divine Orb")
     fracture_c = _price_or_raise(economy, "Fracturing Orb")
-    veiled_c = _price_or_raise(economy, "Veiled Orb")
+    veiled_c = economy.get_chaos("Veiled Exalted Orb") or _price_or_raise(economy, "Veiled Orb")
     annul_c = _price_or_raise(economy, "Orb of Annulment")
     exalt_c = _price_or_raise(economy, "Exalted Orb")
     eldritch_chaos_c = economy.get_chaos("Eldritch Chaos Orb") or (divine_c * Fraction(2, 1))
