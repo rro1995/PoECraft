@@ -1,8 +1,9 @@
 # PoECraft — Regras e Convenções do Projeto
 
 ## 1. Requisitos Técnicos
+- **100% determinístico e sem IA**: o projeto não deve usar LLMs, chamadas a APIs de IA, nem heurísticas opacas baseadas em modelos generativos. Todo o parsing, cálculo de pool, probabilidades e planejamento passo a passo de craft deve ser determinístico, offline e baseado exclusivamente nas regras do Path of Exile 1 e nos dados do RePoE em `schemas/`.
 - **Python 3.11+**, utilizando **apenas a biblioteca padrão** no importador (`scripts/`), motor (`src/`) e testes (`tests/`).
-- **Frontend (`web/`)**: HTML5, CSS3 e JavaScript vanilla (sem bundler nem frameworks externos), consumindo a API JSON de `src/server.py`.
+- **Frontend (`web/`)**: HTML5, CSS3 e JavaScript vanilla (sem bundler nem frameworks externos), consumindo a API JSON local de `src/server.py`.
 
 ## 2. Regras de Importação RePoE (`scripts/import_repoe.py`)
 - Entrada local em `data/repoe/`:
