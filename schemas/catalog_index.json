@@ -23,8 +23,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 97,
-      "prefix_groups": 53,
-      "suffix_groups": 88,
+      "prefix_groups": 60,
+      "suffix_groups": 106,
       "mods_file": "schemas/mods/amulet.json"
     },
     "Belt": {
@@ -35,8 +35,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 16,
-      "prefix_groups": 40,
-      "suffix_groups": 62,
+      "prefix_groups": 46,
+      "suffix_groups": 80,
       "mods_file": "schemas/mods/belt.json"
     },
     "Body Armour": {
@@ -47,8 +47,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 122,
-      "prefix_groups": 40,
-      "suffix_groups": 69,
+      "prefix_groups": 44,
+      "suffix_groups": 87,
       "mods_file": "schemas/mods/body_armour.json"
     },
     "Boots": {
@@ -59,8 +59,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 81,
-      "prefix_groups": 34,
-      "suffix_groups": 69,
+      "prefix_groups": 39,
+      "suffix_groups": 85,
       "mods_file": "schemas/mods/boots.json"
     },
     "Bow": {
@@ -71,8 +71,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 29,
-      "prefix_groups": 49,
-      "suffix_groups": 73,
+      "prefix_groups": 59,
+      "suffix_groups": 84,
       "mods_file": "schemas/mods/bow.json"
     },
     "Claw": {
@@ -83,8 +83,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 28,
-      "prefix_groups": 54,
-      "suffix_groups": 74,
+      "prefix_groups": 64,
+      "suffix_groups": 86,
       "mods_file": "schemas/mods/claw.json"
     },
     "Dagger": {
@@ -95,8 +95,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 13,
-      "prefix_groups": 55,
-      "suffix_groups": 69,
+      "prefix_groups": 65,
+      "suffix_groups": 81,
       "mods_file": "schemas/mods/dagger.json"
     },
     "Gloves": {
@@ -107,8 +107,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 79,
-      "prefix_groups": 53,
-      "suffix_groups": 74,
+      "prefix_groups": 60,
+      "suffix_groups": 86,
       "mods_file": "schemas/mods/gloves.json"
     },
     "Helmet": {
@@ -119,8 +119,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 94,
-      "prefix_groups": 44,
-      "suffix_groups": 77,
+      "prefix_groups": 49,
+      "suffix_groups": 93,
       "mods_file": "schemas/mods/helmet.json"
     },
     "HybridFlask": {
@@ -179,8 +179,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 28,
-      "prefix_groups": 53,
-      "suffix_groups": 74,
+      "prefix_groups": 63,
+      "suffix_groups": 86,
       "mods_file": "schemas/mods/one_hand_axe.json"
     },
     "One Hand Mace": {
@@ -191,8 +191,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 28,
-      "prefix_groups": 48,
-      "suffix_groups": 70,
+      "prefix_groups": 58,
+      "suffix_groups": 82,
       "mods_file": "schemas/mods/one_hand_mace.json"
     },
     "One Hand Sword": {
@@ -203,8 +203,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 31,
-      "prefix_groups": 54,
-      "suffix_groups": 74,
+      "prefix_groups": 64,
+      "suffix_groups": 86,
       "mods_file": "schemas/mods/one_hand_sword.json"
     },
     "Quiver": {
@@ -215,8 +215,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 22,
-      "prefix_groups": 35,
-      "suffix_groups": 55,
+      "prefix_groups": 44,
+      "suffix_groups": 70,
       "mods_file": "schemas/mods/quiver.json"
     },
     "Ring": {
@@ -227,8 +227,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 47,
-      "prefix_groups": 50,
-      "suffix_groups": 70,
+      "prefix_groups": 60,
+      "suffix_groups": 84,
       "mods_file": "schemas/mods/ring.json"
     },
     "Rune Dagger": {
@@ -251,8 +251,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 28,
-      "prefix_groups": 71,
-      "suffix_groups": 82,
+      "prefix_groups": 81,
+      "suffix_groups": 94,
       "mods_file": "schemas/mods/sceptre.json"
     },
     "Shield": {
@@ -263,8 +263,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 97,
-      "prefix_groups": 29,
-      "suffix_groups": 87,
+      "prefix_groups": 33,
+      "suffix_groups": 105,
       "mods_file": "schemas/mods/shield.json"
     },
     "Staff": {
@@ -275,8 +275,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 16,
-      "prefix_groups": 69,
-      "suffix_groups": 95,
+      "prefix_groups": 79,
+      "suffix_groups": 107,
       "mods_file": "schemas/mods/staff.json"
     },
     "Thrusting One Hand Sword": {
@@ -287,8 +287,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 25,
-      "prefix_groups": 54,
-      "suffix_groups": 74,
+      "prefix_groups": 64,
+      "suffix_groups": 86,
       "mods_file": "schemas/mods/thrusting_one_hand_sword.json"
     },
     "Tincture": {
@@ -311,8 +311,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 25,
-      "prefix_groups": 53,
-      "suffix_groups": 74,
+      "prefix_groups": 63,
+      "suffix_groups": 86,
       "mods_file": "schemas/mods/two_hand_axe.json"
     },
     "Two Hand Mace": {
@@ -323,8 +323,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 25,
-      "prefix_groups": 48,
-      "suffix_groups": 70,
+      "prefix_groups": 58,
+      "suffix_groups": 82,
       "mods_file": "schemas/mods/two_hand_mace.json"
     },
     "Two Hand Sword": {
@@ -335,8 +335,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 26,
-      "prefix_groups": 54,
-      "suffix_groups": 74,
+      "prefix_groups": 64,
+      "suffix_groups": 86,
       "mods_file": "schemas/mods/two_hand_sword.json"
     },
     "UtilityFlask": {
@@ -359,8 +359,8 @@
       "max_suffixes": 3,
       "supports_influences": true,
       "base_count": 29,
-      "prefix_groups": 64,
-      "suffix_groups": 85,
+      "prefix_groups": 74,
+      "suffix_groups": 97,
       "mods_file": "schemas/mods/wand.json"
     },
     "Warstaff": {

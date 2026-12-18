@@ -434,3 +434,174 @@ textarea {
   padding-left: 1.2rem;
 }
 
+/* PoE-style Item Tooltip Card */
+.poe-tooltip {
+  background: #0a0b0e;
+  border: 1px solid #6b5734;
+  border-radius: 6px;
+  margin-bottom: 0.9rem;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+}
+
+.poe-tooltip-header {
+  background: linear-gradient(180deg, #3c301b 0%, #241c10 100%);
+  border-bottom: 1px solid #6b5734;
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.poe-tooltip-header.magic {
+  background: linear-gradient(180deg, #1b2844 0%, #111829 100%);
+  border-bottom-color: #41609c;
+}
+
+.poe-item-art {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  background: radial-gradient(circle, rgba(200, 162, 90, 0.16) 0%, rgba(10, 11, 14, 0.9) 75%);
+  border: 1px solid #4c3e26;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.poe-item-art svg {
+  width: 46px;
+  height: 46px;
+}
+
+.poe-tooltip-titles {
+  text-align: left;
+  flex: 1;
+}
+
+.poe-item-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffff77;
+  line-height: 1.2;
+}
+
+.poe-tooltip-header.magic .poe-item-name {
+  color: #8888ff;
+}
+
+.poe-item-base {
+  font-size: 0.85rem;
+  color: #d6c299;
+}
+
+.poe-tooltip-body {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+.poe-meta-line {
+  color: #9aa5b8;
+  font-size: 0.78rem;
+  margin-bottom: 0.35rem;
+}
+
+.poe-divider {
+  border: 0;
+  border-top: 1px solid #303440;
+  margin: 0.45rem 0;
+}
+
+.poe-implicit-line {
+  color: #88aaff;
+  margin: 0.15rem 0;
+}
+
+.poe-enchant-line {
+  color: #b4b4ff;
+  margin: 0.15rem 0;
+}
+
+.poe-mod-line {
+  color: #8888ff;
+  margin: 0.2rem 0;
+}
+
+.poe-mod-line.crafted {
+  color: #b8daf5;
+}
+
+.poe-mod-line.fractured {
+  color: #a29162;
+}
+
+.poe-mod-tier-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  margin-right: 0.35rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gold);
+  vertical-align: middle;
+}
+
+.poe-badges-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.45rem;
+}
+
+.poe-tag-badge {
+  font-size: 0.72rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid #4c566a;
+  color: #d8dee9;
+}
+
+.poe-tag-badge.exarch {
+  border-color: #d9534f;
+  color: #ff8a80;
+}
+
+.poe-tag-badge.eater {
+  border-color: #4f9fd9;
+  color: #80d8ff;
+}
+
+.poe-tag-badge.fractured {
+  border-color: #b89f65;
+  color: #e6cfa0;
+}
+
+/* Currency & Method Icons in Plan Steps */
+.method-badge-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.currency-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  vertical-align: middle;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(200, 162, 90, 0.35);
+  padding: 1px;
+}
+
+.method-svg-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+

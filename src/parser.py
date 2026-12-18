@@ -1,7 +1,7 @@
 """Parser for Path of Exile 1 Ctrl+C item clipboard text.
 
-Dynamically resolves item_class, base, max_prefixes/max_suffixes, and matches
-mod lines using regex text_patterns from schemas/mods/<slug>.json.
+Properly separates Enchants, Implicits (including Eldritch implicits without Alt),
+and Explicits (including multi-line affixes, Essence, Fractured, and Crafted mods).
 """
 
 from __future__ import annotations
@@ -11,20 +11,35 @@ from typing import Any
 
 from src.catalog import Catalog
 
-
 _SEPARATOR_RE = re.compile(r"^-{5,}$")
 _ITEM_CLASS_RE = re.compile(r"^Item Class:\s*(.+)$", re.IGNORECASE)
 _RARITY_RE = re.compile(r"^Rarity:\s*(.+)$", re.IGNORECASE)
 _ILVL_RE = re.compile(r"^Item Level:\s*(\d+)$", re.IGNORECASE)
+_QUALITY_RE = re.compile(r"^Quality:\s*\+?(\d+)%", re.IGNORECASE)
+_SOCKETS_RE = re.compile(r"^Sockets:\s*(.+)$", re.IGNORECASE)
 _MOD_TAG_RE = re.compile(r"\s*\((implicit|crafted|fractured|enchant|scourge)\)\s*$", re.IGNORECASE)
 
-_INFLUENCE_LINES: dict[str, str] = {
+_CONQUEROR_INFLUENCE_LINES: dict[str, str] = {
     "shaper item": "shaper",
     "elder item": "elder",
     "crusader item": "crusader",
     "redeemer item": "redeemer",
     "hunter item": "hunter",
     "warlord item": "warlord",
+}
+
+_ELDRITCH_INFLUENCE_LINES: dict[str, str] = {
+    "searing exarch item": "searing_exarch",
+    "eater of worlds item": "eater_of_worlds",
+}
+
+_FLAG_LINES: dict[str, str] = {
+    "fractured item": "fractured",
+    "corrupted": "corrupted",
+    "synthesised item": "synthesised",
+    "mirrored": "mirrored",
+    "split": "split",
+    "unidentified": "unidentified",
 }
 
 _NON_MOD_PREFIXES = (
@@ -40,6 +55,7 @@ _NON_MOD_PREFIXES = (
     "Armour:",
     "Evasion Rating:",
     "Energy Shield:",
+    "Ward:",
     "Chance to Block:",
     "Requirements:",
     "Level:",
@@ -53,11 +69,6 @@ _NON_MOD_PREFIXES = (
     "Currently has ",
     "Right click to drink",
     "Place into an allocated Jewel Socket",
-    "Corrupted",
-    "Unidentified",
-    "Mirrored",
-    "Synthesised Item",
-    "Split",
     "Note:",
 )
 
@@ -87,20 +98,76 @@ def _values_fit_tier(values: list[float], tier: dict[str, Any]) -> bool:
     return True
 
 
-def _compile_class_patterns(mod_catalog: dict[str, Any]) -> list[tuple[re.Pattern[str], dict[str, Any], dict[str, Any]]]:
-    compiled: list[tuple[re.Pattern[str], dict[str, Any], dict[str, Any]]] = []
+def _compile_class_patterns(
+    mod_catalog: dict[str, Any],
+) -> list[tuple[re.Pattern[str], int, dict[str, Any], dict[str, Any]]]:
+    compiled: list[tuple[re.Pattern[str], int, dict[str, Any], dict[str, Any]]] = []
     for affix_key in ("prefixes", "suffixes"):
         for group_obj in mod_catalog.get(affix_key, []):
             for tier in group_obj.get("tiers", []):
                 pattern_str = tier.get("text_pattern")
                 if not pattern_str:
                     continue
+                line_count = max(1, len(tier.get("line_patterns") or [pattern_str]))
                 try:
                     regex = re.compile(pattern_str, re.IGNORECASE)
                 except re.error:
                     continue
-                compiled.append((regex, group_obj, tier))
+                compiled.append((regex, line_count, group_obj, tier))
     return compiled
+
+
+def _is_metadata_line(line: str) -> bool:
+    low = line.lower()
+    if low in _CONQUEROR_INFLUENCE_LINES or low in _ELDRITCH_INFLUENCE_LINES or low in _FLAG_LINES:
+        return True
+    return any(line.startswith(prefix) for prefix in _NON_MOD_PREFIXES)
+
+
+def _match_text_against_patterns(
+    text: str,
+    span_lines: int,
+    mod_tag: str | None,
+    compiled: list[tuple[re.Pattern[str], int, dict[str, Any], dict[str, Any]]],
+    influences: list[str],
+    item_level: int,
+) -> tuple[dict[str, Any], dict[str, Any], list[float]] | None:
+    matches: list[tuple[int, dict[str, Any], dict[str, Any], list[float]]] = []
+    for regex, line_count, group_obj, tier in compiled:
+        if line_count != span_lines:
+            continue
+        m = regex.match(text)
+        if not m:
+            continue
+        vals = _extract_values(m)
+        score = 0
+        if _values_fit_tier(vals, tier):
+            score += 12
+        tier_inf = tier.get("influence")
+        if tier_inf:
+            if tier_inf in influences:
+                score += 8
+            else:
+                # Strongly penalize Conqueror/Shaper/Elder mod when item doesn't have that influence
+                score -= 20
+        if mod_tag == "crafted" and tier.get("source") == "bench":
+            score += 10
+        elif mod_tag != "crafted":
+            if tier.get("source") == "natural":
+                score += 5
+            elif tier.get("source") in {"veiled", "essence", "fossil"}:
+                score += 4
+            elif tier.get("source") == "bench":
+                score += 3
+        if int(tier.get("required_level", 1)) <= item_level:
+            score += 2
+        matches.append((score, group_obj, tier, vals))
+
+    if not matches:
+        return None
+    matches.sort(key=lambda item: (-item[0], int(item[2].get("tier", 999))))
+    _, best_group, best_tier, best_vals = matches[0]
+    return best_group, best_tier, best_vals
 
 
 def parse_item_text(raw_text: str, catalog: Catalog) -> dict[str, Any]:
@@ -144,39 +211,84 @@ def parse_item_text(raw_text: str, catalog: Catalog) -> dict[str, Any]:
         name_lines.append(line)
 
     item_level = 86
+    quality = 0
+    sockets = ""
     influences: list[str] = []
+    eldritch_influences: list[str] = []
+    flags: set[str] = set()
+    enchants: list[str] = []
     implicits: list[str] = []
-    candidate_mod_lines: list[tuple[str, str | None]] = []
+
+    # Collect mod sections in order after stripping metadata/footer lines
+    mod_sections: list[list[tuple[str, str | None]]] = []
 
     for section in sections[1:]:
+        section_mods: list[tuple[str, str | None]] = []
         for line in section:
             m_ilvl = _ILVL_RE.match(line)
             if m_ilvl:
                 item_level = int(m_ilvl.group(1))
                 continue
+            m_qual = _QUALITY_RE.match(line)
+            if m_qual:
+                quality = int(m_qual.group(1))
+                continue
+            m_sock = _SOCKETS_RE.match(line)
+            if m_sock:
+                sockets = m_sock.group(1).strip()
+                continue
+
             low = line.lower()
-            if low in _INFLUENCE_LINES:
-                inf = _INFLUENCE_LINES[low]
+            if low in _CONQUEROR_INFLUENCE_LINES:
+                inf = _CONQUEROR_INFLUENCE_LINES[low]
                 if inf not in influences:
                     influences.append(inf)
                 continue
-            if any(line.startswith(prefix) for prefix in _NON_MOD_PREFIXES):
+            if low in _ELDRITCH_INFLUENCE_LINES:
+                e_inf = _ELDRITCH_INFLUENCE_LINES[low]
+                if e_inf not in eldritch_influences:
+                    eldritch_influences.append(e_inf)
+                continue
+            if low in _FLAG_LINES:
+                flags.add(_FLAG_LINES[low])
+                continue
+            if _is_metadata_line(line):
                 continue
 
             tag_match = _MOD_TAG_RE.search(line)
             mod_tag = tag_match.group(1).lower() if tag_match else None
             clean_line = _MOD_TAG_RE.sub("", line).strip()
 
-            if mod_tag in {"implicit", "enchant"}:
+            if mod_tag == "enchant":
+                enchants.append(clean_line)
+            elif mod_tag == "implicit":
                 implicits.append(clean_line)
             else:
-                candidate_mod_lines.append((clean_line, mod_tag))
+                section_mods.append((clean_line, mod_tag))
+
+        if section_mods:
+            mod_sections.append(section_mods)
+
+    # Separate untagged Enchant / Implicit / Explicit sections (PoE Ctrl+C without Alt):
+    # - 1 mod section -> Explicit
+    # - 2 mod sections -> [0] = Implicits, [1] = Explicits
+    # - 3+ mod sections -> [0..-3] = Enchants, [-2] = Implicits, [-1] = Explicits
+    explicit_lines: list[tuple[str, str | None]] = []
+    if len(mod_sections) == 1:
+        explicit_lines = mod_sections[0]
+    elif len(mod_sections) == 2:
+        implicits.extend(line for line, _ in mod_sections[0])
+        explicit_lines = mod_sections[1]
+    elif len(mod_sections) >= 3:
+        for sec in mod_sections[:-2]:
+            enchants.extend(line for line, _ in sec)
+        implicits.extend(line for line, _ in mod_sections[-2])
+        explicit_lines = mod_sections[-1]
 
     resolved_class = catalog.resolve_item_class(raw_item_class)
     item_name = name_lines[0] if name_lines else ""
     base_match: tuple[str, dict[str, Any]] | None = None
 
-    # For Rare items, base name is typically the second line; for Magic/Normal, first line.
     for candidate_name in reversed(name_lines):
         found = catalog.find_base(candidate_name, item_class=resolved_class)
         if found is not None:
@@ -187,13 +299,18 @@ def parse_item_text(raw_text: str, catalog: Catalog) -> dict[str, Any]:
         resolved_class, base_obj = base_match
     elif resolved_class is not None:
         bases = catalog.get_bases(resolved_class)
-        base_obj = bases[0] if bases else {
-            "name": name_lines[-1] if name_lines else resolved_class,
-            "item_class": resolved_class,
-            "tags": ["default"],
-            "max_prefixes": catalog.get_class_limits(resolved_class)[0],
-            "max_suffixes": catalog.get_class_limits(resolved_class)[1],
-        }
+        base_obj = (
+            bases[0]
+            if bases
+            else {
+                "name": name_lines[-1] if name_lines else resolved_class,
+                "item_class": resolved_class,
+                "tags": ["default"],
+                "max_prefixes": catalog.get_class_limits(resolved_class)[0],
+                "max_suffixes": catalog.get_class_limits(resolved_class)[1],
+                "icon_art": "",
+            }
+        )
     else:
         raise ValueError(
             f"Unsupported or unknown item class/base: class={raw_item_class!r}, lines={name_lines!r}"
@@ -206,35 +323,38 @@ def parse_item_text(raw_text: str, catalog: Catalog) -> dict[str, Any]:
     prefixes: list[dict[str, Any]] = []
     suffixes: list[dict[str, Any]] = []
     unmatched: list[str] = []
-    used_groups: set[str] = set()
 
-    for clean_line, mod_tag in candidate_mod_lines:
-        matches: list[tuple[int, dict[str, Any], dict[str, Any], list[float]]] = []
-        for regex, group_obj, tier in compiled:
-            m = regex.match(clean_line)
-            if not m:
+    idx = 0
+    total_lines = len(explicit_lines)
+    while idx < total_lines:
+        matched_span = 0
+        matched_result: tuple[dict[str, Any], dict[str, Any], list[float]] | None = None
+        matched_text = ""
+        matched_tag: str | None = None
+
+        # Try multi-line affixes (3 lines, then 2 lines) before single-line match
+        for span in (3, 2, 1):
+            if idx + span > total_lines:
                 continue
-            vals = _extract_values(m)
-            score = 0
-            if _values_fit_tier(vals, tier):
-                score += 10
-            if mod_tag == "crafted" and tier.get("source") == "bench":
-                score += 8
-            elif mod_tag != "crafted" and tier.get("source") == "natural":
-                score += 4
-            if tier.get("influence") and tier.get("influence") in influences:
-                score += 5
-            if tier.get("required_level", 1) <= item_level:
-                score += 2
-            matches.append((score, group_obj, tier, vals))
+            chunk = explicit_lines[idx : idx + span]
+            joined = "\n".join(line for line, _ in chunk)
+            chunk_tag = next((t for _, t in chunk if t), None)
+            res = _match_text_against_patterns(
+                joined, span, chunk_tag, compiled, influences, item_level
+            )
+            if res is not None:
+                matched_span = span
+                matched_result = res
+                matched_text = joined
+                matched_tag = chunk_tag
+                break
 
-        if not matches:
-            unmatched.append(clean_line)
+        if matched_result is None:
+            unmatched.append(explicit_lines[idx][0])
+            idx += 1
             continue
 
-        matches.sort(key=lambda item: (-item[0], item[2].get("tier", 999)))
-        _, best_group, best_tier, best_vals = matches[0]
-
+        best_group, best_tier, best_vals = matched_result
         parsed_mod = {
             "id": best_tier["id"],
             "name": best_tier["name"],
@@ -243,18 +363,18 @@ def parse_item_text(raw_text: str, catalog: Catalog) -> dict[str, Any]:
             "tier": best_tier["tier"],
             "source": best_tier.get("source", "natural"),
             "influence": best_tier.get("influence"),
+            "essence_name": best_tier.get("essence_name"),
             "required_level": best_tier.get("required_level", 1),
-            "text": clean_line,
+            "text": matched_text,
             "values": best_vals,
-            "crafted": mod_tag == "crafted",
-            "fractured": mod_tag == "fractured",
+            "crafted": matched_tag == "crafted" or best_tier.get("source") == "bench",
+            "fractured": matched_tag == "fractured",
         }
-
-        used_groups.add(best_group["group"])
         if best_group["affix"] == "prefix":
             prefixes.append(parsed_mod)
         else:
             suffixes.append(parsed_mod)
+        idx += matched_span
 
     warnings: list[str] = []
     if len(prefixes) > max_prefixes:
@@ -271,11 +391,18 @@ def parse_item_text(raw_text: str, catalog: Catalog) -> dict[str, Any]:
         "rarity": rarity,
         "name": item_name,
         "base_name": base_obj["name"],
+        "icon_art": base_obj.get("icon_art", ""),
         "tags": list(base_obj.get("tags", [])),
         "item_level": item_level,
+        "quality": quality,
+        "sockets": sockets,
         "influences": influences,
+        "eldritch_influences": eldritch_influences,
+        "is_fractured": "fractured" in flags,
+        "is_corrupted": "corrupted" in flags,
         "max_prefixes": max_prefixes,
         "max_suffixes": max_suffixes,
+        "enchants": enchants,
         "implicits": implicits,
         "prefixes": prefixes,
         "suffixes": suffixes,

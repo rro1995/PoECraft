@@ -159,6 +159,51 @@ Item Level: 85
         self.assertEqual(pool["max_suffixes"], 2)
         self.assertGreater(len(pool["available_prefixes"]), 0)
 
+    def test_parse_honour_nails_gloves_with_eldritch_implicits_and_fractured(self) -> None:
+        raw = """Item Class: Gloves
+Rarity: Rare
+Honour Nails
+Phantom Mitts
+--------
+Quality: +30% (augmented)
+Evasion Rating: 307 (augmented)
+Energy Shield: 61 (augmented)
+--------
+Requirements:
+Level: 84
+Dex: 80
+Int: 80
+--------
+Sockets: G-R-R A 
+--------
+Item Level: 85
+--------
+25% chance to Unnerve Enemies for 4 seconds on Hit
+35% of Physical Damage Converted to Cold Damage
+--------
+Has 1 Abyssal Socket
++129 to maximum Life
++48% to Lightning Resistance
+35% of Physical Damage Converted to Fire Damage
+5% increased Attack and Cast Speed for each Enemy within 6 metres, up to a maximum of 30%
+25% of Physical Damage Converted to Lightning Damage
+Searing Exarch Item
+Eater of Worlds Item
+--------
+Fractured Item
+--------
+Note: ~b/o 50 mirror"""
+        parsed = parse_item_text(raw, self.catalog)
+        self.assertEqual(parsed["item_class"], "Gloves")
+        self.assertEqual(parsed["base_name"], "Phantom Mitts")
+        self.assertEqual(len(parsed["implicits"]), 2)
+        self.assertEqual(len(parsed["prefixes"]), 3)
+        self.assertEqual(len(parsed["suffixes"]), 3)
+        self.assertEqual(parsed["unmatched_lines"], [])
+        self.assertEqual(parsed["warnings"], [])
+        self.assertTrue(parsed["is_fractured"])
+        self.assertEqual(set(parsed["eldritch_influences"]), {"searing_exarch", "eater_of_worlds"})
+
 
 if __name__ == "__main__":
     unittest.main()

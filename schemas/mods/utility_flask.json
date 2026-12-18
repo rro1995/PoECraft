@@ -28,6 +28,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -62,6 +63,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -96,6 +98,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -130,6 +133,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -164,6 +168,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -207,6 +212,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -241,6 +247,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -275,6 +282,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -309,6 +317,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -343,6 +352,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -386,6 +396,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -430,6 +441,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -464,6 +476,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -498,6 +511,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -532,6 +546,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -576,6 +591,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -610,6 +626,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -644,6 +661,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -678,6 +696,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -722,6 +741,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -756,6 +776,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -790,6 +811,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -834,6 +856,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -868,6 +891,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -902,6 +926,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -936,6 +961,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -980,6 +1006,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1014,6 +1041,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1057,6 +1085,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1099,6 +1128,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1143,6 +1173,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1185,6 +1216,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1227,6 +1259,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1271,6 +1304,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1313,6 +1347,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1357,6 +1392,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1410,6 +1446,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1454,6 +1491,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1498,6 +1536,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1551,6 +1590,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1589,6 +1629,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1627,6 +1668,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1669,6 +1711,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1711,6 +1754,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1749,6 +1793,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1787,6 +1832,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1825,6 +1871,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1863,6 +1910,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1901,6 +1949,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1939,6 +1988,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -1981,6 +2031,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2025,6 +2076,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2069,6 +2121,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2107,6 +2160,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2145,6 +2199,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2183,6 +2238,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2221,6 +2277,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2259,6 +2316,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2297,6 +2355,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2335,6 +2394,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2373,6 +2433,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2411,6 +2472,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2449,6 +2511,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2487,6 +2550,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2531,6 +2595,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2575,6 +2640,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2613,6 +2679,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2655,6 +2722,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2697,6 +2765,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2739,6 +2808,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2777,6 +2847,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2815,6 +2886,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2853,6 +2925,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2891,6 +2964,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2929,6 +3003,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -2967,6 +3042,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3005,6 +3081,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3043,6 +3120,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3081,6 +3159,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3125,6 +3204,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3169,6 +3249,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3207,6 +3288,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3245,6 +3327,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3287,6 +3370,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3325,6 +3409,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3363,6 +3448,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3405,6 +3491,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3447,6 +3534,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3485,6 +3573,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3523,6 +3612,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3561,6 +3651,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3599,6 +3690,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3637,6 +3729,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3675,6 +3768,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3713,6 +3807,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3757,6 +3852,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3801,6 +3897,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3839,6 +3936,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3881,6 +3979,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3919,6 +4018,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3957,6 +4057,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -3995,6 +4096,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4033,6 +4135,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4071,6 +4174,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4109,6 +4213,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4151,6 +4256,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4189,6 +4295,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4231,6 +4338,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4273,6 +4381,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4311,6 +4420,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4349,6 +4459,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4387,6 +4498,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4425,6 +4537,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4469,6 +4582,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4513,6 +4627,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4551,6 +4666,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4598,6 +4714,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4642,6 +4759,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4686,6 +4804,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4739,6 +4858,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4783,6 +4903,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4827,6 +4948,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4880,6 +5002,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4924,6 +5047,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -4968,6 +5092,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -5021,6 +5146,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -5065,6 +5191,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {
@@ -5109,6 +5236,7 @@
           "source": "natural",
           "influence": null,
           "is_essence_only": false,
+          "essence_name": null,
           "placeholder": false,
           "spawn_weights": [
             {

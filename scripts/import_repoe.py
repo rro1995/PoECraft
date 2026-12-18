@@ -580,6 +580,22 @@ def _match_mod_to_class(
     return False, None
 
 
+def _load_essence_mod_map(input_dir: Path) -> dict[tuple[str, str], str]:
+    """Map (item_class, mod_id) -> essence_name from optional RePoE essences.json."""
+    essences_path = input_dir / "essences.json"
+    if not essences_path.exists():
+        return {}
+    with essences_path.open("r", encoding="utf-8") as fh:
+        raw_essences: dict[str, dict[str, Any]] = json.load(fh)
+    mapping: dict[tuple[str, str], str] = {}
+    for ess in raw_essences.values():
+        ess_name = str(ess.get("name", ""))
+        for item_class, mod_id in (ess.get("mods") or {}).items():
+            if item_class and mod_id and ess_name:
+                mapping[(str(item_class), str(mod_id))] = ess_name
+    return mapping
+
+
 def import_repoe(input_dir: Path, output_dir: Path) -> dict[str, Any]:
     """Run the full RePoE import pipeline and write schemas to output_dir."""
     base_items_path = input_dir / "base_items.json"
@@ -597,6 +613,7 @@ def import_repoe(input_dir: Path, output_dir: Path) -> dict[str, Any]:
     with stat_translations_path.open("r", encoding="utf-8") as fh:
         raw_translations: list[dict[str, Any]] = json.load(fh)
 
+    essence_mod_map = _load_essence_mod_map(input_dir)
     translator = StatTranslator(raw_translations)
 
     # 1. Filter valid craftable bases
@@ -618,6 +635,10 @@ def import_repoe(input_dir: Path, output_dir: Path) -> dict[str, Any]:
         if "default" not in tags:
             tags.append("default")
 
+        vis = item.get("visual_identity") or {}
+        dds = str(vis.get("dds_file", ""))
+        icon_art = dds.replace(".dds", ".png") if dds else ""
+
         bases_by_class[item_class].append(
             {
                 "id": item_id,
@@ -627,11 +648,12 @@ def import_repoe(input_dir: Path, output_dir: Path) -> dict[str, Any]:
                 "tags": tags,
                 "max_prefixes": spec.max_prefixes,
                 "max_suffixes": spec.max_suffixes,
+                "icon_art": icon_art,
             }
         )
 
-    for item_class in bases_by_class:
-        bases_by_class[item_class].sort(key=lambda b: (b["drop_level"], b["name"]))
+    for class_bases in bases_by_class.values():
+        class_bases.sort(key=lambda b: (b["drop_level"], b["name"]))
 
     # 2. Pre-filter valid craftable mods (excluding uniques and map/area/monster domains)
     valid_mods: list[tuple[str, dict[str, Any]]] = []
@@ -643,7 +665,6 @@ def import_repoe(input_dir: Path, output_dir: Path) -> dict[str, Any]:
     # 3. Build output directories
     mods_dir = output_dir / "mods"
     mods_dir.mkdir(parents=True, exist_ok=True)
-    # Remove stale mod catalog files from previous runs
     for old_file in mods_dir.glob("*.json"):
         old_file.unlink()
 
@@ -678,14 +699,19 @@ def import_repoe(input_dir: Path, output_dir: Path) -> dict[str, Any]:
         grouped_mods: dict[tuple[str, str, str, str | None], list[dict[str, Any]]] = defaultdict(list)
 
         for mod_id, mod in valid_mods:
-            matches, matched_influence = _match_mod_to_class(
-                mod_id, mod, spec, class_base_tag_sets
-            )
+            essence_name = essence_mod_map.get((item_class, mod_id))
+            if essence_name:
+                matches = True
+                matched_influence = None
+            else:
+                matches, matched_influence = _match_mod_to_class(
+                    mod_id, mod, spec, class_base_tag_sets
+                )
             if not matches:
                 continue
 
             affix = str(mod["generation_type"]).lower()
-            source = _classify_mod_source(mod_id, mod, matched_influence)
+            source = "essence" if essence_name else _classify_mod_source(mod_id, mod, matched_influence)
             groups = _mod_groups(mod, mod_id)
             primary_group = groups[0]
             stats = mod.get("stats") or []
@@ -701,7 +727,8 @@ def import_repoe(input_dir: Path, output_dir: Path) -> dict[str, Any]:
                 "domain": str(mod.get("domain", "item")),
                 "source": source,
                 "influence": matched_influence,
-                "is_essence_only": bool(mod.get("is_essence_only", False)),
+                "is_essence_only": bool(mod.get("is_essence_only", False) or essence_name),
+                "essence_name": essence_name,
                 "placeholder": False,
                 "spawn_weights": [
                     {"tag": str(sw["tag"]), "weight": int(sw.get("weight", 0))}

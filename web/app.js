@@ -41,6 +41,7 @@ Item Level: 85
 
   const state = {
     catalog: null,
+    iconsMap: {},
     basesByClass: {},
     selectedClass: null,
     selectedBase: null,
@@ -56,6 +57,173 @@ Item Level: 85
   };
 
   const $ = (id) => document.getElementById(id);
+
+  function getItemClassSvg(itemClass) {
+    const cls = (itemClass || "").toLowerCase();
+    if (cls.includes("glove")) {
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 32V16C18 13.8 19.8 12 22 12C24.2 12 26 13.8 26 16V26M26 26V12C26 9.8 27.8 8 30 8C32.2 8 34 9.8 34 12V26M34 26V14C34 11.8 35.8 10 38 10C40.2 10 42 11.8 42 14V28M42 28V20C42 17.8 43.8 16 46 16C48.2 16 50 17.8 50 20V38C50 47.5 43.5 54 34 54H26C19.5 54 14 48.5 14 42V30C14 27.8 15.8 26 18 26" stroke="#c8a25a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#2c2418"/>
+        <path d="M18 44H46M21 36H43" stroke="#88aaff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+        <circle cx="34" cy="48" r="3" fill="#7aa2f7"/>
+      </svg>`;
+    }
+    if (cls.includes("helmet")) {
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 34C14 20 22 12 32 12C42 12 50 20 50 34V48L38 54H26L14 48V34Z" fill="#2c2418" stroke="#c8a25a" stroke-width="3"/>
+        <path d="M22 34H42M32 24V46" stroke="#c8a25a" stroke-width="2.5"/>
+      </svg>`;
+    }
+    if (cls.includes("body")) {
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 14L24 10H40L48 14L54 26L46 30L44 54H20L18 30L10 26L16 14Z" fill="#2c2418" stroke="#c8a25a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M26 22L32 28L38 22" stroke="#88aaff" stroke-width="2.5"/>
+      </svg>`;
+    }
+    if (cls.includes("boot")) {
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 12H36V36L50 42V52H16V40L20 36V12Z" fill="#2c2418" stroke="#c8a25a" stroke-width="3" stroke-linejoin="round"/>
+      </svg>`;
+    }
+    if (cls.includes("jewel")) {
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="32,8 52,24 44,54 20,54 12,24" fill="#1e2a3a" stroke="#7aa2f7" stroke-width="3"/>
+        <polygon points="32,16 44,26 39,46 25,46 20,26" fill="#3a5ba0" opacity="0.55"/>
+      </svg>`;
+    }
+    if (cls.includes("flask") || cls.includes("tincture")) {
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M26 10H38V20L48 38C50 44 46 54 38 54H26C18 54 14 44 16 38L26 20V10Z" fill="#1e2d24" stroke="#9ece6a" stroke-width="3"/>
+        <path d="M20 40H44" stroke="#9ece6a" stroke-width="2" opacity="0.7"/>
+      </svg>`;
+    }
+    if (cls.includes("ring")) {
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="36" r="16" stroke="#c8a25a" stroke-width="5"/>
+        <polygon points="32,12 40,20 32,26 24,20" fill="#7aa2f7" stroke="#c8a25a" stroke-width="2"/>
+      </svg>`;
+    }
+    if (cls.includes("amulet") || cls.includes("belt")) {
+      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="24" width="40" height="16" rx="4" fill="#2c2418" stroke="#c8a25a" stroke-width="3"/>
+        <circle cx="32" cy="32" r="5" fill="#7aa2f7"/>
+      </svg>`;
+    }
+    // Default weapon / sword icon
+    return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M48 10L54 16L26 44L18 46L20 38L48 10Z" fill="#2c2418" stroke="#c8a25a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M16 36L28 48M12 52L20 44" stroke="#c8a25a" stroke-width="3" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function getMethodIconsHtml(methodText) {
+    const text = (methodText || "").toLowerCase();
+    const matched = [];
+    const lookupOrder = [
+      ["fracturing orb", "Fracturing Orb"],
+      ["veiled exalted", "Veiled Exalted Orb"],
+      ["veiled chaos", "Veiled Chaos Orb"],
+      ["veiled orb", "Veiled Exalted Orb"],
+      ["hollow fossil", "Hollow Fossil"],
+      ["primitive chaotic resonator", "Primitive Chaotic Resonator"],
+      ["resonator", "Primitive Chaotic Resonator"],
+      ["eldritch chaos", "Eldritch Chaos Orb"],
+      ["eldritch exalted", "Eldritch Exalted Orb"],
+      ["eldritch annul", "Eldritch Orb of Annulment"],
+      ["awakener's orb", "Awakener's Orb"],
+      ["orb of alteration", "Orb of Alteration"],
+      ["alteration", "Orb of Alteration"],
+      ["orb of augmentation", "Orb of Augmentation"],
+      ["augmentation", "Orb of Augmentation"],
+      ["regal orb", "Regal Orb"],
+      ["exalted orb", "Exalted Orb"],
+      ["orb of annulment", "Orb of Annulment"],
+      ["divine", "Divine Orb"],
+      ["instilling orb", "Instilling Orb"],
+      ["enkindling orb", "Enkindling Orb"],
+      ["essence of desolation", "Essence of Desolation"],
+      ["essence of insanity", "Essence of Insanity"],
+      ["essence", "Essence of Desolation"],
+    ];
+
+    const seen = new Set();
+    lookupOrder.forEach(([needle, iconKey]) => {
+      if (text.includes(needle) && state.iconsMap[iconKey] && !seen.has(iconKey) && matched.length < 2) {
+        seen.add(iconKey);
+        matched.push(`<img class="currency-icon" src="${state.iconsMap[iconKey]}" alt="${iconKey}" title="${iconKey}" />`);
+      }
+    });
+
+    if (matched.length) return matched.join("");
+
+    // Custom SVG badge for Harvest / Crafting Bench / Recombinator / Base
+    if (text.includes("harvest")) {
+      return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#172b24" stroke="#58d68d" stroke-width="1.8"/><path d="M12 6C9 9 9 14 12 18C15 14 15 9 12 6Z" fill="#58d68d"/></svg>`;
+    }
+    if (text.includes("bench") || text.includes("metacraft")) {
+      return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" fill="#1d2230" stroke="#c8a25a" stroke-width="1.8"/><path d="M7 10H17M7 14H13" stroke="#c8a25a" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    }
+    return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#202632" stroke="#c8a25a" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="#c8a25a"/></svg>`;
+  }
+
+  function renderItemTooltip(container, item) {
+    if (!container || !item) return;
+    const isMagic = (item.rarity || "").toLowerCase() === "magic";
+    const enchants = item.enchants || [];
+    const implicits = item.implicits || [];
+    const allMods = [...(item.prefixes || []), ...(item.suffixes || [])];
+
+    const badges = [];
+    (item.eldritch_influences || []).forEach((e) => {
+      if (e === "searing_exarch") badges.push(`<span class="poe-tag-badge exarch">Searing Exarch</span>`);
+      if (e === "eater_of_worlds") badges.push(`<span class="poe-tag-badge eater">Eater of Worlds</span>`);
+    });
+    (item.influences || []).forEach((inf) => {
+      badges.push(`<span class="poe-tag-badge">${inf}</span>`);
+    });
+    if (item.is_fractured) {
+      badges.push(`<span class="poe-tag-badge fractured">Fractured</span>`);
+    }
+
+    const metaParts = [`Classe: ${item.item_class}`, `ilvl ${item.item_level}`];
+    if (item.quality) metaParts.push(`Quality +${item.quality}%`);
+    if (item.sockets) metaParts.push(`Sockets: ${item.sockets}`);
+
+    const enchantsHtml = enchants.length
+      ? `${enchants.map((l) => `<div class="poe-enchant-line">${l}</div>`).join("")}<hr class="poe-divider" />`
+      : "";
+    const implicitsHtml = implicits.length
+      ? `${implicits.map((l) => `<div class="poe-implicit-line">${l}</div>`).join("")}<hr class="poe-divider" />`
+      : "";
+
+    const modsHtml = allMods.length
+      ? allMods
+          .map((m) => {
+            const cls = m.fractured ? "fractured" : m.crafted ? "crafted" : "";
+            const txt = m.text || m.text_template || m.group;
+            const tierBadge = m.tier ? `<span class="poe-mod-tier-tag">T${m.tier}</span>` : "";
+            return `<div class="poe-mod-line ${cls}">${tierBadge}${txt}</div>`;
+          })
+          .join("")
+      : `<div class="poe-meta-line">Nenhum afixo explícito selecionado</div>`;
+
+    container.innerHTML = `
+      <div class="poe-tooltip-header ${isMagic ? "magic" : ""}">
+        <div class="poe-item-art" title="${item.item_class}">${getItemClassSvg(item.item_class)}</div>
+        <div class="poe-tooltip-titles">
+          <div class="poe-item-name">${item.name || item.base_name}</div>
+          <div class="poe-item-base">${item.base_name}</div>
+        </div>
+      </div>
+      <div class="poe-tooltip-body">
+        <div class="poe-meta-line">${metaParts.join(" · ")}</div>
+        <hr class="poe-divider" />
+        ${enchantsHtml}
+        ${implicitsHtml}
+        ${modsHtml}
+        ${badges.length ? `<div class="poe-badges-row">${badges.join("")}</div>` : ""}
+      </div>
+    `;
+  }
 
   async function apiGet(url) {
     const res = await fetch(url);
@@ -200,7 +368,8 @@ Item Level: 85
 
       const head = document.createElement("div");
       head.className = "plan-step-header";
-      head.innerHTML = `<span class="plan-step-title">Passo ${s.step}: ${s.title}</span><span class="method-pill">${s.method}</span>`;
+      const iconsHtml = getMethodIconsHtml(`${s.method} ${s.title}`);
+      head.innerHTML = `<span class="plan-step-title">Passo ${s.step}: ${s.title}</span><span class="method-badge-wrap">${iconsHtml}<span class="method-pill">${s.method}</span></span>`;
       box.appendChild(head);
 
       const details = document.createElement("p");
@@ -268,15 +437,7 @@ Item Level: 85
       const { item, pool } = data;
       state.lastPastePool = pool;
 
-      $("paste-item-summary").innerHTML = `
-        <p><strong>${item.name || item.base_name}</strong> (${item.base_name})</p>
-        <p class="mod-meta">
-          Classe: <strong>${item.item_class}</strong> |
-          Raridade: ${item.rarity} |
-          ilvl: ${item.item_level} |
-          Influências: ${item.influences.length ? item.influences.join(", ") : "Nenhuma"}
-        </p>
-      `;
+      renderItemTooltip($("paste-item-tooltip"), item);
 
       $("paste-prefix-count").textContent = `${item.prefixes.length}/${item.max_prefixes}`;
       $("paste-suffix-count").textContent = `${item.suffixes.length}/${item.max_suffixes}`;
@@ -346,6 +507,17 @@ Item Level: 85
     $("builder-limits-badge").textContent = `Limites: ${maxP}P / ${maxS}S`;
     $("builder-prefix-count").textContent = `${state.selectedPrefixes.length}/${maxP}`;
     $("builder-suffix-count").textContent = `${state.selectedSuffixes.length}/${maxS}`;
+
+    renderItemTooltip($("builder-item-tooltip"), {
+      name: state.selectedBase || state.selectedClass || "Item",
+      base_name: state.selectedBase || "",
+      item_class: state.selectedClass || "",
+      rarity: maxP === 1 ? "Magic" : "Rare",
+      item_level: state.ilvl,
+      influences: state.influences,
+      prefixes: state.selectedPrefixes,
+      suffixes: state.selectedSuffixes,
+    });
 
     const draw = (ul, list) => {
       ul.innerHTML = "";
@@ -456,6 +628,11 @@ Item Level: 85
   }
 
   async function initBuilder() {
+    try {
+      state.iconsMap = await apiGet("/icons_map.json");
+    } catch {
+      state.iconsMap = {};
+    }
     state.catalog = await apiGet("/api/catalog");
     const classSelect = $("builder-class");
     classSelect.innerHTML = "";
