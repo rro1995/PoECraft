@@ -195,3 +195,28 @@ def test_load_config_reads_external_json() -> None:
     cfg = load_config("config/poecraft.json")
     assert cfg.cache_ttl_seconds >= 900
     assert cfg.dataset_metadata.poe_patch.startswith("3.30")
+
+
+def test_plan_metrics_and_simulate_endpoint() -> None:
+    from http import HTTPStatus
+
+    from src.server import PoECraftApp
+
+    app = PoECraftApp(schemas_dir=SCHEMAS_DIR, enable_economy=False)
+    ring_mods = app.catalog.get_mods("Ring")
+    p1 = ring_mods["prefixes"][0]["tiers"][0]
+    s1 = ring_mods["suffixes"][0]["tiers"][0]
+
+    status, plan = app.handle_post_api(
+        "/api/plan",
+        {"item_class": "Ring", "base_name": "Amethyst Ring", "item_level": 84, "prefixes": [p1], "suffixes": [s1]},
+    )
+    assert status == HTTPStatus.OK
+    assert "metrics" in plan
+    assert plan["metrics"]["total_expected_attempts"] >= 1.0
+
+    sim_status, sim = app.handle_post_api("/api/simulate", {"plan": plan, "trials": 500, "seed": 42})
+    assert sim_status == HTTPStatus.OK
+    assert sim["trials"] == 500
+    assert sim["p50_chaos"] <= sim["p90_chaos"] <= sim["p95_chaos"]
+

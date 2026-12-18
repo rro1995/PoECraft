@@ -8,6 +8,49 @@
   };
 
   const SAMPLES = {
+    gloves: `Item Class: Gloves
+Rarity: Rare
+Honour Nails
+Phantom Mitts
+--------
+Quality: +30% (augmented)
+Evasion Rating: 307 (augmented)
+Energy Shield: 61 (augmented)
+--------
+Requirements:
+Level: 84
+Dex: 80
+Int: 80
+--------
+Sockets: G-R-R A
+--------
+Item Level: 85
+--------
+25% chance to Unnerve Enemies for 4 seconds on Hit
+35% of Physical Damage Converted to Cold Damage
+--------
+Has 1 Abyssal Socket
++129 to maximum Life
++48% to Lightning Resistance
+35% of Physical Damage Converted to Fire Damage
+5% increased Attack and Cast Speed for each Enemy within 6 metres, up to a maximum of 30%
+25% of Physical Damage Converted to Lightning Damage
+Searing Exarch Item
+Eater of Worlds Item
+--------
+Fractured Item
+--------
+Note: ~b/o 50 mirror`,
+    jewel: `Item Class: Jewels
+Rarity: Rare
+Gale Shard
+Crimson Jewel
+--------
+Item Level: 83
+--------
+7% increased maximum Life
+8% increased Attack Speed with Swords
++11% to Global Critical Strike Multiplier`,
     sword: `Item Class: One Hand Swords
 Rarity: Rare
 Bramble Bite
@@ -20,15 +63,6 @@ Adds 28 to 50 Physical Damage
 26% increased Attack Speed
 --------
 Shaper Item`,
-    jewel: `Item Class: Jewels
-Rarity: Rare
-Gale Shard
-Crimson Jewel
---------
-Item Level: 83
---------
-7% increased maximum Life
-+11% to Global Critical Strike Multiplier`,
     flask: `Item Class: Utility Flasks
 Rarity: Magic
 Experimenter's Quicksilver Flask of the Cheetah
@@ -40,10 +74,13 @@ Item Level: 85
   };
 
   const state = {
+    mode: "paste", // "paste" | "builder"
     catalog: null,
+    economy: null,
     iconsMap: {},
     baseIconsMap: { bases: {}, class_fallback: {} },
     basesByClass: {},
+    // Builder state
     selectedClass: null,
     selectedBase: null,
     ilvl: 86,
@@ -51,193 +88,17 @@ Item Level: 85
     sources: ["natural", "influence"],
     selectedPrefixes: [],
     selectedSuffixes: [],
-    builderSearch: "",
-    pasteSearch: "",
-    lastBuilderPool: null,
-    lastPastePool: null,
+    // Active dashboard state
+    currentItem: null,
+    currentPool: null,
+    currentPlan: null,
+    completedSteps: new Set(),
+    searchQuery: "",
+    activeChip: "",
+    pasteCollapsed: false,
   };
 
   const $ = (id) => document.getElementById(id);
-
-  function getItemArtHtml(item) {
-    const baseName = item?.base_name || "";
-    const itemClass = item?.item_class || "";
-    const imgUrl =
-      state.baseIconsMap?.bases?.[baseName] ||
-      state.baseIconsMap?.class_fallback?.[itemClass] ||
-      null;
-    if (imgUrl) {
-      return `<img src="${imgUrl}" alt="${baseName || itemClass}" title="${baseName || itemClass}" />`;
-    }
-    return getItemClassSvg(itemClass);
-  }
-
-  function getItemClassSvg(itemClass) {
-    const cls = (itemClass || "").toLowerCase();
-    if (cls.includes("glove")) {
-      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 32V16C18 13.8 19.8 12 22 12C24.2 12 26 13.8 26 16V26M26 26V12C26 9.8 27.8 8 30 8C32.2 8 34 9.8 34 12V26M34 26V14C34 11.8 35.8 10 38 10C40.2 10 42 11.8 42 14V28M42 28V20C42 17.8 43.8 16 46 16C48.2 16 50 17.8 50 20V38C50 47.5 43.5 54 34 54H26C19.5 54 14 48.5 14 42V30C14 27.8 15.8 26 18 26" stroke="#c8a25a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#2c2418"/>
-        <path d="M18 44H46M21 36H43" stroke="#88aaff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-        <circle cx="34" cy="48" r="3" fill="#7aa2f7"/>
-      </svg>`;
-    }
-    if (cls.includes("helmet")) {
-      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 34C14 20 22 12 32 12C42 12 50 20 50 34V48L38 54H26L14 48V34Z" fill="#2c2418" stroke="#c8a25a" stroke-width="3"/>
-        <path d="M22 34H42M32 24V46" stroke="#c8a25a" stroke-width="2.5"/>
-      </svg>`;
-    }
-    if (cls.includes("body")) {
-      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M16 14L24 10H40L48 14L54 26L46 30L44 54H20L18 30L10 26L16 14Z" fill="#2c2418" stroke="#c8a25a" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M26 22L32 28L38 22" stroke="#88aaff" stroke-width="2.5"/>
-      </svg>`;
-    }
-    if (cls.includes("boot")) {
-      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M20 12H36V36L50 42V52H16V40L20 36V12Z" fill="#2c2418" stroke="#c8a25a" stroke-width="3" stroke-linejoin="round"/>
-      </svg>`;
-    }
-    if (cls.includes("jewel")) {
-      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="32,8 52,24 44,54 20,54 12,24" fill="#1e2a3a" stroke="#7aa2f7" stroke-width="3"/>
-        <polygon points="32,16 44,26 39,46 25,46 20,26" fill="#3a5ba0" opacity="0.55"/>
-      </svg>`;
-    }
-    if (cls.includes("flask") || cls.includes("tincture")) {
-      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M26 10H38V20L48 38C50 44 46 54 38 54H26C18 54 14 44 16 38L26 20V10Z" fill="#1e2d24" stroke="#9ece6a" stroke-width="3"/>
-        <path d="M20 40H44" stroke="#9ece6a" stroke-width="2" opacity="0.7"/>
-      </svg>`;
-    }
-    if (cls.includes("ring")) {
-      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="32" cy="36" r="16" stroke="#c8a25a" stroke-width="5"/>
-        <polygon points="32,12 40,20 32,26 24,20" fill="#7aa2f7" stroke="#c8a25a" stroke-width="2"/>
-      </svg>`;
-    }
-    if (cls.includes("amulet") || cls.includes("belt")) {
-      return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="12" y="24" width="40" height="16" rx="4" fill="#2c2418" stroke="#c8a25a" stroke-width="3"/>
-        <circle cx="32" cy="32" r="5" fill="#7aa2f7"/>
-      </svg>`;
-    }
-    // Default weapon / sword icon
-    return `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M48 10L54 16L26 44L18 46L20 38L48 10Z" fill="#2c2418" stroke="#c8a25a" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M16 36L28 48M12 52L20 44" stroke="#c8a25a" stroke-width="3" stroke-linecap="round"/>
-    </svg>`;
-  }
-
-  function getMethodIconsHtml(methodText) {
-    const text = (methodText || "").toLowerCase();
-    const matched = [];
-    const lookupOrder = [
-      ["fracturing orb", "Fracturing Orb"],
-      ["veiled exalted", "Veiled Exalted Orb"],
-      ["veiled chaos", "Veiled Chaos Orb"],
-      ["veiled orb", "Veiled Exalted Orb"],
-      ["hollow fossil", "Hollow Fossil"],
-      ["primitive chaotic resonator", "Primitive Chaotic Resonator"],
-      ["resonator", "Primitive Chaotic Resonator"],
-      ["eldritch chaos", "Eldritch Chaos Orb"],
-      ["eldritch exalted", "Eldritch Exalted Orb"],
-      ["eldritch annul", "Eldritch Orb of Annulment"],
-      ["awakener's orb", "Awakener's Orb"],
-      ["orb of alteration", "Orb of Alteration"],
-      ["alteration", "Orb of Alteration"],
-      ["orb of augmentation", "Orb of Augmentation"],
-      ["augmentation", "Orb of Augmentation"],
-      ["regal orb", "Regal Orb"],
-      ["exalted orb", "Exalted Orb"],
-      ["orb of annulment", "Orb of Annulment"],
-      ["divine", "Divine Orb"],
-      ["instilling orb", "Instilling Orb"],
-      ["enkindling orb", "Enkindling Orb"],
-      ["essence of desolation", "Essence of Desolation"],
-      ["essence of insanity", "Essence of Insanity"],
-      ["essence", "Essence of Desolation"],
-    ];
-
-    const seen = new Set();
-    lookupOrder.forEach(([needle, iconKey]) => {
-      if (text.includes(needle) && state.iconsMap[iconKey] && !seen.has(iconKey) && matched.length < 2) {
-        seen.add(iconKey);
-        matched.push(`<img class="currency-icon" src="${state.iconsMap[iconKey]}" alt="${iconKey}" title="${iconKey}" />`);
-      }
-    });
-
-    if (matched.length) return matched.join("");
-
-    // Custom SVG badge for Harvest / Crafting Bench / Recombinator / Base
-    if (text.includes("harvest")) {
-      return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#172b24" stroke="#58d68d" stroke-width="1.8"/><path d="M12 6C9 9 9 14 12 18C15 14 15 9 12 6Z" fill="#58d68d"/></svg>`;
-    }
-    if (text.includes("bench") || text.includes("metacraft")) {
-      return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" fill="#1d2230" stroke="#c8a25a" stroke-width="1.8"/><path d="M7 10H17M7 14H13" stroke="#c8a25a" stroke-width="1.8" stroke-linecap="round"/></svg>`;
-    }
-    return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#202632" stroke="#c8a25a" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="#c8a25a"/></svg>`;
-  }
-
-  function renderItemTooltip(container, item) {
-    if (!container || !item) return;
-    const isMagic = (item.rarity || "").toLowerCase() === "magic";
-    const enchants = item.enchants || [];
-    const implicits = item.implicits || [];
-    const allMods = [...(item.prefixes || []), ...(item.suffixes || [])];
-
-    const badges = [];
-    (item.eldritch_influences || []).forEach((e) => {
-      if (e === "searing_exarch") badges.push(`<span class="poe-tag-badge exarch">Searing Exarch</span>`);
-      if (e === "eater_of_worlds") badges.push(`<span class="poe-tag-badge eater">Eater of Worlds</span>`);
-    });
-    (item.influences || []).forEach((inf) => {
-      badges.push(`<span class="poe-tag-badge">${inf}</span>`);
-    });
-    if (item.is_fractured) {
-      badges.push(`<span class="poe-tag-badge fractured">Fractured</span>`);
-    }
-
-    const metaParts = [`Classe: ${item.item_class}`, `ilvl ${item.item_level}`];
-    if (item.quality) metaParts.push(`Quality +${item.quality}%`);
-    if (item.sockets) metaParts.push(`Sockets: ${item.sockets}`);
-
-    const enchantsHtml = enchants.length
-      ? `${enchants.map((l) => `<div class="poe-enchant-line">${l}</div>`).join("")}<hr class="poe-divider" />`
-      : "";
-    const implicitsHtml = implicits.length
-      ? `${implicits.map((l) => `<div class="poe-implicit-line">${l}</div>`).join("")}<hr class="poe-divider" />`
-      : "";
-
-    const modsHtml = allMods.length
-      ? allMods
-          .map((m) => {
-            const cls = m.fractured ? "fractured" : m.crafted ? "crafted" : "";
-            const txt = m.text || m.text_template || m.group;
-            const tierBadge = m.tier ? `<span class="poe-mod-tier-tag">T${m.tier}</span>` : "";
-            return `<div class="poe-mod-line ${cls}">${tierBadge}${txt}</div>`;
-          })
-          .join("")
-      : `<div class="poe-meta-line">Nenhum afixo explícito selecionado</div>`;
-
-    container.innerHTML = `
-      <div class="poe-tooltip-header ${isMagic ? "magic" : ""}">
-        <div class="poe-item-art" title="${item.base_name || item.item_class}">${getItemArtHtml(item)}</div>
-        <div class="poe-tooltip-titles">
-          <div class="poe-item-name">${item.name || item.base_name}</div>
-          <div class="poe-item-base">${item.base_name}</div>
-        </div>
-      </div>
-      <div class="poe-tooltip-body">
-        <div class="poe-meta-line">${metaParts.join(" · ")}</div>
-        <hr class="poe-divider" />
-        ${enchantsHtml}
-        ${implicitsHtml}
-        ${modsHtml}
-        ${badges.length ? `<div class="poe-badges-row">${badges.join("")}</div>` : ""}
-      </div>
-    `;
-  }
 
   async function apiGet(url) {
     const res = await fetch(url);
@@ -257,351 +118,588 @@ Item Level: 85
     return data;
   }
 
-  function switchMode(mode) {
-    document.querySelectorAll(".tab").forEach((btn) => {
-      const active = btn.dataset.mode === mode;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-    $("mode-paste").classList.toggle("hidden", mode !== "paste");
-    $("mode-builder").classList.toggle("hidden", mode !== "builder");
+  function getItemClassSvg(itemClass) {
+    const cls = (itemClass || "").toLowerCase();
+    if (cls.includes("glove")) {
+      return `<svg viewBox="0 0 64 64" fill="none"><path d="M18 32V16C18 13.8 19.8 12 22 12C24.2 12 26 13.8 26 16V26M26 26V12C26 9.8 27.8 8 30 8C32.2 8 34 9.8 34 12V26M34 26V14C34 11.8 35.8 10 38 10C40.2 10 42 11.8 42 14V28M42 28V20C42 17.8 43.8 16 46 16C48.2 16 50 17.8 50 20V38C50 47.5 43.5 54 34 54H26C19.5 54 14 48.5 14 42V30C14 27.8 15.8 26 18 26" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#241e14"/></svg>`;
+    }
+    if (cls.includes("jewel")) {
+      return `<svg viewBox="0 0 64 64" fill="none"><polygon points="32,8 52,24 44,54 20,54 12,24" fill="#3a1622" stroke="#f43f5e" stroke-width="3"/></svg>`;
+    }
+    if (cls.includes("flask") || cls.includes("tincture")) {
+      return `<svg viewBox="0 0 64 64" fill="none"><path d="M26 10H38V20L48 38C50 44 46 54 38 54H26C18 54 14 44 16 38L26 20V10Z" fill="#142d26" stroke="#10b981" stroke-width="3"/></svg>`;
+    }
+    return `<svg viewBox="0 0 64 64" fill="none"><path d="M48 10L54 16L26 44L18 46L20 38L48 10Z" fill="#241e14" stroke="#facc15" stroke-width="3"/></svg>`;
   }
 
-  function filterGroupsByQuery(groups, query) {
-    const q = (query || "").trim().toLowerCase();
-    if (!q) return groups;
-    const tokens = q.split(/\s+/).filter(Boolean);
-    const filtered = [];
+  function getItemArtHtml(item) {
+    const baseName = item?.base_name || "";
+    const itemClass = item?.item_class || "";
+    const imgUrl =
+      state.baseIconsMap?.bases?.[baseName] ||
+      state.baseIconsMap?.class_fallback?.[itemClass] ||
+      null;
+    if (imgUrl) {
+      return `<img src="${imgUrl}" alt="${baseName || itemClass}" title="${baseName || itemClass}" />`;
+    }
+    return getItemClassSvg(itemClass);
+  }
 
-    groups.forEach((grp) => {
-      const grpMeta = `${grp.group} ${grp.source} ${grp.influence || ""}`.toLowerCase();
-      const matchingTiers = grp.tiers.filter((tier) => {
-        const haystack = `${grpMeta} t${tier.tier} ilvl ${tier.required_level} ${tier.text_template || ""}`.toLowerCase();
-        return tokens.every((tok) => haystack.includes(tok));
-      });
-      if (matchingTiers.length) {
-        filtered.push({ ...grp, tiers: matchingTiers });
+  function getCurrencyIconUrl(name) {
+    if (!name) return null;
+    if (state.iconsMap[name]) return state.iconsMap[name];
+    const low = name.toLowerCase();
+    for (const [k, v] of Object.entries(state.iconsMap)) {
+      if (k.toLowerCase() === low) return v;
+    }
+    return null;
+  }
+
+  function getMethodIconsHtml(methodText) {
+    const text = (methodText || "").toLowerCase();
+    const matched = [];
+    const lookupOrder = [
+      ["fracturing orb", "Fracturing Orb"],
+      ["veiled exalted", "Veiled Exalted Orb"],
+      ["veiled chaos", "Veiled Chaos Orb"],
+      ["veiled orb", "Veiled Exalted Orb"],
+      ["hollow fossil", "Hollow Fossil"],
+      ["resonator", "Primitive Chaotic Resonator"],
+      ["eldritch chaos", "Eldritch Chaos Orb"],
+      ["eldritch exalted", "Eldritch Exalted Orb"],
+      ["eldritch annul", "Eldritch Orb of Annulment"],
+      ["awakener", "Awakener's Orb"],
+      ["alteration", "Orb of Alteration"],
+      ["augmentation", "Orb of Augmentation"],
+      ["regal", "Regal Orb"],
+      ["exalted", "Exalted Orb"],
+      ["annulment", "Orb of Annulment"],
+      ["divine", "Divine Orb"],
+      ["instilling", "Instilling Orb"],
+      ["enkindling", "Enkindling Orb"],
+      ["desolation", "Essence of Desolation"],
+      ["insanity", "Essence of Insanity"],
+      ["essence", "Essence of Desolation"],
+    ];
+
+    const seen = new Set();
+    lookupOrder.forEach(([needle, iconKey]) => {
+      const url = getCurrencyIconUrl(iconKey);
+      if (text.includes(needle) && url && !seen.has(iconKey) && matched.length < 2) {
+        seen.add(iconKey);
+        matched.push(`<img class="currency-icon" src="${url}" alt="${iconKey}" title="${iconKey}" />`);
       }
     });
-    return filtered;
+
+    if (matched.length) return matched.join("");
+    if (text.includes("harvest")) {
+      return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#102a22" stroke="#10b981" stroke-width="1.8"/><path d="M12 6C9 9 9 14 12 18C15 14 15 9 12 6Z" fill="#10b981"/></svg>`;
+    }
+    if (text.includes("bench") || text.includes("metacraft")) {
+      return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" fill="#192134" stroke="#22d3ee" stroke-width="1.8"/><path d="M7 10H17M7 14H13" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    }
+    return `<svg class="method-svg-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#192134" stroke="#a855f7" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="#22d3ee"/></svg>`;
   }
 
-  function renderPool(container, pool, interactive, searchQuery = "") {
-    if (!pool) return;
-    container.innerHTML = "";
+  // ===== RENDER COLUMN 1: ITEM DETECTADO =====
+  function renderItemCard() {
+    const body = $("item-card-body");
+    const kicker = $("item-card-kicker");
+    const item = state.currentItem;
+    kicker.textContent = state.mode === "paste" ? "ITEM DETECTADO" : "ITEM EM MONTAGEM";
+
+    if (!item) {
+      body.innerHTML = `<div class="empty-state">Cole um item ou selecione uma base para começar.</div>`;
+      return;
+    }
+
+    const isMagic = (item.rarity || "").toLowerCase() === "magic";
+    const prefixes = item.prefixes || [];
+    const suffixes = item.suffixes || [];
+    const implicits = item.implicits || [];
+    const maxP = item.max_prefixes || 3;
+    const maxS = item.max_suffixes || 3;
+
+    const badges = [];
+    (item.eldritch_influences || []).forEach((e) => {
+      if (e === "searing_exarch") badges.push(`<span class="mini-badge exarch">Searing Exarch</span>`);
+      if (e === "eater_of_worlds") badges.push(`<span class="mini-badge eater">Eater of Worlds</span>`);
+    });
+    (item.influences || []).forEach((inf) => {
+      badges.push(`<span class="mini-badge">${inf}</span>`);
+    });
+    if (item.is_fractured) {
+      badges.push(`<span class="mini-badge fractured">Fractured</span>`);
+    }
+
+    const metaParts = [`Item Level: ${item.item_level}`, item.item_class];
+    if (item.quality) metaParts.push(`Q+${item.quality}%`);
+    if (item.sockets) metaParts.push(item.sockets);
+
+    const drawMods = (list, kind, labelTag) => {
+      if (!list.length) return `<li class="item-mod-li" style="color:var(--muted)">Nenhum</li>`;
+      return list
+        .map((m, idx) => {
+          const txt = m.text || m.text_template || m.group;
+          const tier = m.tier ? `T${m.tier}: ` : "";
+          const rmBtn =
+            state.mode === "builder"
+              ? `<button class="rm-x" data-rm-affix="${kind}" data-rm-idx="${idx}" title="Remover">×</button>`
+              : "";
+          return `<li class="item-mod-li ${kind}"><span>• ${tier}${txt} [${labelTag}${idx + 1}]</span>${rmBtn}</li>`;
+        })
+        .join("");
+    };
+
+    const implHtml = implicits.length
+      ? `<div class="item-group-label">IMPLÍCITOS (${implicits.length})</div>
+         <ul class="item-mod-ul">${implicits.map((l) => `<li class="item-mod-li implicit">• ${l}</li>`).join("")}</ul>`
+      : "";
+
+    const warnNotes = [...(item.warnings || [])];
+    if (item.unmatched_lines && item.unmatched_lines.length) {
+      warnNotes.push(`Não reconhecido: ${item.unmatched_lines.join(" | ")}`);
+    }
+    const warnHtml = warnNotes.length
+      ? `<div class="alert-error" style="margin-top:0.6rem">${warnNotes.join(" — ")}</div>`
+      : "";
+
+    body.innerHTML = `
+      <div class="item-header-box">
+        <div class="item-photo-frame ${isMagic ? "magic" : ""}">
+          ${getItemArtHtml(item)}
+        </div>
+        <div class="item-title-block">
+          <div class="${isMagic ? "item-name-magic" : "item-name-rare"}">${(item.name || item.base_name).toUpperCase()}</div>
+          <div class="item-base-sub">${item.base_name}</div>
+          <div class="item-meta-sub">${metaParts.join(" · ")}</div>
+        </div>
+      </div>
+      ${badges.length ? `<div class="item-badges">${badges.join("")}</div>` : ""}
+      ${implHtml}
+      <div class="item-group-label">PREFIXOS (${prefixes.length}/${maxP})</div>
+      <ul class="item-mod-ul">${drawMods(prefixes, "prefix", "P")}</ul>
+      <div class="item-group-label">SUFIXOS (${suffixes.length}/${maxS})</div>
+      <ul class="item-mod-ul">${drawMods(suffixes, "suffix", "S")}</ul>
+      ${warnHtml}
+      <div class="item-footer-bar">
+        <span>Modificadores: ${prefixes.length + suffixes.length}/${maxP + maxS}</span>
+        <span>${item.rarity || "Rare"}</span>
+      </div>
+    `;
+
+    body.querySelectorAll(".rm-x").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const affix = btn.dataset.rmAffix;
+        const idx = Number(btn.dataset.rmIdx);
+        if (affix === "prefix") state.selectedPrefixes.splice(idx, 1);
+        else state.selectedSuffixes.splice(idx, 1);
+        syncBuilderItem();
+      });
+    });
+  }
+
+  // ===== RENDER COLUMN 1 (BOTTOM): MÉTRICAS & CUSTOS =====
+  function renderMetricsCard() {
+    const body = $("metrics-card-body");
+    const plan = state.currentPlan;
+    const item = state.currentItem;
+
+    if (!plan || !item) {
+      body.innerHTML = `<div class="empty-state">Analise um item ou gere o passo a passo para ver métricas e custos.</div>`;
+      return;
+    }
+
+    const m = plan.metrics || {};
+    let costMain = "Sem preços";
+    let costSub = "poe.ninja offline";
+    if (m.prices_available && m.total_expected_cost_chaos != null) {
+      if (m.total_expected_cost_divines != null && m.total_expected_cost_divines >= 0.5) {
+        costMain = `~${m.total_expected_cost_divines} Div`;
+        costSub = `(~${Math.round(m.total_expected_cost_chaos)}c)`;
+      } else {
+        costMain = `~${Math.round(m.total_expected_cost_chaos)}c`;
+        costSub = m.league ? `Liga ${m.league}` : "";
+      }
+    }
+
+    const chanceStr = m.combined_stage_chance_pct != null ? `${m.combined_stage_chance_pct}%` : "—";
+    const rollsStr = m.total_expected_attempts != null ? `~${Math.round(m.total_expected_attempts)} rolls` : "—";
+
+    const allMods = [...(item.prefixes || []), ...(item.suffixes || [])];
+    const checklistHtml = allMods
+      .map((mod) => {
+        const txt = mod.text || mod.text_template || mod.group;
+        const t = mod.tier ? ` (T${mod.tier})` : "";
+        return `<li><span class="chk-icon">✓</span><span>${txt}${t}</span></li>`;
+      })
+      .join("");
+
+    const breakdownHtml = (m.currency_breakdown || [])
+      .map((c) => {
+        const iconUrl = getCurrencyIconUrl(c.name);
+        const img = iconUrl
+          ? `<img class="currency-mini-icon" src="${iconUrl}" alt="${c.name}" />`
+          : `<span style="color:var(--cyan)">•</span>`;
+        const qtyStr = c.count >= 10 ? Math.round(c.count) : c.count;
+        return `<li>${img}<span>${qtyStr}x ${c.name}</span></li>`;
+      })
+      .join("");
+
+    body.innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <span class="kpi-label">Custo Estimado</span>
+          <span class="kpi-value">${costMain}</span>
+          <span class="kpi-sub">${costSub}</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Chance / Ciclo</span>
+          <span class="kpi-value">${chanceStr}</span>
+          <span class="kpi-sub">ilvl ${plan.min_item_level}+</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Tentativas Médias</span>
+          <span class="kpi-value">${rollsStr}</span>
+          <span class="kpi-sub">${(plan.steps || []).length} passos</span>
+        </div>
+      </div>
+      <ul class="target-checklist">${checklistHtml}</ul>
+      ${breakdownHtml ? `<ul class="currency-breakdown">${breakdownHtml}</ul>` : ""}
+    `;
+  }
+
+  // ===== RENDER COLUMN 2 (HERO): PASSO A PASSO TIMELINE =====
+  function renderPlanHero() {
+    const pill = $("plan-strategy-pill");
+    const timeline = $("plan-timeline");
+    const mcBox = $("mc-results-box");
+    const altBox = $("alternatives-box");
+    const btnMc = $("btn-run-mc");
+    const btnAlt = $("btn-toggle-alts");
+    const plan = state.currentPlan;
+
+    mcBox.classList.add("hidden");
+    altBox.classList.add("hidden");
+
+    if (!plan) {
+      pill.textContent = "Aguardando item ou modificadores selecionados...";
+      timeline.innerHTML = `<div class="empty-state">Selecione afixos ou cole um item do PoE 1 para ver o guia passo a passo.</div>`;
+      btnMc.disabled = true;
+      btnAlt.disabled = true;
+      return;
+    }
+
+    const m = plan.metrics || {};
+    let costTag = "";
+    if (m.prices_available && m.total_expected_cost_chaos != null) {
+      costTag =
+        m.total_expected_cost_divines >= 0.5
+          ? ` · Custo Estimado: ~${m.total_expected_cost_divines} Divines`
+          : ` · Custo Estimado: ~${Math.round(m.total_expected_cost_chaos)} Chaos`;
+    }
+    pill.textContent = `Método Principal: ${plan.strategy}${costTag}`;
+    btnMc.disabled = false;
+    btnAlt.disabled = !(plan.alternatives && plan.alternatives.length);
+
+    const steps = plan.steps || [];
+    // Find first non-completed step -> active
+    let firstPendingIdx = steps.findIndex((s) => !state.completedSteps.has(s.step));
+    if (firstPendingIdx === -1) firstPendingIdx = steps.length;
+
+    timeline.innerHTML = "";
+    steps.forEach((s, idx) => {
+      const isDone = state.completedSteps.has(s.step);
+      const isActive = idx === firstPendingIdx;
+      const isFinal = idx === steps.length - 1 && !isDone && !isActive;
+
+      let statusClass = "status-next";
+      let badgeClass = "next";
+      let badgeLabel = "○ PRÓXIMO PASSO";
+      let dotSymbol = String(s.step);
+
+      if (isDone) {
+        statusClass = "status-done";
+        badgeClass = "done";
+        badgeLabel = "✓ CONCLUÍDO";
+        dotSymbol = "✓";
+      } else if (isActive) {
+        statusClass = "status-active";
+        badgeClass = "active";
+        badgeLabel = "⚡ EM EXECUÇÃO";
+        dotSymbol = "●";
+      } else if (isFinal) {
+        statusClass = "status-final";
+        badgeClass = "final";
+        badgeLabel = "★ FINALIZAÇÃO";
+        dotSymbol = "★";
+      }
+
+      const row = document.createElement("div");
+      row.className = `timeline-row ${statusClass}`;
+
+      const statsParts = [];
+      if (s.expected_attempts != null) statsParts.push(`~${s.expected_attempts}x tentativas`);
+      if (s.chance_pct != null) statsParts.push(`Chance: ${s.chance_pct}%`);
+      if (s.expected_cost_divines != null && s.expected_cost_divines >= 0.5) {
+        statsParts.push(`~${s.expected_cost_divines} Div (~${Math.round(s.expected_cost_chaos)}c)`);
+      } else if (s.expected_cost_chaos != null && s.expected_cost_chaos > 0) {
+        statsParts.push(`~${Math.round(s.expected_cost_chaos)}c`);
+      }
+
+      const progressHtml = isActive
+        ? `<div class="step-progress-bar">
+             <div class="seg-track">
+               ${Array.from({ length: 10 }, (_, i) => `<span class="seg ${i < 6 ? "filled" : ""}"></span>`).join("")}
+             </div>
+             <span>Clique no passo quando concluir esta etapa</span>
+           </div>`
+        : "";
+
+      const tipHtml = s.tip ? `<div class="step-tip">💡 ${s.tip}</div>` : "";
+      const iconsHtml = getMethodIconsHtml(`${s.method} ${s.title}`);
+
+      row.innerHTML = `
+        <div class="timeline-rail">
+          <div class="timeline-dot" title="Clique para marcar como concluído">${dotSymbol}</div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-tag-num">PASSO ${s.step}</span>
+            <span class="step-status-badge ${badgeClass}">${badgeLabel}</span>
+          </div>
+          <div class="step-title-row">
+            ${iconsHtml}
+            <span class="step-title">${s.title}</span>
+          </div>
+          <p class="step-desc">${s.details}</p>
+          ${statsParts.length ? `<div class="step-meta-stats">${statsParts.map((p) => `<span>${p}</span>`).join("<span>·</span>")}</div>` : ""}
+          ${progressHtml}
+          ${tipHtml}
+        </div>
+      `;
+
+      const toggleDone = () => {
+        if (state.completedSteps.has(s.step)) state.completedSteps.delete(s.step);
+        else state.completedSteps.add(s.step);
+        renderPlanHero();
+      };
+      row.querySelector(".timeline-dot").addEventListener("click", toggleDone);
+      row.querySelector(".step-card").addEventListener("click", toggleDone);
+      timeline.appendChild(row);
+    });
+
+    if (plan.alternatives && plan.alternatives.length) {
+      altBox.innerHTML = `
+        <strong style="color:var(--cyan)">🔀 Rotas Alternativas &amp; Dicas de Economia:</strong>
+        <ul style="margin:0.4rem 0 0;padding-left:1.15rem">
+          ${plan.alternatives.map((a) => `<li style="margin-bottom:0.25rem">${a}</li>`).join("")}
+        </ul>
+      `;
+    }
+  }
+
+  // ===== RENDER COLUMN 3: PESQUISAR MODIFICADORES =====
+  function renderPoolSidebar() {
+    const area = $("pool-scroll-area");
+    const pool = state.currentPool;
+    const item = state.currentItem;
+
+    if (!pool || !item) {
+      area.innerHTML = `<div class="empty-state">Os modificadores disponíveis aparecerão aqui.</div>`;
+      return;
+    }
+
+    const combinedQuery = `${state.activeChip} ${state.searchQuery}`.trim().toLowerCase();
+    const tokens = combinedQuery ? combinedQuery.split(/\s+/).filter(Boolean) : [];
+    const matchesSearch = (haystack) => !tokens.length || tokens.every((t) => haystack.includes(t));
+
+    const interactive = state.mode === "builder";
+    area.innerHTML = "";
+
     const sides = [
       {
-        title: `Prefixos abertos (${pool.open_prefixes}/${pool.max_prefixes})`,
-        cls: "prefix-title",
-        groups: filterGroupsByQuery(pool.available_prefixes, searchQuery),
+        label: `PREFIXOS DISPONÍVEIS (${(item.prefixes || []).length}/${pool.max_prefixes})`,
         affix: "prefix",
+        activeMods: item.prefixes || [],
+        groups: pool.available_prefixes || [],
         canAdd: pool.open_prefixes > 0,
       },
       {
-        title: `Sufixos abertos (${pool.open_suffixes}/${pool.max_suffixes})`,
-        cls: "suffix-title",
-        groups: filterGroupsByQuery(pool.available_suffixes, searchQuery),
+        label: `SUFIXOS DISPONÍVEIS (${(item.suffixes || []).length}/${pool.max_suffixes})`,
         affix: "suffix",
+        activeMods: item.suffixes || [],
+        groups: pool.available_suffixes || [],
         canAdd: pool.open_suffixes > 0,
       },
     ];
 
     sides.forEach((side) => {
-      const col = document.createElement("div");
-      const h4 = document.createElement("h4");
-      h4.className = side.cls;
-      h4.textContent = side.title;
-      col.appendChild(h4);
+      const sec = document.createElement("div");
+      const h = document.createElement("div");
+      h.className = "pool-section-title";
+      h.textContent = side.label;
+      sec.appendChild(h);
 
-      if (!side.groups.length) {
-        const empty = document.createElement("p");
-        empty.className = "mod-meta";
-        if (!side.canAdd) {
-          empty.textContent = "Limite máximo atingido para esta classe.";
-        } else if ((searchQuery || "").trim()) {
-          empty.textContent = "Nenhum afixo encontrado para essa pesquisa.";
-        } else {
-          empty.textContent = "Nenhum mod elegível com os filtros atuais.";
-        }
-        col.appendChild(empty);
-      } else {
-        side.groups.forEach((grp) => {
-          const box = document.createElement("div");
-          box.className = "pool-group";
+      const stack = document.createElement("div");
+      stack.className = "mod-cards-stack";
+      let countShown = 0;
 
-          const header = document.createElement("div");
-          header.className = "pool-group-header";
-          const sourceLabel = grp.influence ? `${grp.source}:${grp.influence}` : grp.source;
-          header.innerHTML = `<span>${grp.group} (${sourceLabel})</span><span>${grp.chance_pct}%</span>`;
-          box.appendChild(header);
-
-          grp.tiers.forEach((tier) => {
-            if (interactive) {
-              const btn = document.createElement("button");
-              btn.className = "btn-tier";
-              btn.disabled = !side.canAdd;
-              btn.innerHTML = `<span>T${tier.tier} (ilvl ${tier.required_level}) — ${tier.text_template}</span><span>${tier.chance_pct}%</span>`;
-              btn.addEventListener("click", () => addBuilderMod(side.affix, grp, tier));
-              box.appendChild(btn);
-            } else {
-              const row = document.createElement("div");
-              row.className = "mod-meta";
-              row.textContent = `T${tier.tier} (ilvl ${tier.required_level}) — ${tier.text_template} [${tier.chance_pct}%]`;
-              box.appendChild(row);
-            }
-          });
-          col.appendChild(box);
-        });
-      }
-      container.appendChild(col);
-    });
-  }
-
-  function renderCraftPlan(cardEl, strategyEl, bodyEl, plan) {
-    strategyEl.textContent = plan.strategy;
-    bodyEl.innerHTML = "";
-
-    const meta = document.createElement("p");
-    meta.className = "mod-meta";
-    meta.innerHTML = `Base: <strong>${plan.base_name}</strong> (${plan.item_class}) · Item Level mínimo necessário: <strong>ilvl ${plan.min_item_level}+</strong>`;
-    bodyEl.appendChild(meta);
-
-    if (plan.warnings && plan.warnings.length) {
-      const warn = document.createElement("div");
-      warn.className = "warning-box";
-      warn.textContent = plan.warnings.join(" — ");
-      bodyEl.appendChild(warn);
-    }
-
-    const stepsWrap = document.createElement("div");
-    stepsWrap.className = "plan-steps";
-
-    (plan.steps || []).forEach((s) => {
-      const box = document.createElement("div");
-      box.className = "plan-step";
-
-      const head = document.createElement("div");
-      head.className = "plan-step-header";
-      const iconsHtml = getMethodIconsHtml(`${s.method} ${s.title}`);
-      head.innerHTML = `<span class="plan-step-title">Passo ${s.step}: ${s.title}</span><span class="method-badge-wrap">${iconsHtml}<span class="method-pill">${s.method}</span></span>`;
-      box.appendChild(head);
-
-      const details = document.createElement("p");
-      details.className = "plan-step-details";
-      details.textContent = s.details;
-      box.appendChild(details);
-
-      if (s.chance_pct != null || s.expected_attempts != null) {
-        const stats = document.createElement("div");
-        stats.className = "plan-step-stats";
-        const parts = [];
-        if (s.chance_pct != null) parts.push(`Chance estimada: ${s.chance_pct}%`);
-        if (s.expected_attempts != null) parts.push(`Média: ~${s.expected_attempts} tentativas`);
-        stats.textContent = parts.join(" · ");
-        box.appendChild(stats);
-      }
-
-      if (s.tip) {
-        const tip = document.createElement("div");
-        tip.className = "plan-step-tip";
-        tip.textContent = `Dica: ${s.tip}`;
-        box.appendChild(tip);
-      }
-
-      stepsWrap.appendChild(box);
-    });
-
-    bodyEl.appendChild(stepsWrap);
-
-    if (plan.alternatives && plan.alternatives.length) {
-      const alt = document.createElement("div");
-      alt.className = "plan-alternatives";
-      alt.innerHTML = `<strong>Rotas alternativas:</strong>`;
-      const ul = document.createElement("ul");
-      plan.alternatives.forEach((txt) => {
-        const li = document.createElement("li");
-        li.textContent = txt;
-        ul.appendChild(li);
+      // 1. Show active mods on item with "Ativo" badge
+      side.activeMods.forEach((m) => {
+        const text = m.text || m.text_template || m.group;
+        const hay = `${text} ${m.group || ""} ${m.source || ""} t${m.tier || ""}`.toLowerCase();
+        if (!matchesSearch(hay)) return;
+        countShown++;
+        const card = document.createElement("div");
+        card.className = "mod-pool-card active-mod";
+        card.innerHTML = `
+          <div class="mod-pool-main">
+            <div class="mod-pool-title">T${m.tier || 1} · ${text}</div>
+            <div class="mod-pool-sub">Fonte: ${m.source || "natural"} · ilvl ${m.required_level || 1}</div>
+          </div>
+          <span class="active-pill">Ativo</span>
+        `;
+        stack.appendChild(card);
       });
-      alt.appendChild(ul);
-      bodyEl.appendChild(alt);
-    }
 
-    cardEl.classList.remove("hidden");
+      // 2. Show available pool tiers (limit to 45 cards per side for snappy UI)
+      for (const grp of side.groups) {
+        if (countShown >= 45) break;
+        for (const tier of grp.tiers || []) {
+          if (countShown >= 45) break;
+          const hay = `${grp.group} ${grp.source} ${grp.influence || ""} t${tier.tier} ${tier.text_template || ""}`.toLowerCase();
+          if (!matchesSearch(hay)) continue;
+          countShown++;
+
+          const el = document.createElement(interactive ? "button" : "div");
+          el.className = `mod-pool-card ${interactive ? "clickable" : ""}`;
+          if (interactive) {
+            el.disabled = !side.canAdd;
+            el.addEventListener("click", () => {
+              if (side.affix === "prefix") {
+                if (state.selectedPrefixes.length >= pool.max_prefixes) return;
+                state.selectedPrefixes.push({ ...tier, group: grp.group });
+              } else {
+                if (state.selectedSuffixes.length >= pool.max_suffixes) return;
+                state.selectedSuffixes.push({ ...tier, group: grp.group });
+              }
+              syncBuilderItem();
+            });
+          }
+
+          const rightBadge = interactive && side.canAdd ? `<span class="add-pill">+ Add</span>` : "";
+          el.innerHTML = `
+            <div class="mod-pool-main">
+              <div class="mod-pool-title">T${tier.tier} · ${tier.text_template}</div>
+              <div class="mod-pool-sub">Peso: ${tier.weight} &nbsp; Chance: ${tier.chance_pct}% · ${grp.source}</div>
+            </div>
+            ${rightBadge}
+          `;
+          stack.appendChild(el);
+        }
+      }
+
+      if (!countShown) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = side.canAdd
+          ? "Nenhum afixo encontrado para esse filtro."
+          : "Limite máximo atingido.";
+        stack.appendChild(empty);
+      }
+
+      sec.appendChild(stack);
+      area.appendChild(sec);
+    });
   }
 
-  // --- MODO PASTE ---
+  // ===== MODE SWITCHING & ACTIONS =====
+  function switchMode(mode) {
+    state.mode = mode;
+    document.querySelectorAll(".nav-link").forEach((btn) => {
+      const active = btn.dataset.mode === mode;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    $("strip-paste").classList.toggle("hidden", mode !== "paste");
+    $("strip-builder").classList.toggle("hidden", mode !== "builder");
+    if (mode === "builder") {
+      syncBuilderItem();
+    }
+  }
+
   async function handleParse() {
     const text = $("paste-input").value.trim();
     const errBox = $("paste-error");
-    const resultBox = $("paste-result");
-    const planCard = $("paste-plan-card");
+    const statusPill = $("paste-status-pill");
     errBox.classList.add("hidden");
-    planCard.classList.add("hidden");
 
     if (!text) {
-      errBox.textContent = "Cole o texto de um item antes de analisar.";
+      errBox.textContent = "Cole o texto de um item do Path of Exile 1 antes de analisar.";
       errBox.classList.remove("hidden");
-      resultBox.classList.add("hidden");
       return;
     }
 
     try {
       const data = await apiPost("/api/parse", { text });
-      const { item, pool } = data;
-      state.lastPastePool = pool;
+      state.currentItem = data.item;
+      state.currentPool = data.pool;
+      state.completedSteps = new Set([1]);
 
-      renderItemTooltip($("paste-item-tooltip"), item);
+      statusPill.textContent = `✓ Item detectado: ${data.item.name || data.item.base_name} (${data.item.base_name} · ilvl ${data.item.item_level} · ${data.item.rarity})`;
+      statusPill.classList.remove("hidden");
+      $("btn-toggle-paste-box").classList.remove("hidden");
+      $("paste-box-wrap").classList.add("hidden");
+      state.pasteCollapsed = true;
 
-      $("paste-prefix-count").textContent = `${item.prefixes.length}/${item.max_prefixes}`;
-      $("paste-suffix-count").textContent = `${item.suffixes.length}/${item.max_suffixes}`;
-
-      const renderList = (ul, mods) => {
-        ul.innerHTML = "";
-        if (!mods.length) {
-          ul.innerHTML = `<li class="mod-meta">Nenhum</li>`;
-          return;
-        }
-        mods.forEach((m) => {
-          const li = document.createElement("li");
-          li.className = "mod-item";
-          li.innerHTML = `<div>${m.text}<span class="mod-meta">T${m.tier} · ${m.source}</span></div>`;
-          ul.appendChild(li);
+      if (data.item.prefixes.length || data.item.suffixes.length) {
+        state.currentPlan = await apiPost("/api/plan", {
+          item_class: data.item.item_class,
+          base_name: data.item.base_name,
+          tags: data.item.tags,
+          item_level: data.item.item_level,
+          influences: data.item.influences,
+          prefixes: data.item.prefixes,
+          suffixes: data.item.suffixes,
         });
-      };
-
-      renderList($("paste-prefixes"), item.prefixes);
-      renderList($("paste-suffixes"), item.suffixes);
-
-      const warnContainer = $("paste-warnings");
-      warnContainer.innerHTML = "";
-      const notes = [...(item.warnings || [])];
-      if (item.unmatched_lines && item.unmatched_lines.length) {
-        notes.push(`Linhas não reconhecidas: ${item.unmatched_lines.join(" | ")}`);
-      }
-      if (notes.length) {
-        const div = document.createElement("div");
-        div.className = "warning-box";
-        div.textContent = notes.join(" — ");
-        warnContainer.appendChild(div);
+      } else {
+        state.currentPlan = null;
       }
 
-      renderPool($("paste-pool-view"), pool, false, state.pasteSearch);
-      resultBox.classList.remove("hidden");
-
-      if (item.prefixes.length || item.suffixes.length) {
-        const plan = await apiPost("/api/plan", {
-          item_class: item.item_class,
-          base_name: item.base_name,
-          tags: item.tags,
-          item_level: item.item_level,
-          influences: item.influences,
-          prefixes: item.prefixes,
-          suffixes: item.suffixes,
-        });
-        renderCraftPlan(planCard, $("paste-plan-strategy"), $("paste-plan-body"), plan);
-      }
+      renderItemCard();
+      renderMetricsCard();
+      renderPlanHero();
+      renderPoolSidebar();
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
-      resultBox.classList.add("hidden");
     }
   }
 
-  // --- MODO BUILDER ---
-  function getCurrentClassMeta() {
-    return state.catalog?.classes?.[state.selectedClass] || null;
-  }
-
-  function renderSelectedMods() {
-    const meta = getCurrentClassMeta();
+  async function syncBuilderItem() {
+    if (!state.selectedClass) return;
+    const meta = state.catalog?.classes?.[state.selectedClass];
     const maxP = meta ? meta.max_prefixes : 3;
     const maxS = meta ? meta.max_suffixes : 3;
-
     $("builder-limits-badge").textContent = `Limites: ${maxP}P / ${maxS}S`;
-    $("builder-prefix-count").textContent = `${state.selectedPrefixes.length}/${maxP}`;
-    $("builder-suffix-count").textContent = `${state.selectedSuffixes.length}/${maxS}`;
 
-    renderItemTooltip($("builder-item-tooltip"), {
-      name: state.selectedBase || state.selectedClass || "Item",
+    state.currentItem = {
+      name: state.selectedBase || state.selectedClass,
       base_name: state.selectedBase || "",
-      item_class: state.selectedClass || "",
+      item_class: state.selectedClass,
       rarity: maxP === 1 ? "Magic" : "Rare",
       item_level: state.ilvl,
       influences: state.influences,
+      max_prefixes: maxP,
+      max_suffixes: maxS,
       prefixes: state.selectedPrefixes,
       suffixes: state.selectedSuffixes,
-    });
-
-    const draw = (ul, list) => {
-      ul.innerHTML = "";
-      if (!list.length) {
-        ul.innerHTML = `<li class="mod-meta">Nenhum selecionado</li>`;
-        return;
-      }
-      list.forEach((mod, idx) => {
-        const li = document.createElement("li");
-        li.className = "mod-item";
-        const info = document.createElement("div");
-        info.innerHTML = `${mod.text_template}<span class="mod-meta">T${mod.tier} · ilvl ${mod.required_level} · ${mod.source}</span>`;
-        const btn = document.createElement("button");
-        btn.className = "btn-remove";
-        btn.textContent = "Remover";
-        btn.addEventListener("click", () => {
-          list.splice(idx, 1);
-          renderSelectedMods();
-          refreshBuilderPool();
-        });
-        li.appendChild(info);
-        li.appendChild(btn);
-        ul.appendChild(li);
-      });
+      implicits: [],
     };
 
-    draw($("builder-selected-prefixes"), state.selectedPrefixes);
-    draw($("builder-selected-suffixes"), state.selectedSuffixes);
-  }
-
-  async function handlePlanBuilder() {
-    const errBox = $("builder-plan-error");
-    const planCard = $("builder-plan-card");
-    errBox.classList.add("hidden");
-
-    try {
-      const plan = await apiPost("/api/plan", {
-        item_class: state.selectedClass,
-        base_name: state.selectedBase,
-        item_level: state.ilvl,
-        influences: state.influences,
-        prefixes: state.selectedPrefixes,
-        suffixes: state.selectedSuffixes,
-      });
-      renderCraftPlan(planCard, $("builder-plan-strategy"), $("builder-plan-body"), plan);
-      planCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    } catch (err) {
-      errBox.textContent = err.message;
-      errBox.classList.remove("hidden");
-      planCard.classList.add("hidden");
-    }
-  }
-
-  function addBuilderMod(affix, grp, tier) {
-    const meta = getCurrentClassMeta();
-    if (!meta) return;
-    if (affix === "prefix") {
-      if (state.selectedPrefixes.length >= meta.max_prefixes) return;
-      state.selectedPrefixes.push({ ...tier, group: grp.group });
-    } else {
-      if (state.selectedSuffixes.length >= meta.max_suffixes) return;
-      state.selectedSuffixes.push({ ...tier, group: grp.group });
-    }
-    renderSelectedMods();
-    refreshBuilderPool();
-  }
-
-  async function refreshBuilderPool() {
-    if (!state.selectedClass) return;
-    const pool = await apiPost("/api/pool", {
+    state.currentPool = await apiPost("/api/pool", {
       item_class: state.selectedClass,
       base_name: state.selectedBase,
       item_level: state.ilvl,
@@ -610,8 +708,29 @@ Item Level: 85
       suffixes: state.selectedSuffixes,
       sources: state.sources,
     });
-    state.lastBuilderPool = pool;
-    renderPool($("builder-pool-view"), pool, true, state.builderSearch);
+
+    if (state.selectedPrefixes.length || state.selectedSuffixes.length) {
+      try {
+        state.currentPlan = await apiPost("/api/plan", {
+          item_class: state.selectedClass,
+          base_name: state.selectedBase,
+          item_level: state.ilvl,
+          influences: state.influences,
+          prefixes: state.selectedPrefixes,
+          suffixes: state.selectedSuffixes,
+        });
+        state.completedSteps = new Set([1]);
+      } catch {
+        state.currentPlan = null;
+      }
+    } else {
+      state.currentPlan = null;
+    }
+
+    renderItemCard();
+    renderMetricsCard();
+    renderPlanHero();
+    renderPoolSidebar();
   }
 
   async function loadBasesForClass(itemClass) {
@@ -620,28 +739,65 @@ Item Level: 85
       state.basesByClass[itemClass] = data.bases || [];
     }
     const bases = state.basesByClass[itemClass];
-    const baseSelect = $("builder-base");
-    baseSelect.innerHTML = "";
+    const sel = $("builder-base");
+    sel.innerHTML = "";
     bases.forEach((b) => {
       const opt = document.createElement("option");
       opt.value = b.name;
       opt.textContent = `${b.name} (drop lvl ${b.drop_level})`;
-      baseSelect.appendChild(opt);
+      sel.appendChild(opt);
     });
     state.selectedBase = bases[0]?.name || null;
 
-    const meta = getCurrentClassMeta();
+    const meta = state.catalog?.classes?.[itemClass];
     const supportsInf = Boolean(meta?.supports_influences);
-    const infContainer = $("influences-container");
-    infContainer.classList.toggle("disabled", !supportsInf);
-    infContainer.querySelectorAll('input[name="influence"]').forEach((cb) => {
+    const infBox = $("influences-container");
+    infBox.classList.toggle("disabled", !supportsInf);
+    infBox.querySelectorAll('input[name="influence"]').forEach((cb) => {
       cb.disabled = !supportsInf;
       if (!supportsInf) cb.checked = false;
     });
     if (!supportsInf) state.influences = [];
   }
 
-  async function initBuilder() {
+  async function handleRunMonteCarlo() {
+    if (!state.currentPlan) return;
+    const mcBox = $("mc-results-box");
+    mcBox.classList.remove("hidden");
+    mcBox.innerHTML = `<span style="color:var(--cyan)">Rodando 4.000 simulações Monte Carlo (seed fixa 33042)...</span>`;
+    try {
+      const res = await apiPost("/api/simulate", { plan: state.currentPlan, trials: 4000, seed: 33042 });
+      const fmt = (chaos, divs) => (divs != null && divs >= 0.5 ? `~${divs} Div (${Math.round(chaos)}c)` : `~${Math.round(chaos)}c`);
+      mcBox.innerHTML = `
+        <strong style="color:var(--cyan)">📊 Resultado Monte Carlo (${res.trials} simulações · seed ${res.seed})</strong>
+        <div class="mc-grid">
+          <div class="mc-stat"><span>Média</span><strong>${fmt(res.mean_chaos, res.mean_divines)}</strong></div>
+          <div class="mc-stat"><span>Mediana (p50)</span><strong>${fmt(res.p50_chaos, res.p50_divines)}</strong></div>
+          <div class="mc-stat"><span>Pior Caso (p90)</span><strong>${fmt(res.p90_chaos, res.p90_divines)}</strong></div>
+          <div class="mc-stat"><span>Extremo (p95)</span><strong>${fmt(res.p95_chaos, res.p95_divines)}</strong></div>
+        </div>
+      `;
+    } catch (err) {
+      mcBox.innerHTML = `<span style="color:var(--danger)">Erro na simulação: ${err.message}</span>`;
+    }
+  }
+
+  function handleExportJson() {
+    const payload = {
+      exported_at: new Date().toISOString(),
+      item: state.currentItem,
+      plan: state.currentPlan,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `poecraft-${(state.currentItem?.base_name || "plan").toLowerCase().replace(/\s+/g, "_")}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function initApp() {
     try {
       state.iconsMap = await apiGet("/icons_map.json");
     } catch {
@@ -652,101 +808,109 @@ Item Level: 85
     } catch {
       state.baseIconsMap = { bases: {}, class_fallback: {} };
     }
-    state.catalog = await apiGet("/api/catalog");
-    const classSelect = $("builder-class");
-    classSelect.innerHTML = "";
+    try {
+      state.economy = await apiGet("/api/economy");
+      const pill = $("economy-badge");
+      if (state.economy.available) {
+        pill.textContent = `Liga: ${state.economy.league} · 1 Div = ${Math.round(state.economy.divine_chaos)}c`;
+      } else {
+        pill.textContent = "Preços offline";
+      }
+    } catch {
+      $("economy-badge").textContent = "Preços offline";
+    }
 
-    const byCategory = {};
+    state.catalog = await apiGet("/api/catalog");
+    const classSel = $("builder-class");
+    classSel.innerHTML = "";
+    const byCat = {};
     Object.values(state.catalog.classes || {}).forEach((meta) => {
       const cat = meta.category || "other";
-      if (!byCategory[cat]) byCategory[cat] = [];
-      byCategory[cat].push(meta);
+      if (!byCat[cat]) byCat[cat] = [];
+      byCat[cat].push(meta);
     });
-
-    Object.keys(byCategory).forEach((cat) => {
-      const group = document.createElement("optgroup");
-      group.label = CATEGORY_LABELS[cat] || cat;
-      byCategory[cat]
+    Object.keys(byCat).forEach((cat) => {
+      const grp = document.createElement("optgroup");
+      grp.label = CATEGORY_LABELS[cat] || cat;
+      byCat[cat]
         .sort((a, b) => a.item_class.localeCompare(b.item_class))
         .forEach((meta) => {
           const opt = document.createElement("option");
           opt.value = meta.item_class;
           opt.textContent = `${meta.item_class} (${meta.max_prefixes}P/${meta.max_suffixes}S)`;
-          group.appendChild(opt);
+          grp.appendChild(opt);
         });
-      classSelect.appendChild(group);
+      classSel.appendChild(grp);
     });
 
     const firstClass = Object.keys(state.catalog.classes || {})[0];
     if (firstClass) {
       state.selectedClass = firstClass;
-      classSelect.value = firstClass;
+      classSel.value = firstClass;
       await loadBasesForClass(firstClass);
-      renderSelectedMods();
-      await refreshBuilderPool();
     }
+
+    // Auto-load Honour Nails example on first open so dashboard looks alive immediately
+    $("paste-input").value = SAMPLES.gloves;
+    await handleParse();
   }
 
   function bindEvents() {
-    document.querySelectorAll(".tab").forEach((btn) => {
+    document.querySelectorAll(".nav-link").forEach((btn) => {
       btn.addEventListener("click", () => switchMode(btn.dataset.mode));
     });
 
     document.querySelectorAll("[data-sample]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        switchMode("paste");
         $("paste-input").value = SAMPLES[btn.dataset.sample] || "";
         handleParse();
       });
     });
 
+    $("btn-new-craft").addEventListener("click", () => {
+      state.selectedPrefixes = [];
+      state.selectedSuffixes = [];
+      switchMode("builder");
+    });
+
     $("btn-parse").addEventListener("click", handleParse);
+    $("btn-toggle-paste-box").addEventListener("click", () => {
+      state.pasteCollapsed = !state.pasteCollapsed;
+      $("paste-box-wrap").classList.toggle("hidden", state.pasteCollapsed);
+    });
+
     $("btn-clear-paste").addEventListener("click", () => {
       $("paste-input").value = "";
-      $("paste-search").value = "";
-      state.pasteSearch = "";
-      state.lastPastePool = null;
-      $("paste-result").classList.add("hidden");
+      $("paste-box-wrap").classList.remove("hidden");
+      $("paste-status-pill").classList.add("hidden");
+      $("btn-toggle-paste-box").classList.add("hidden");
       $("paste-error").classList.add("hidden");
-      $("paste-plan-card").classList.add("hidden");
+      state.currentItem = null;
+      state.currentPool = null;
+      state.currentPlan = null;
+      renderItemCard();
+      renderMetricsCard();
+      renderPlanHero();
+      renderPoolSidebar();
     });
-
-    $("paste-search").addEventListener("input", (e) => {
-      state.pasteSearch = e.target.value;
-      if (state.lastPastePool) {
-        renderPool($("paste-pool-view"), state.lastPastePool, false, state.pasteSearch);
-      }
-    });
-
-    $("builder-search").addEventListener("input", (e) => {
-      state.builderSearch = e.target.value;
-      if (state.lastBuilderPool) {
-        renderPool($("builder-pool-view"), state.lastBuilderPool, true, state.builderSearch);
-      }
-    });
-
-    $("btn-plan-builder").addEventListener("click", handlePlanBuilder);
 
     $("builder-class").addEventListener("change", async (e) => {
       state.selectedClass = e.target.value;
       state.selectedPrefixes = [];
       state.selectedSuffixes = [];
-      $("builder-plan-card").classList.add("hidden");
-      $("builder-plan-error").classList.add("hidden");
       await loadBasesForClass(state.selectedClass);
-      renderSelectedMods();
-      await refreshBuilderPool();
+      await syncBuilderItem();
     });
 
     $("builder-base").addEventListener("change", async (e) => {
       state.selectedBase = e.target.value;
-      renderSelectedMods();
-      await refreshBuilderPool();
+      await syncBuilderItem();
     });
 
     $("builder-ilvl").addEventListener("input", async (e) => {
       state.ilvl = Math.max(1, Math.min(100, Number(e.target.value) || 1));
-      renderSelectedMods();
-      await refreshBuilderPool();
+      await syncBuilderItem();
     });
 
     document.querySelectorAll('input[name="influence"]').forEach((cb) => {
@@ -754,7 +918,7 @@ Item Level: 85
         state.influences = Array.from(
           document.querySelectorAll('input[name="influence"]:checked')
         ).map((el) => el.value);
-        await refreshBuilderPool();
+        await syncBuilderItem();
       });
     });
 
@@ -763,26 +927,42 @@ Item Level: 85
         state.sources = Array.from(
           document.querySelectorAll('input[name="source"]:checked')
         ).map((el) => el.value);
-        await refreshBuilderPool();
+        await syncBuilderItem();
       });
     });
 
-    $("btn-reset-builder").addEventListener("click", async () => {
+    $("btn-plan-builder").addEventListener("click", syncBuilderItem);
+    $("btn-reset-builder").addEventListener("click", () => {
       state.selectedPrefixes = [];
       state.selectedSuffixes = [];
-      $("builder-plan-card").classList.add("hidden");
-      $("builder-plan-error").classList.add("hidden");
-      renderSelectedMods();
-      await refreshBuilderPool();
+      syncBuilderItem();
     });
+
+    $("mod-search-input").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderPoolSidebar();
+    });
+
+    document.querySelectorAll("#quick-chips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#quick-chips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.activeChip = chip.dataset.chip || "";
+        renderPoolSidebar();
+      });
+    });
+
+    $("btn-run-mc").addEventListener("click", handleRunMonteCarlo);
+    $("btn-toggle-alts").addEventListener("click", () => {
+      $("alternatives-box").classList.toggle("hidden");
+    });
+
+    $("btn-export-json").addEventListener("click", handleExportJson);
+    $("btn-top-export").addEventListener("click", handleExportJson);
   }
 
-  document.addEventListener("DOMContentLoaded", async () => {
+  document.addEventListener("DOMContentLoaded", () => {
     bindEvents();
-    try {
-      await initBuilder();
-    } catch (err) {
-      console.error("Erro ao inicializar catálogo:", err);
-    }
+    initApp();
   });
 })();

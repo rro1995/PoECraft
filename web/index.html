@@ -3,119 +3,108 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PoECraft — Simulador e Analisador PoE 1</title>
+  <title>PoECraft — Simulador &amp; Análise PoE 1</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <h1>PoECraft</h1>
-      <span class="subtitle">Catálogo dinâmico PoE 1 (RePoE)</span>
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo-wrap">
+        <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" stroke="url(#poeGrad)" stroke-width="2.5" fill="rgba(34,211,238,0.08)" />
+          <polygon points="20,10 29,15 29,25 20,30 11,25 11,15" stroke="#22d3ee" stroke-width="1.5" fill="rgba(139,92,246,0.16)" />
+          <circle cx="20" cy="20" r="3.5" fill="#22d3ee" />
+          <defs>
+            <linearGradient id="poeGrad" x1="5" y1="3" x2="35" y2="37" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#22d3ee" />
+              <stop offset="1" stop-color="#a855f7" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">PoECraft</span>
+          <span class="brand-sub">Simulador &amp; Análise · PoE 1 (3.30)</span>
+        </div>
+      </div>
+
+      <div class="preset-pills" aria-label="Exemplos rápidos">
+        <button class="pill-btn" data-sample="gloves">Honour Nails (Gloves)</button>
+        <button class="pill-btn" data-sample="jewel">Gale Shard (Jewel)</button>
+        <button class="pill-btn" data-sample="sword">Eternal Sword</button>
+        <button class="pill-btn" data-sample="flask">Quicksilver Flask</button>
+      </div>
     </div>
-    <nav class="tabs" role="tablist">
-      <button id="tab-paste" class="tab active" data-mode="paste" role="tab" aria-selected="true">
-        Colar Ctrl+C
-      </button>
-      <button id="tab-builder" class="tab" data-mode="builder" role="tab" aria-selected="false">
-        Montar item
-      </button>
-    </nav>
+
+    <div class="nav-right">
+      <nav class="nav-links" role="tablist">
+        <button id="tab-paste" class="nav-link active" data-mode="paste" role="tab" aria-selected="true">
+          Colar Ctrl+C
+        </button>
+        <button id="tab-builder" class="nav-link" data-mode="builder" role="tab" aria-selected="false">
+          Montar Item
+        </button>
+      </nav>
+      <span id="economy-badge" class="econ-pill" title="Preços ao vivo poe.ninja (cache 15m)">Liga: carregando...</span>
+      <button id="btn-new-craft" class="btn-gradient">+ Novo Craft</button>
+      <button id="btn-top-export" class="btn-outline">⬇ Exportar</button>
+    </div>
   </header>
 
-  <main class="container">
-    <!-- MODO 1: COLAR CTRL+C -->
-    <section id="mode-paste" class="panel">
-      <div class="panel-header">
-        <h2>Colar item do jogo (Ctrl+C)</h2>
-        <div class="sample-buttons">
-          <button class="btn-secondary" data-sample="sword">Exemplo Espada (3/3)</button>
-          <button class="btn-secondary" data-sample="jewel">Exemplo Joia (2/2)</button>
-          <button class="btn-secondary" data-sample="flask">Exemplo Flask (1/1)</button>
+  <main class="shell">
+    <!-- TOP STRIP: PASTE MODE -->
+    <section id="strip-paste" class="input-strip">
+      <div class="strip-top-row">
+        <div class="strip-title-group">
+          <span class="strip-title">COLE SEU ITEM DO JOGO (Ctrl + V)</span>
+          <span class="strip-sub">Cole o texto copiado no Path of Exile 1 (Ctrl+C)</span>
+        </div>
+        <div id="paste-status-pill" class="status-pill hidden"></div>
+        <div class="strip-actions">
+          <button id="btn-toggle-paste-box" class="btn-outline btn-sm hidden">Mostrar / Ocultar Texto</button>
+          <button id="btn-parse" class="btn-gradient">🔍 Analisar Item</button>
+          <button id="btn-clear-paste" class="btn-outline">🗑 Limpar</button>
         </div>
       </div>
-
-      <textarea
-        id="paste-input"
-        rows="10"
-        placeholder="Cole aqui o texto copiado com Ctrl+C no Path of Exile 1..."
-      ></textarea>
-
-      <div class="actions-row">
-        <button id="btn-parse" class="btn-primary">Analisar Item</button>
-        <button id="btn-clear-paste" class="btn-secondary">Limpar</button>
+      <div id="paste-box-wrap" class="paste-box-wrap">
+        <textarea
+          id="paste-input"
+          rows="4"
+          placeholder="Cole aqui o texto copiado com Ctrl+C no Path of Exile 1 (ou clique em um exemplo na barra superior)..."
+        ></textarea>
       </div>
-
       <div id="paste-error" class="alert-error hidden"></div>
-
-      <div id="paste-result" class="result-grid hidden">
-        <div class="left-stack">
-          <div class="card">
-            <h3>Item Detectado</h3>
-            <div id="paste-item-tooltip" class="poe-tooltip"></div>
-            <div class="affix-columns">
-              <div>
-                <h4>Prefixos (<span id="paste-prefix-count">0/3</span>)</h4>
-                <ul id="paste-prefixes" class="mod-list"></ul>
-              </div>
-              <div>
-                <h4>Sufixos (<span id="paste-suffix-count">0/3</span>)</h4>
-                <ul id="paste-suffixes" class="mod-list"></ul>
-              </div>
-            </div>
-            <div id="paste-warnings"></div>
-          </div>
-
-          <div id="paste-plan-card" class="card plan-card hidden">
-            <div class="card-header-inline">
-              <h3>Passo a Passo para Craftar este Item</h3>
-              <span id="paste-plan-strategy" class="badge"></span>
-            </div>
-            <div id="paste-plan-body"></div>
-          </div>
-        </div>
-
-        <div class="card pool-card">
-          <div class="card-header-inline">
-            <h3>Pool Disponível</h3>
-          </div>
-          <input
-            id="paste-search"
-            class="search-input"
-            type="search"
-            placeholder="Pesquisar afixos (ex: life, physical, speed, resistance)..."
-          />
-          <div id="paste-pool-view" class="pool-columns pool-scroll"></div>
-        </div>
-      </div>
     </section>
 
-    <!-- MODO 2: MONTAR ITEM -->
-    <section id="mode-builder" class="panel hidden">
-      <div class="panel-header">
-        <h2>Montar item manualmente</h2>
-        <span id="builder-limits-badge" class="badge">Limites: 3P / 3S</span>
+    <!-- TOP STRIP: BUILDER MODE -->
+    <section id="strip-builder" class="input-strip hidden">
+      <div class="strip-top-row">
+        <div class="strip-title-group">
+          <span class="strip-title">MONTAR ITEM MANUALMENTE</span>
+          <span id="builder-limits-badge" class="status-pill info">Limites: 3P / 3S</span>
+        </div>
+        <div class="strip-actions">
+          <button id="btn-plan-builder" class="btn-gradient">⚡ Gerar Passo a Passo</button>
+          <button id="btn-reset-builder" class="btn-outline">↺ Resetar Mods</button>
+        </div>
       </div>
 
-      <div class="controls-grid">
+      <div class="builder-controls-grid">
         <label class="field">
           <span>Classe (item_class)</span>
           <select id="builder-class"></select>
         </label>
-
         <label class="field">
           <span>Base</span>
           <select id="builder-base"></select>
         </label>
-
-        <label class="field">
+        <label class="field field-sm">
           <span>Item Level</span>
           <input id="builder-ilvl" type="number" min="1" max="100" value="86" />
         </label>
-      </div>
 
-      <div class="filters-row">
-        <div class="filter-group" id="influences-container">
-          <span class="filter-title">Influências:</span>
+        <div class="filter-inline" id="influences-container">
+          <span class="filter-label">Influências:</span>
           <label><input type="checkbox" name="influence" value="shaper" /> Shaper</label>
           <label><input type="checkbox" name="influence" value="elder" /> Elder</label>
           <label><input type="checkbox" name="influence" value="crusader" /> Crusader</label>
@@ -124,8 +113,8 @@
           <label><input type="checkbox" name="influence" value="warlord" /> Warlord</label>
         </div>
 
-        <div class="filter-group">
-          <span class="filter-title">Fontes:</span>
+        <div class="filter-inline">
+          <span class="filter-label">Fontes:</span>
           <label><input type="checkbox" name="source" value="natural" checked /> Natural</label>
           <label><input type="checkbox" name="source" value="influence" checked /> Influência</label>
           <label><input type="checkbox" name="source" value="essence" /> Essência</label>
@@ -135,51 +124,90 @@
           <label><input type="checkbox" name="source" value="harvest" /> Harvest</label>
         </div>
       </div>
+      <div id="builder-error" class="alert-error hidden"></div>
+    </section>
 
-      <div class="result-grid">
-        <div class="left-stack">
-          <div class="card">
-            <div class="card-header-inline">
-              <h3>Mods Selecionados</h3>
-              <div class="actions-row">
-                <button id="btn-plan-builder" class="btn-primary">Como Craftar</button>
-                <button id="btn-reset-builder" class="btn-secondary">Resetar Mods</button>
-              </div>
-            </div>
-            <div id="builder-item-tooltip" class="poe-tooltip"></div>
-            <div class="affix-columns">
-              <div>
-                <h4>Prefixos (<span id="builder-prefix-count">0/3</span>)</h4>
-                <ul id="builder-selected-prefixes" class="mod-list"></ul>
-              </div>
-              <div>
-                <h4>Sufixos (<span id="builder-suffix-count">0/3</span>)</h4>
-                <ul id="builder-selected-suffixes" class="mod-list"></ul>
-              </div>
-            </div>
-            <div id="builder-plan-error" class="alert-error hidden"></div>
-          </div>
-
-          <div id="builder-plan-card" class="card plan-card hidden">
-            <div class="card-header-inline">
-              <h3>Passo a Passo para Craftar este Item</h3>
-              <span id="builder-plan-strategy" class="badge"></span>
-            </div>
-            <div id="builder-plan-body"></div>
+    <!-- 3-COLUMN MAIN DASHBOARD -->
+    <section class="dashboard-grid">
+      <!-- COLUMN 1: ITEM DETECTADO + MÉTRICAS & CUSTOS -->
+      <aside class="col-left">
+        <div class="panel-card">
+          <div class="card-kicker" id="item-card-kicker">ITEM DETECTADO</div>
+          <div id="item-card-body">
+            <div class="empty-state">Cole um item ou selecione uma base para começar.</div>
           </div>
         </div>
 
-        <div class="card pool-card">
-          <h3>Pool Disponível (clique em um tier para adicionar)</h3>
-          <input
-            id="builder-search"
-            class="search-input"
-            type="search"
-            placeholder="Pesquisar afixos (ex: life, physical, speed, resistance)..."
-          />
-          <div id="builder-pool-view" class="pool-columns pool-scroll"></div>
+        <div class="panel-card">
+          <div class="card-kicker">MÉTRICAS &amp; CUSTOS</div>
+          <div id="metrics-card-body">
+            <div class="empty-state">Analise um item ou gere o passo a passo para ver custos e chances.</div>
+          </div>
         </div>
-      </div>
+      </aside>
+
+      <!-- COLUMN 2: HERO CENTER — PASSO A PASSO PARA CRAFTAR -->
+      <section class="col-center">
+        <div class="hero-plan-card">
+          <div class="hero-plan-header">
+            <h2>⚡ PASSO A PASSO PARA CRAFTAR ESTE ITEM</h2>
+            <div id="plan-strategy-pill" class="hero-strategy-pill">
+              Aguardando item ou modificadores selecionados...
+            </div>
+          </div>
+
+          <div id="plan-timeline" class="timeline-list">
+            <div class="empty-state hero-empty">
+              Cole qualquer item do PoE 1 acima (ou clique em <strong>Honour Nails</strong>, <strong>Gale Shard</strong>, <strong>Eternal Sword</strong> ou <strong>Quicksilver Flask</strong>) para gerar o guia determinístico passo a passo.
+            </div>
+          </div>
+
+          <div id="mc-results-box" class="mc-box hidden"></div>
+          <div id="alternatives-box" class="alt-box hidden"></div>
+
+          <div class="hero-footer-actions">
+            <button id="btn-run-mc" class="btn-gradient btn-lg" disabled>
+              ⚙ Simular Craft Completo (Monte Carlo)
+            </button>
+            <button id="btn-toggle-alts" class="btn-outline btn-lg" disabled>
+              🔀 Rotas Alternativas
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: PESQUISAR MODIFICADORES -->
+      <aside class="col-right">
+        <div class="panel-card mods-sidebar-card">
+          <div class="card-kicker">PESQUISAR MODIFICADORES</div>
+
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              id="mod-search-input"
+              type="search"
+              placeholder="Buscar afixo (ex: life, crit, speed, T1)..."
+            />
+          </div>
+
+          <div class="chip-row" id="quick-chips">
+            <button class="chip active" data-chip="">Todos</button>
+            <button class="chip" data-chip="life">Vida</button>
+            <button class="chip" data-chip="critical">Crítico</button>
+            <button class="chip" data-chip="resistance">Resistência</button>
+            <button class="chip" data-chip="speed">Velocidade</button>
+            <button class="chip" data-chip="physical">Físico</button>
+          </div>
+
+          <div id="pool-scroll-area" class="pool-scroll-area">
+            <div class="empty-state">Os modificadores disponíveis aparecerão aqui.</div>
+          </div>
+
+          <button id="btn-export-json" class="btn-outline btn-full">
+            ⬇ Exportar Dados / JSON
+          </button>
+        </div>
+      </aside>
     </section>
   </main>
 

@@ -13,7 +13,9 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from src.catalog import Catalog
+from src.economy import EconomyClient, EconomySnapshot, EconomyUnavailableError
 from src.parser import parse_item_text
+from src.plan_metrics import enrich_plan_with_metrics, simulate_enriched_plan
 from src.planner import plan_craft
 from src.pool import compute_mod_pool
 
@@ -21,13 +23,41 @@ from src.pool import compute_mod_pool
 class PoECraftApp:
     """Application controller handling API routes independently of sockets."""
 
-    def __init__(self, schemas_dir: Path | str = Path("schemas"), web_dir: Path | str = Path("web")) -> None:
+    def __init__(
+        self,
+        schemas_dir: Path | str = Path("schemas"),
+        web_dir: Path | str = Path("web"),
+        *,
+        enable_economy: bool = True,
+    ) -> None:
         self.catalog = Catalog(schemas_dir=schemas_dir)
         self.web_dir = Path(web_dir)
+        self._enable_economy = enable_economy
+        self._economy_client = EconomyClient() if enable_economy else None
+
+    def _get_economy_safe(self) -> EconomySnapshot | None:
+        if not self._enable_economy or self._economy_client is None:
+            return None
+        try:
+            return self._economy_client.get_snapshot()
+        except (EconomyUnavailableError, OSError, ValueError):
+            return None
 
     def handle_get_api(self, path: str, query: dict[str, list[str]]) -> tuple[int, dict[str, Any]]:
         if path == "/api/catalog":
             return HTTPStatus.OK, self.catalog.index
+
+        if path == "/api/economy":
+            snap = self._get_economy_safe()
+            if snap is None:
+                return HTTPStatus.OK, {"available": False, "league": None, "divine_chaos": None}
+            return HTTPStatus.OK, {
+                "available": True,
+                "league": snap.league,
+                "divine_chaos": snap.divine_chaos,
+                "fetched_at": snap.fetched_at,
+                "source": snap.source,
+            }
 
         if path == "/api/bases":
             item_class_vals = query.get("item_class") or []
@@ -110,8 +140,27 @@ class PoECraftApp:
                     prefixes=payload.get("prefixes") or [],
                     suffixes=payload.get("suffixes") or [],
                 )
-                return HTTPStatus.OK, plan
+                enriched = enrich_plan_with_metrics(plan, self._get_economy_safe())
+                return HTTPStatus.OK, enriched
             except (ValueError, KeyError) as exc:
+                return HTTPStatus.BAD_REQUEST, {"error": str(exc)}
+
+        if path == "/api/simulate":
+            plan_payload = payload.get("plan")
+            if not isinstance(plan_payload, dict):
+                return HTTPStatus.BAD_REQUEST, {"error": "Missing plan object."}
+            try:
+                trials = max(100, min(20000, int(payload.get("trials", 4000))))
+                seed = int(payload.get("seed", 33042))
+                budget_div = payload.get("budget_divines")
+                result = simulate_enriched_plan(
+                    plan_payload,
+                    trials=trials,
+                    seed=seed,
+                    budget_divines=float(budget_div) if budget_div is not None else None,
+                )
+                return HTTPStatus.OK, result
+            except (ValueError, KeyError, TypeError) as exc:
                 return HTTPStatus.BAD_REQUEST, {"error": str(exc)}
 
         return HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {path}"}
