@@ -8,7 +8,6 @@ from typing import Any
 from src.catalog import Catalog
 from src.pool import compute_mod_pool
 
-
 # Heuristic mapping from mod group/text keywords to PoE 1 Harvest Reforge / Fossil hints
 _HARVEST_HINTS: list[tuple[tuple[str, ...], str, str]] = [
     (("life", "maximum life"), "Harvest Reforge Life", "Pristine Fossil"),
@@ -331,6 +330,7 @@ def plan_craft(
             )
         else:
             only_mod = p_mod or s_mod
+            assert only_mod is not None
             only_pct = p_pct if p_mod else s_pct
             steps.append(
                 _step(

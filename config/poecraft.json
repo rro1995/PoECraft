@@ -1,0 +1,18 @@
+{
+  "league": null,
+  "http_timeout_seconds": 12,
+  "cache_ttl_seconds": 900,
+  "max_retries": 3,
+  "retry_backoff_seconds": 1.5,
+  "user_agent": "PoECraftPlanner/1.0 (https://github.com/rro1995/PoECraft)",
+  "cache_dir": "data/cache",
+  "sessions_dir": "data/sessions",
+  "schemas_dir": "schemas",
+  "dataset_metadata": {
+    "source": "repoe-fork/repoe-fork.github.io",
+    "poe_patch": "3.30.0.6",
+    "imported_at": "2026-12-18"
+  },
+  "monte_carlo_trials": 4000,
+  "monte_carlo_seed": 33042
+}

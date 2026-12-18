@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import re
+from pathlib import Path
 from typing import Any
-
 
 _NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
 
@@ -85,7 +84,8 @@ class Catalog:
         if not path.exists():
             raise FileNotFoundError(f"Schema file not found: {path}")
         with path.open("r", encoding="utf-8") as fh:
-            return json.load(fh)
+            data: dict[str, Any] = json.load(fh)
+            return data
 
     @property
     def index(self) -> dict[str, Any]:
@@ -118,7 +118,8 @@ class Catalog:
         resolved = self.resolve_item_class(item_class)
         if not resolved:
             raise KeyError(f"Unknown item_class: {item_class}")
-        return self._index["classes"][resolved]
+        meta: dict[str, Any] = self._index["classes"][resolved]
+        return meta
 
     def get_class_limits(self, item_class: str) -> tuple[int, int]:
         meta = self.get_class_meta(item_class)

@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from src.catalog import Catalog
-
 
 INFLUENCE_REPOE_TAGS: dict[str, tuple[str, ...]] = {
     "shaper": ("shaper",),
@@ -50,8 +50,8 @@ def compute_mod_pool(
     tags: list[str] | None = None,
     item_level: int = 86,
     influences: list[str] | None = None,
-    prefixes: list[dict[str, Any] | str] | None = None,
-    suffixes: list[dict[str, Any] | str] | None = None,
+    prefixes: Sequence[dict[str, Any] | str] | None = None,
+    suffixes: Sequence[dict[str, Any] | str] | None = None,
     allowed_sources: list[str] | None = None,
 ) -> dict[str, Any]:
     """Compute available prefix and suffix pools for any craftable item_class."""

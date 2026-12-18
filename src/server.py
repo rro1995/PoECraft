@@ -4,10 +4,10 @@
 from __future__ import annotations
 
 import argparse
-from http import HTTPStatus
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
@@ -30,7 +30,8 @@ class PoECraftApp:
             return HTTPStatus.OK, self.catalog.index
 
         if path == "/api/bases":
-            item_class = (query.get("item_class") or [None])[0]
+            item_class_vals = query.get("item_class") or []
+            item_class = item_class_vals[0] if item_class_vals else None
             if item_class:
                 try:
                     resolved = self.catalog.resolve_item_class(item_class)
@@ -42,7 +43,8 @@ class PoECraftApp:
             return HTTPStatus.OK, self.catalog.bases_data
 
         if path == "/api/mods":
-            item_class = (query.get("item_class") or [None])[0]
+            item_class_vals = query.get("item_class") or []
+            item_class = item_class_vals[0] if item_class_vals else None
             if not item_class:
                 return HTTPStatus.BAD_REQUEST, {"error": "Missing item_class query parameter."}
             try:
@@ -140,7 +142,7 @@ def make_handler(app: PoECraftApp) -> type[BaseHTTPRequestHandler]:
             self.end_headers()
             self.wfile.write(content)
 
-        def do_GET(self) -> None:  # noqa: N802
+        def do_GET(self) -> None:
             parsed = urlparse(self.path)
             if parsed.path.startswith("/api/"):
                 status, data = app.handle_get_api(parsed.path, parse_qs(parsed.query))
@@ -148,7 +150,7 @@ def make_handler(app: PoECraftApp) -> type[BaseHTTPRequestHandler]:
                 return
             self._serve_static(parsed.path)
 
-        def do_POST(self) -> None:  # noqa: N802
+        def do_POST(self) -> None:
             parsed = urlparse(self.path)
             if not parsed.path.startswith("/api/"):
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "Not found"})
@@ -163,7 +165,7 @@ def make_handler(app: PoECraftApp) -> type[BaseHTTPRequestHandler]:
             status, data = app.handle_post_api(parsed.path, payload)
             self._send_json(status, data)
 
-        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+        def log_message(self, format: str, *args: Any) -> None:
             return
 
     return Handler

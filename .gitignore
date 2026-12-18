@@ -4,3 +4,5 @@ __pycache__/
 
 # Raw upstream RePoE dumps (~54 MB); download per data/repoe/README.md
 data/repoe/*.json
+data/cache/
+data/sessions/

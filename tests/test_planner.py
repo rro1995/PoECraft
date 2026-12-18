@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
+import unittest
 from http import HTTPStatus
 from pathlib import Path
-import unittest
 
 from src.catalog import Catalog
 from src.parser import parse_item_text
 from src.planner import plan_craft
 from src.server import PoECraftApp
-
 
 SCHEMAS_DIR = Path(__file__).resolve().parent.parent / "schemas"
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"

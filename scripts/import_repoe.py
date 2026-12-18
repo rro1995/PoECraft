@@ -16,13 +16,12 @@ Writes:
 from __future__ import annotations
 
 import argparse
+import json
+import re
 from collections import defaultdict
 from dataclasses import dataclass
-import json
 from pathlib import Path
-import re
 from typing import Any
-
 
 SCHEMA_VERSION = 1
 
@@ -241,9 +240,7 @@ def _apply_index_handlers(value: float, handlers: list[str]) -> float:
             result = result / 100.0
         elif handler == "divide_by_ten_0dp":
             result = round(result / 10.0)
-        elif handler == "divide_by_ten_1dp":
-            result = round(result / 10.0, 1)
-        elif handler == "divide_by_ten_1dp_if_required":
+        elif handler == "divide_by_ten_1dp" or handler == "divide_by_ten_1dp_if_required":
             result = round(result / 10.0, 1)
         elif handler == "per_minute_to_per_second":
             result = round(result / 60.0, 1)

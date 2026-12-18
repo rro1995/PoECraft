@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import re
 import tempfile
 import unittest
+from pathlib import Path
 
 from scripts.import_repoe import import_repoe
-
 
 MINIMAL_BASE_ITEMS = {
     # Valid Weapon (3/3)
