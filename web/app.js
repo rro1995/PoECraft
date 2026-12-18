@@ -1106,18 +1106,47 @@ Item Level: 85
     $("btn-export-json").addEventListener("click", handleExportJson);
     $("btn-top-export").addEventListener("click", handleExportJson);
 
-    // Center view switcher: Deterministic (default) vs Optional AI Guide
+    // Center view switcher: AI Guide (default) + Deterministic Engine in Standby via checkbox
+    const setCenterView = (view) => {
+      document.querySelectorAll(".center-view-tab").forEach((t) => {
+        const active = t.dataset.centerView === view;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      $("center-view-deterministic").classList.toggle("hidden", view !== "deterministic");
+      $("center-view-ai").classList.toggle("hidden", view !== "ai");
+    };
+
     document.querySelectorAll(".center-view-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        const view = tab.dataset.centerView;
-        document.querySelectorAll(".center-view-tab").forEach((t) => {
-          const active = t.dataset.centerView === view;
-          t.classList.toggle("active", active);
-          t.setAttribute("aria-selected", String(active));
-        });
-        $("center-view-deterministic").classList.toggle("hidden", view !== "deterministic");
-        $("center-view-ai").classList.toggle("hidden", view !== "ai");
+        setCenterView(tab.dataset.centerView);
       });
+    });
+
+    const LS_DET_KEY = "poecraft_deterministic_standby";
+    const detToggle = $("toggle-deterministic-mode");
+    const tabsWrap = $("center-view-tabs");
+
+    const applyDeterministicStandby = (switchToDetOnEnable = false) => {
+      const enabled = Boolean(detToggle.checked);
+      tabsWrap.classList.toggle("hidden", !enabled);
+      if (!enabled) {
+        setCenterView("ai");
+      } else if (switchToDetOnEnable) {
+        setCenterView("deterministic");
+      }
+    };
+
+    detToggle.checked = window.localStorage.getItem(LS_DET_KEY) === "1";
+    applyDeterministicStandby(false);
+
+    detToggle.addEventListener("change", () => {
+      if (detToggle.checked) {
+        window.localStorage.setItem(LS_DET_KEY, "1");
+      } else {
+        window.localStorage.removeItem(LS_DET_KEY);
+      }
+      applyDeterministicStandby(true);
     });
 
     // AI Provider config
@@ -1137,7 +1166,7 @@ Item Level: 85
       const modelInput = $("ai-model");
       if (isGemini && (!modelInput.value.trim() || modelInput.value.trim() === "qwen3.5:4b")) {
         modelInput.value = "gemini-2.5-flash";
-      } else if (!isGemini && (!modelInput.value.trim() || modelInput.value.trim() === "gemini-2.5-flash")) {
+      } else if (!isGemini && (!modelInput.value.trim() || modelInput.value.trim().startsWith("gemini-"))) {
         modelInput.value = "qwen3.5:4b";
       }
     };
@@ -1212,6 +1241,7 @@ Item Level: 85
       const errBox = $("ai-error");
       const loading = $("ai-loading");
       const outCard = $("ai-output-card");
+      const emptyHint = $("ai-empty-hint");
       errBox.classList.add("hidden");
       outCard.classList.add("hidden");
 
@@ -1228,9 +1258,10 @@ Item Level: 85
 
       $("ai-loading-text").textContent =
         provider === "gemini"
-          ? `Consultando Google AI Studio (${model || "gemini-2.5-flash"})...`
+          ? `Consultando Google AI Studio (${model || "gemini-2.5-flash"}) com retry automático em 429/503...`
           : `Consultando Ollama local (${model || "qwen3.5:4b"})...`;
       loading.classList.remove("hidden");
+      if (emptyHint) emptyHint.classList.add("hidden");
       $("btn-generate-ai").disabled = true;
 
       try {

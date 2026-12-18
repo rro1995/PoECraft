@@ -62,7 +62,7 @@
         <div id="paste-status-pill" class="status-pill hidden"></div>
         <div class="strip-actions">
           <button id="btn-toggle-paste-box" class="btn-outline btn-sm hidden">Mostrar / Ocultar Texto</button>
-          <button id="btn-parse" class="btn-gradient">🔍 Calcular (Sem IA)</button>
+          <button id="btn-parse" class="btn-gradient">🔍 Analisar Item</button>
           <button id="btn-clear-paste" class="btn-outline">🗑 Limpar</button>
         </div>
       </div>
@@ -85,7 +85,7 @@
         </div>
         <div class="strip-actions">
           <span id="builder-limits-badge" class="status-pill info">Limites: 3P / 3S</span>
-          <button id="btn-plan-builder" class="btn-gradient">⚡ Calcular (Sem IA)</button>
+          <button id="btn-plan-builder" class="btn-gradient">⚡ Atualizar Item</button>
           <button id="btn-reset-builder" class="btn-outline">↺ Resetar Mods</button>
         </div>
       </div>
@@ -143,22 +143,29 @@
         </div>
       </aside>
 
-      <!-- COLUMN 2: HERO CENTER — DETERMINÍSTICO (PADRÃO) + ABA SEPARADA DE IA OPCIONAL -->
+      <!-- COLUMN 2: HERO CENTER — GUIA COM IA (PADRÃO) + MOTOR DETERMINÍSTICO EM STANDBY -->
       <section class="col-center">
         <div class="hero-plan-card">
-          <div class="center-view-tabs" role="tablist">
-            <button id="view-tab-det" class="center-view-tab active" data-center-view="deterministic" role="tab" aria-selected="true">
-              ⚡ Guia Determinístico (Sem IA)
+          <div class="standby-toggle-bar">
+            <label class="standby-toggle-label" title="Mantém o motor determinístico sem IA em standby e permite reativá-lo quando quiser">
+              <input id="toggle-deterministic-mode" type="checkbox" />
+              <span>Ativar guia determinístico (standby)</span>
+            </label>
+          </div>
+
+          <div id="center-view-tabs" class="center-view-tabs hidden" role="tablist">
+            <button id="view-tab-ai" class="center-view-tab active" data-center-view="ai" role="tab" aria-selected="true">
+              ✨ Guia com IA
             </button>
-            <button id="view-tab-ai" class="center-view-tab" data-center-view="ai" role="tab" aria-selected="false">
-              ✨ Guia com IA (Opcional)
+            <button id="view-tab-det" class="center-view-tab" data-center-view="deterministic" role="tab" aria-selected="false">
+              ⚡ Guia Determinístico (Standby)
             </button>
           </div>
 
-          <!-- VIEW 1: DETERMINISTIC ENGINE (DEFAULT) -->
-          <div id="center-view-deterministic">
+          <!-- VIEW 1: DETERMINISTIC ENGINE (STANDBY BY DEFAULT) -->
+          <div id="center-view-deterministic" class="hidden">
             <div class="hero-plan-header">
-              <h2>⚡ PASSO A PASSO PARA CRAFTAR ESTE ITEM</h2>
+              <h2>⚡ PASSO A PASSO DETERMINÍSTICO (STANDBY)</h2>
               <div id="plan-method-tabs" class="method-tabs hidden"></div>
               <div id="plan-strategy-pill" class="hero-strategy-pill">
                 Aguardando item ou modificadores selecionados...
@@ -187,10 +194,10 @@
             </div>
           </div>
 
-          <!-- VIEW 2: OPTIONAL AI GUIDE (SEPARATED FROM DETERMINISTIC RESULT) -->
-          <div id="center-view-ai" class="hidden">
+          <!-- VIEW 2: AI CRAFTING GUIDE (ACTIVE BY DEFAULT) -->
+          <div id="center-view-ai">
             <div class="hero-plan-header">
-              <h2>✨ GUIA COM IA (OPCIONAL)</h2>
+              <h2>✨ GUIA DE CRAFT COM IA</h2>
               <div class="hero-strategy-pill">
                 Alimentado exclusivamente pelo pool filtrado do RePoE 3.30, restrições reais e custos calculados
               </div>
@@ -208,7 +215,13 @@
 
                 <label class="field">
                   <span>Modelo (editável)</span>
-                  <input id="ai-model" type="text" value="gemini-2.5-flash" placeholder="ex: gemini-2.5-flash ou qwen3.5:4b" />
+                  <input id="ai-model" type="text" list="ai-model-suggestions" value="gemini-2.5-flash" placeholder="ex: gemini-2.5-flash ou qwen3.5:4b" />
+                  <datalist id="ai-model-suggestions">
+                    <option value="gemini-2.5-flash"></option>
+                    <option value="gemini-2.5-flash-lite"></option>
+                    <option value="gemini-2.5-pro"></option>
+                    <option value="qwen3.5:4b"></option>
+                  </datalist>
                 </label>
 
                 <label class="field" id="ai-apikey-field">
@@ -237,6 +250,10 @@
             </div>
 
             <div id="ai-error" class="alert-error hidden"></div>
+
+            <div id="ai-empty-hint" class="empty-state hero-empty">
+              Cole um item ou monte seus afixos ao lado e clique em <strong>✨ Gerar guia com IA</strong>. Em caso de oscilação (HTTP 429/503), o servidor faz até 3 tentativas automáticas.
+            </div>
 
             <div id="ai-output-card" class="ai-output-card hidden">
               <div class="ai-output-meta" id="ai-output-meta"></div>

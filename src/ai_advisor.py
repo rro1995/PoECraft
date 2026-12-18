@@ -7,8 +7,10 @@ this module is strictly opt-in and only receives real RePoE-filtered context.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -18,6 +20,9 @@ DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
 DEFAULT_OLLAMA_MODEL = "qwen3.5:4b"
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
 ELDRITCH_CLASSES = frozenset({"Helmet", "Body Armour", "Gloves", "Boots"})
+RETRYABLE_HTTP_CODES = frozenset({429, 503})
+DEFAULT_MAX_RETRIES = 3
+DEFAULT_RETRY_DELAYS: tuple[float, ...] = (1.0, 2.0, 3.0)
 
 
 class AIAdvisorError(RuntimeError):
@@ -190,14 +195,88 @@ def build_crafting_prompt(
     return "\n".join(lines)
 
 
+def _extract_http_error_detail(exc: urllib.error.HTTPError) -> str:
+    """Safely extract a concise error message from an HTTPError JSON/text payload."""
+    try:
+        raw_bytes = exc.read()
+    except (OSError, ValueError):
+        return ""
+    if not raw_bytes:
+        return ""
+    text = raw_bytes.decode("utf-8", errors="replace").strip()
+    if not text:
+        return ""
+    try:
+        parsed = json.loads(text)
+        if isinstance(parsed, dict):
+            err = parsed.get("error")
+            if isinstance(err, dict) and err.get("message"):
+                return str(err["message"]).strip()[:240]
+            if isinstance(err, str) and err.strip():
+                return err.strip()[:240]
+            if parsed.get("message"):
+                return str(parsed["message"]).strip()[:240]
+    except json.JSONDecodeError:
+        pass
+    return text[:240]
+
+
+def _compute_retry_delay(
+    exc: urllib.error.HTTPError,
+    attempt: int,
+    retry_delays: tuple[float, ...],
+) -> float:
+    base_delay = retry_delays[min(attempt, len(retry_delays) - 1)] if retry_delays else 1.0
+    if base_delay <= 0:
+        return 0.0
+    headers = getattr(exc, "headers", None)
+    retry_after = headers.get("Retry-After") if headers else None
+    if retry_after:
+        try:
+            parsed = float(str(retry_after).strip())
+            return max(1.0, min(3.0, parsed))
+        except ValueError:
+            pass
+    return max(1.0, min(3.0, float(base_delay)))
+
+
+def _urlopen_json_with_retry(
+    req: urllib.request.Request,
+    *,
+    timeout: float,
+    max_retries: int = DEFAULT_MAX_RETRIES,
+    retry_delays: tuple[float, ...] = DEFAULT_RETRY_DELAYS,
+) -> dict[str, Any]:
+    """Execute a JSON HTTP request, retrying up to max_retries times on HTTP 429 or 503."""
+    retries = max(0, int(max_retries))
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read().decode("utf-8")
+                parsed: dict[str, Any] = json.loads(raw)
+                return parsed
+        except urllib.error.HTTPError as exc:
+            if exc.code in RETRYABLE_HTTP_CODES and attempt < retries:
+                delay = _compute_retry_delay(exc, attempt, retry_delays)
+                with contextlib.suppress(OSError, ValueError):
+                    exc.close()
+                if delay > 0:
+                    time.sleep(delay)
+                continue
+            raise
+    raise RuntimeError("Unreachable retry loop termination")
+
+
 def ask_gemini_studio(
     prompt: str,
     api_key: str,
     model: str = DEFAULT_GEMINI_MODEL,
     *,
     timeout: float = 45.0,
+    max_retries: int = DEFAULT_MAX_RETRIES,
+    retry_delays: tuple[float, ...] = DEFAULT_RETRY_DELAYS,
 ) -> str:
-    """Call Google AI Studio (Gemini REST API) via urllib.request (stdlib only)."""
+    """Call Google AI Studio (Gemini REST API) via urllib.request (stdlib only) with 429/503 retries."""
     cleaned_key = (api_key or "").strip()
     if not cleaned_key:
         raise AIAdvisorError(
@@ -207,8 +286,7 @@ def ask_gemini_studio(
         )
     cleaned_model = (model or DEFAULT_GEMINI_MODEL).strip()
     safe_model = urllib.parse.quote(cleaned_model, safe="-._")
-    safe_key = urllib.parse.quote(cleaned_key, safe="")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{safe_model}:generateContent?key={safe_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{safe_model}:generateContent"
 
     body = json.dumps(
         {
@@ -221,32 +299,49 @@ def ask_gemini_studio(
     req = urllib.request.Request(
         url,
         data=body,
-        headers={"Content-Type": "application/json; charset=utf-8"},
+        headers={
+            "Content-Type": "application/json; charset=utf-8",
+            "x-goog-api-key": cleaned_key,
+        },
         method="POST",
     )
 
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read().decode("utf-8")
-            data: dict[str, Any] = json.loads(raw)
+        data = _urlopen_json_with_retry(
+            req,
+            timeout=timeout,
+            max_retries=max_retries,
+            retry_delays=retry_delays,
+        )
     except urllib.error.HTTPError as exc:
+        detail = _extract_http_error_detail(exc)
+        detail_suffix = f" Detalhe: {detail}" if detail else ""
+        total_attempts = max(0, int(max_retries)) + 1
         if exc.code in {401, 403}:
             raise AIAdvisorError(
-                "Erro 401/403 no Google AI Studio: API Key inválida ou sem permissão.",
+                f"Erro 401/403 no Google AI Studio: API Key inválida ou sem permissão.{detail_suffix}",
                 status_code=401,
             ) from exc
         if exc.code == 429:
             raise AIAdvisorError(
-                "Erro 429 no Google AI Studio: limite de requisições/cota excedido. Aguarde e tente novamente.",
+                f"Erro 429 no Google AI Studio após {total_attempts} tentativas: limite de requisições/cota excedido. "
+                f"Aguarde alguns segundos e tente novamente.{detail_suffix}",
                 status_code=429,
+            ) from exc
+        if exc.code == 503:
+            raise AIAdvisorError(
+                f"Erro 503 no Google AI Studio após {total_attempts} tentativas: o modelo '{cleaned_model}' está "
+                f"temporariamente sobrecarregado/indisponível. Tente novamente em instantes, troque para "
+                f"'gemini-2.5-flash-lite' ou use Ollama local.{detail_suffix}",
+                status_code=503,
             ) from exc
         if exc.code == 404:
             raise AIAdvisorError(
-                f"Erro 404 no Google AI Studio: modelo '{cleaned_model}' não encontrado.",
+                f"Erro 404 no Google AI Studio: modelo '{cleaned_model}' não encontrado.{detail_suffix}",
                 status_code=404,
             ) from exc
         raise AIAdvisorError(
-            f"Erro HTTP {exc.code} ao consultar Google AI Studio.",
+            f"Erro HTTP {exc.code} ao consultar Google AI Studio.{detail_suffix}",
             status_code=502,
         ) from exc
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
@@ -273,6 +368,8 @@ def ask_ollama(
     base_url: str = DEFAULT_OLLAMA_URL,
     *,
     timeout: float = 90.0,
+    max_retries: int = DEFAULT_MAX_RETRIES,
+    retry_delays: tuple[float, ...] = DEFAULT_RETRY_DELAYS,
 ) -> str:
     """Call local Ollama /api/generate with stream=false via urllib.request (stdlib only)."""
     cleaned_model = (model or DEFAULT_OLLAMA_MODEL).strip()
@@ -296,17 +393,27 @@ def ask_ollama(
     )
 
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read().decode("utf-8")
-            data: dict[str, Any] = json.loads(raw)
+        data = _urlopen_json_with_retry(
+            req,
+            timeout=timeout,
+            max_retries=max_retries,
+            retry_delays=retry_delays,
+        )
     except urllib.error.HTTPError as exc:
+        detail = _extract_http_error_detail(exc)
+        detail_suffix = f" Detalhe: {detail}" if detail else ""
         if exc.code == 404:
             raise AIAdvisorError(
                 f"Ollama respondeu 404: modelo '{cleaned_model}' não encontrado. "
-                f"Baixe-o antes com: ollama pull {cleaned_model}",
+                f"Baixe-o antes com: ollama pull {cleaned_model}{detail_suffix}",
                 status_code=404,
             ) from exc
-        raise AIAdvisorError(f"Erro HTTP {exc.code} no Ollama ({cleaned_base}).", status_code=502) from exc
+        if exc.code == 503:
+            raise AIAdvisorError(
+                f"Ollama temporariamente indisponível (HTTP 503) em {cleaned_base} após tentativas automáticas.{detail_suffix}",
+                status_code=503,
+            ) from exc
+        raise AIAdvisorError(f"Erro HTTP {exc.code} no Ollama ({cleaned_base}).{detail_suffix}", status_code=502) from exc
     except (urllib.error.URLError, ConnectionRefusedError, TimeoutError, OSError) as exc:
         raise AIAdvisorError(
             f"Não foi possível conectar ao Ollama em {cleaned_base}. "

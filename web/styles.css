@@ -1284,7 +1284,40 @@ body {
   white-space: pre-line;
 }
 
-/* Center View Tabs (Deterministic vs Optional AI) */
+/* Deterministic Standby Toggle Bar */
+.standby-toggle-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+
+.standby-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.standby-toggle-label:hover {
+  border-color: var(--cyan);
+  color: #e2e8f0;
+}
+
+.standby-toggle-label input[type="checkbox"] {
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+
+/* Center View Tabs (AI vs Deterministic Standby) */
 .center-view-tabs {
   display: flex;
   gap: 0.45rem;

@@ -121,23 +121,47 @@ class TestAIAdvisor(unittest.TestCase):
             text = ask_gemini_studio("teste prompt", api_key="fake-key", model="gemini-2.5-flash")
             self.assertIn("Guia Gemini", text)
             self.assertEqual(mock_open.call_count, 1)
+            req = mock_open.call_args[0][0]
+            self.assertEqual(req.get_header("X-goog-api-key"), "fake-key")
+            self.assertNotIn("fake-key", req.full_url)
 
         # Missing API key
         with self.assertRaises(AIAdvisorError) as ctx_empty:
             ask_gemini_studio("teste", api_key="")
         self.assertEqual(ctx_empty.exception.status_code, 400)
 
-        # HTTP 401 unauthorized
+        # HTTP 401 unauthorized (must NOT retry)
         err_401 = urllib.error.HTTPError("https://example.com", 401, "Unauthorized", {}, io.BytesIO(b""))
-        with patch("urllib.request.urlopen", side_effect=err_401), self.assertRaises(AIAdvisorError) as ctx_401:
+        with (
+            patch("urllib.request.urlopen", side_effect=err_401) as mock_open_401,
+            patch("src.ai_advisor.time.sleep") as mock_sleep_401,
+            self.assertRaises(AIAdvisorError) as ctx_401,
+        ):
             ask_gemini_studio("teste", api_key="bad-key")
         self.assertEqual(ctx_401.exception.status_code, 401)
+        self.assertEqual(mock_open_401.call_count, 1)
+        self.assertEqual(mock_sleep_401.call_count, 0)
 
-        # HTTP 429 rate limit
-        err_429 = urllib.error.HTTPError("https://example.com", 429, "Too Many Requests", {}, io.BytesIO(b""))
-        with patch("urllib.request.urlopen", side_effect=err_429), self.assertRaises(AIAdvisorError) as ctx_429:
+        # HTTP 429 rate limit exhausted after 3 retries (4 attempts total)
+        def _make_429(*_args: Any, **_kwargs: Any) -> Any:
+            raise urllib.error.HTTPError(
+                "https://example.com",
+                429,
+                "Too Many Requests",
+                {},
+                io.BytesIO(b'{"error":{"message":"Quota exceeded"}}'),
+            )
+
+        with (
+            patch("urllib.request.urlopen", side_effect=_make_429) as mock_open_429,
+            patch("src.ai_advisor.time.sleep") as mock_sleep_429,
+            self.assertRaises(AIAdvisorError) as ctx_429,
+        ):
             ask_gemini_studio("teste", api_key="key")
         self.assertEqual(ctx_429.exception.status_code, 429)
+        self.assertEqual(mock_open_429.call_count, 4)
+        self.assertEqual([c.args[0] for c in mock_sleep_429.call_args_list], [1.0, 2.0, 3.0])
+        self.assertIn("Quota exceeded", str(ctx_429.exception))
 
         # Offline / URLError
         with patch("urllib.request.urlopen", side_effect=urllib.error.URLError("no network")), self.assertRaises(
@@ -145,6 +169,57 @@ class TestAIAdvisor(unittest.TestCase):
         ) as ctx_net:
             ask_gemini_studio("teste", api_key="key")
         self.assertEqual(ctx_net.exception.status_code, 503)
+
+    def test_ask_gemini_retries_on_503_and_429(self) -> None:
+        # Recovers after two transient 503 errors
+        err_503_a = urllib.error.HTTPError(
+            "https://example.com",
+            503,
+            "Service Unavailable",
+            {},
+            io.BytesIO(b'{"error":{"message":"Model overloaded"}}'),
+        )
+        err_503_b = urllib.error.HTTPError(
+            "https://example.com",
+            503,
+            "Service Unavailable",
+            {},
+            io.BytesIO(b'{"error":{"message":"High demand"}}'),
+        )
+        fake_ok = _FakeHTTPResponse(
+            {"candidates": [{"content": {"parts": [{"text": "Recuperado após 503"}]}}]}
+        )
+
+        with (
+            patch("urllib.request.urlopen", side_effect=[err_503_a, err_503_b, fake_ok]) as mock_open,
+            patch("src.ai_advisor.time.sleep") as mock_sleep,
+        ):
+            text = ask_gemini_studio("teste prompt", api_key="key")
+            self.assertEqual(text, "Recuperado após 503")
+            self.assertEqual(mock_open.call_count, 3)
+            self.assertEqual([c.args[0] for c in mock_sleep.call_args_list], [1.0, 2.0])
+
+        # Persistent 503 fails cleanly after 3 retries (4 attempts) with status_code 503 + detail
+        def _make_503(*_args: Any, **_kwargs: Any) -> Any:
+            raise urllib.error.HTTPError(
+                "https://example.com",
+                503,
+                "Service Unavailable",
+                {},
+                io.BytesIO(b'{"error":{"message":"This model is currently experiencing high demand."}}'),
+            )
+
+        with (
+            patch("urllib.request.urlopen", side_effect=_make_503) as mock_open_fail,
+            patch("src.ai_advisor.time.sleep") as mock_sleep_fail,
+            self.assertRaises(AIAdvisorError) as ctx_503,
+        ):
+            ask_gemini_studio("teste prompt", api_key="key")
+        self.assertEqual(ctx_503.exception.status_code, 503)
+        self.assertEqual(mock_open_fail.call_count, 4)
+        self.assertEqual([c.args[0] for c in mock_sleep_fail.call_args_list], [1.0, 2.0, 3.0])
+        self.assertIn("high demand", str(ctx_503.exception))
+        self.assertIn("gemini-2.5-flash-lite", str(ctx_503.exception))
 
     def test_ask_ollama_success_and_connection_error(self) -> None:
         fake_ok = _FakeHTTPResponse({"response": "## Guia Ollama\n- Passo 1: Hollow Fossil"})
