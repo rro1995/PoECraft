@@ -1,0 +1,5146 @@
+{
+  "schema_version": 1,
+  "placeholder": false,
+  "item_class": "UtilityFlask",
+  "slug": "utility_flask",
+  "category": "flask",
+  "max_prefixes": 1,
+  "max_suffixes": 1,
+  "supports_influences": false,
+  "prefixes": [
+    {
+      "group": "FlaskChargesUsed",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskChargesUsed5",
+          "name": "Chemist's",
+          "group": "FlaskChargesUsed",
+          "groups": [
+            "FlaskChargesUsed"
+          ],
+          "affix": "prefix",
+          "required_level": 82,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_used_+%",
+              "min": -28,
+              "max": -26
+            }
+          ],
+          "text_template": "(26-28)% reduced Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskChargesUsed4__",
+          "name": "Brewer's",
+          "group": "FlaskChargesUsed",
+          "groups": [
+            "FlaskChargesUsed"
+          ],
+          "affix": "prefix",
+          "required_level": 65,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_used_+%",
+              "min": -25,
+              "max": -23
+            }
+          ],
+          "text_template": "(23-25)% reduced Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskChargesUsed3__",
+          "name": "Practitioner's",
+          "group": "FlaskChargesUsed",
+          "groups": [
+            "FlaskChargesUsed"
+          ],
+          "affix": "prefix",
+          "required_level": 48,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_used_+%",
+              "min": -22,
+              "max": -20
+            }
+          ],
+          "text_template": "(20-22)% reduced Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskChargesUsed2",
+          "name": "Scholar's",
+          "group": "FlaskChargesUsed",
+          "groups": [
+            "FlaskChargesUsed"
+          ],
+          "affix": "prefix",
+          "required_level": 31,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_used_+%",
+              "min": -19,
+              "max": -17
+            }
+          ],
+          "text_template": "(17-19)% reduced Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$"
+          ],
+          "tier": 4
+        },
+        {
+          "id": "FlaskChargesUsed1",
+          "name": "Apprentice's",
+          "group": "FlaskChargesUsed",
+          "groups": [
+            "FlaskChargesUsed"
+          ],
+          "affix": "prefix",
+          "required_level": 14,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_used_+%",
+              "min": -16,
+              "max": -14
+            }
+          ],
+          "text_template": "(14-16)% reduced Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$"
+          ],
+          "tier": 5
+        }
+      ]
+    },
+    {
+      "group": "FlaskNumCharges",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskExtraCharges5",
+          "name": "Ample",
+          "group": "FlaskNumCharges",
+          "groups": [
+            "FlaskNumCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 82,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_extra_max_charges",
+              "min": 32,
+              "max": 35
+            }
+          ],
+          "text_template": "+(32-35) to Maximum Charges",
+          "text_pattern": "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$",
+          "line_patterns": [
+            "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskExtraCharges4__",
+          "name": "Abundant",
+          "group": "FlaskNumCharges",
+          "groups": [
+            "FlaskNumCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 62,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_extra_max_charges",
+              "min": 28,
+              "max": 31
+            }
+          ],
+          "text_template": "+(28-31) to Maximum Charges",
+          "text_pattern": "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$",
+          "line_patterns": [
+            "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskExtraCharges3_",
+          "name": "Bountiful",
+          "group": "FlaskNumCharges",
+          "groups": [
+            "FlaskNumCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 42,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_extra_max_charges",
+              "min": 24,
+              "max": 27
+            }
+          ],
+          "text_template": "+(24-27) to Maximum Charges",
+          "text_pattern": "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$",
+          "line_patterns": [
+            "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskExtraCharges2__",
+          "name": "Plentiful",
+          "group": "FlaskNumCharges",
+          "groups": [
+            "FlaskNumCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 22,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_extra_max_charges",
+              "min": 20,
+              "max": 23
+            }
+          ],
+          "text_template": "+(20-23) to Maximum Charges",
+          "text_pattern": "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$",
+          "line_patterns": [
+            "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$"
+          ],
+          "tier": 4
+        },
+        {
+          "id": "FlaskExtraCharges1",
+          "name": "Wide",
+          "group": "FlaskNumCharges",
+          "groups": [
+            "FlaskNumCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 2,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_extra_max_charges",
+              "min": 16,
+              "max": 19
+            }
+          ],
+          "text_template": "+(16-19) to Maximum Charges",
+          "text_pattern": "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$",
+          "line_patterns": [
+            "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$"
+          ],
+          "tier": 5
+        }
+      ]
+    },
+    {
+      "group": "FlaskRechargeRate",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskIncreasedRecoveryReducedEffect5",
+          "name": "Rationed",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 84,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 61,
+              "max": 66
+            },
+            {
+              "id": "local_flask_effect_+%",
+              "min": -25,
+              "max": -25
+            }
+          ],
+          "text_template": "(61-66)% increased Charge Recovery\n25% reduced effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ effect$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskChargesAddedIncreasePercent5__",
+          "name": "Perpetual",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 83,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 46,
+              "max": 50
+            }
+          ],
+          "text_template": "(46-50)% increased Charge Recovery",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskChanceRechargeOnCrit5",
+          "name": "Surgeon's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 80,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_recharge_on_crit_%",
+              "min": 31,
+              "max": 35
+            }
+          ],
+          "text_template": "(31-35)% chance to gain a Flask Charge when you deal a Critical Strike",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskFullRechargeOnHit5___",
+          "name": "Flagellant's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 80,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_gain_X_charges_when_hit",
+              "min": 3,
+              "max": 3
+            }
+          ],
+          "text_template": "Gain 3 Charges when you are Hit by an Enemy",
+          "text_pattern": "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charges\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$",
+          "line_patterns": [
+            "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charges\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$"
+          ],
+          "tier": 4
+        },
+        {
+          "id": "FlaskIncreasedRecoveryReducedEffect4_",
+          "name": "Allocated",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 68,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 55,
+              "max": 60
+            },
+            {
+              "id": "local_flask_effect_+%",
+              "min": -25,
+              "max": -25
+            }
+          ],
+          "text_template": "(55-60)% increased Charge Recovery\n25% reduced effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ effect$"
+          ],
+          "tier": 5
+        },
+        {
+          "id": "FlaskChargesAddedIncreasePercent4_",
+          "name": "Bottomless",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 63,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 31,
+              "max": 45
+            }
+          ],
+          "text_template": "(31-45)% increased Charge Recovery",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$"
+          ],
+          "tier": 6
+        },
+        {
+          "id": "FlaskFullRechargeOnHit4_",
+          "name": "Masochist's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 63,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_gain_X_charges_when_hit",
+              "min": 2,
+              "max": 2
+            }
+          ],
+          "text_template": "Gain 2 Charges when you are Hit by an Enemy",
+          "text_pattern": "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charges\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$",
+          "line_patterns": [
+            "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charges\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$"
+          ],
+          "tier": 7
+        },
+        {
+          "id": "FlaskChanceRechargeOnCrit4",
+          "name": "Specialist's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 62,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_recharge_on_crit_%",
+              "min": 26,
+              "max": 30
+            }
+          ],
+          "text_template": "(26-30)% chance to gain a Flask Charge when you deal a Critical Strike",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$"
+          ],
+          "tier": 8
+        },
+        {
+          "id": "FlaskIncreasedRecoveryReducedEffect3____",
+          "name": "Measured",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 52,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 49,
+              "max": 54
+            },
+            {
+              "id": "local_flask_effect_+%",
+              "min": -25,
+              "max": -25
+            }
+          ],
+          "text_template": "(49-54)% increased Charge Recovery\n25% reduced effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ effect$"
+          ],
+          "tier": 9
+        },
+        {
+          "id": "FlaskChanceRechargeOnCrit3___",
+          "name": "Doctor's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 44,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_recharge_on_crit_%",
+              "min": 21,
+              "max": 25
+            }
+          ],
+          "text_template": "(21-25)% chance to gain a Flask Charge when you deal a Critical Strike",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$"
+          ],
+          "tier": 10
+        },
+        {
+          "id": "FlaskChargesAddedIncreasePercent3_",
+          "name": "Endless",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 43,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 26,
+              "max": 30
+            }
+          ],
+          "text_template": "(26-30)% increased Charge Recovery",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$"
+          ],
+          "tier": 11
+        },
+        {
+          "id": "FlaskIncreasedRecoveryReducedEffect2_",
+          "name": "Provisioned",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 36,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 43,
+              "max": 48
+            },
+            {
+              "id": "local_flask_effect_+%",
+              "min": -25,
+              "max": -25
+            }
+          ],
+          "text_template": "(43-48)% increased Charge Recovery\n25% reduced effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ effect$"
+          ],
+          "tier": 12
+        },
+        {
+          "id": "FlaskFullRechargeOnHit2_",
+          "name": "Transgressor's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 29,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_gain_X_charges_when_hit",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "text_template": "Gain 1 Charge when you are Hit by an Enemy",
+          "text_pattern": "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charge\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$",
+          "line_patterns": [
+            "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charge\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$"
+          ],
+          "tier": 13
+        },
+        {
+          "id": "FlaskChanceRechargeOnCrit2",
+          "name": "Physician's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 26,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_recharge_on_crit_%",
+              "min": 16,
+              "max": 20
+            }
+          ],
+          "text_template": "(16-20)% chance to gain a Flask Charge when you deal a Critical Strike",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$"
+          ],
+          "tier": 14
+        },
+        {
+          "id": "FlaskChargesAddedIncreasePercent2_",
+          "name": "Continuous",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 23,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 21,
+              "max": 25
+            }
+          ],
+          "text_template": "(21-25)% increased Charge Recovery",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$"
+          ],
+          "tier": 15
+        },
+        {
+          "id": "FlaskIncreasedRecoveryReducedEffect1_",
+          "name": "Doled",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 20,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 37,
+              "max": 42
+            },
+            {
+              "id": "local_flask_effect_+%",
+              "min": -25,
+              "max": -25
+            }
+          ],
+          "text_template": "(37-42)% increased Charge Recovery\n25% reduced effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ effect$"
+          ],
+          "tier": 16
+        },
+        {
+          "id": "FlaskChanceRechargeOnCrit1",
+          "name": "Medic's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 8,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_recharge_on_crit_%",
+              "min": 11,
+              "max": 15
+            }
+          ],
+          "text_template": "(11-15)% chance to gain a Flask Charge when you deal a Critical Strike",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$"
+          ],
+          "tier": 17
+        },
+        {
+          "id": "FlaskChargesAddedIncreasePercent1",
+          "name": "Constant",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 3,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 16,
+              "max": 20
+            }
+          ],
+          "text_template": "(16-20)% increased Charge Recovery",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$"
+          ],
+          "tier": 18
+        }
+      ]
+    },
+    {
+      "group": "FlaskRecoverySpeed",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskIncreasedDuration6",
+          "name": "Experimenter's",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 84,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "critical_utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_duration_+%",
+              "min": 36,
+              "max": 40
+            }
+          ],
+          "text_template": "(36-40)% increased Duration",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskEffectReducedDuration3",
+          "name": "Alchemist's",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 80,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_duration_+%",
+              "min": -27,
+              "max": -23
+            },
+            {
+              "id": "local_flask_effect_+%",
+              "min": 25,
+              "max": 25
+            }
+          ],
+          "text_template": "(23-27)% reduced Duration\n25% increased effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Duration\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Duration$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ effect$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskIncreasedDuration5__",
+          "name": "Clinician's",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 68,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "critical_utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_duration_+%",
+              "min": 31,
+              "max": 35
+            }
+          ],
+          "text_template": "(31-35)% increased Duration",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskIncreasedDuration4",
+          "name": "Examiner's",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 52,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "critical_utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_duration_+%",
+              "min": 26,
+              "max": 30
+            }
+          ],
+          "text_template": "(26-30)% increased Duration",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration$"
+          ],
+          "tier": 4
+        },
+        {
+          "id": "FlaskEffectReducedDuration2",
+          "name": "Dabbler's",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 50,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_duration_+%",
+              "min": -32,
+              "max": -28
+            },
+            {
+              "id": "local_flask_effect_+%",
+              "min": 25,
+              "max": 25
+            }
+          ],
+          "text_template": "(28-32)% reduced Duration\n25% increased effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Duration\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Duration$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ effect$"
+          ],
+          "tier": 5
+        },
+        {
+          "id": "FlaskIncreasedDuration3_",
+          "name": "Analyst's",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 36,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "critical_utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_duration_+%",
+              "min": 21,
+              "max": 25
+            }
+          ],
+          "text_template": "(21-25)% increased Duration",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration$"
+          ],
+          "tier": 6
+        },
+        {
+          "id": "FlaskEffectReducedDuration1",
+          "name": "Abecedarian's",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 20,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_duration_+%",
+              "min": -38,
+              "max": -33
+            },
+            {
+              "id": "local_flask_effect_+%",
+              "min": 25,
+              "max": 25
+            }
+          ],
+          "text_template": "(33-38)% reduced Duration\n25% increased effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Duration\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Duration$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ effect$"
+          ],
+          "tier": 7
+        },
+        {
+          "id": "FlaskIncreasedDuration2",
+          "name": "Investigator's",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 20,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "critical_utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_duration_+%",
+              "min": 16,
+              "max": 20
+            }
+          ],
+          "text_template": "(16-20)% increased Duration",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration$"
+          ],
+          "tier": 8
+        }
+      ]
+    }
+  ],
+  "suffixes": [
+    {
+      "group": "FlaskBleedingAndCorruptedBloodImmunityDuringEffect",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskBleedingAndCorruptedBloodImmunityDuringEffect3___",
+          "name": "of the Iguana",
+          "group": "FlaskBleedingAndCorruptedBloodImmunityDuringEffect",
+          "groups": [
+            "FlaskBleedingAndCorruptedBloodImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 76,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_bleeding_and_corrupted_blood_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -39,
+              "max": -35
+            }
+          ],
+          "text_template": "Immunity to Bleeding and Corrupted Blood during Effect\n(35-39)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Bleeding\\ and\\ Corrupted\\ Blood\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Bleeding\\ and\\ Corrupted\\ Blood\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskBleedingAndCorruptedBloodImmunityDuringEffect2_",
+          "name": "of the Skink",
+          "group": "FlaskBleedingAndCorruptedBloodImmunityDuringEffect",
+          "groups": [
+            "FlaskBleedingAndCorruptedBloodImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 42,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_bleeding_and_corrupted_blood_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -44,
+              "max": -40
+            }
+          ],
+          "text_template": "Immunity to Bleeding and Corrupted Blood during Effect\n(40-44)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Bleeding\\ and\\ Corrupted\\ Blood\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Bleeding\\ and\\ Corrupted\\ Blood\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskBleedingAndCorruptedBloodImmunityDuringEffect_1",
+          "name": "of the Lizard",
+          "group": "FlaskBleedingAndCorruptedBloodImmunityDuringEffect",
+          "groups": [
+            "FlaskBleedingAndCorruptedBloodImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 8,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_bleeding_and_corrupted_blood_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -49,
+              "max": -45
+            }
+          ],
+          "text_template": "Immunity to Bleeding and Corrupted Blood during Effect\n(45-49)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Bleeding\\ and\\ Corrupted\\ Blood\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Bleeding\\ and\\ Corrupted\\ Blood\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 3
+        }
+      ]
+    },
+    {
+      "group": "FlaskBuffWhileHealing",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskBuffMovementSpeedWhileHealing3",
+          "name": "of the Cheetah",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 85,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_movement_speed_+%_while_healing",
+              "min": 12,
+              "max": 14
+            }
+          ],
+          "text_template": "(12-14)% increased Movement Speed during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Movement\\ Speed\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Movement\\ Speed\\ during\\ Effect$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskBuffCurseEffect5",
+          "name": "of the Owl",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 84,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_curse_effect_+%_during_flask_effect",
+              "min": -65,
+              "max": -60
+            }
+          ],
+          "text_template": "(60-65)% reduced Effect of Curses on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Curses\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Curses\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskBuffArmourWhileHealing4",
+          "name": "of the Armadillo",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 84,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_armour_+%_while_healing",
+              "min": 56,
+              "max": 60
+            }
+          ],
+          "text_template": "(56-60)% increased Armour during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Armour\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Armour\\ during\\ Effect$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskBuffEvasionWhileHealing4",
+          "name": "of the Impala",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 84,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_evasion_+%_while_healing",
+              "min": 56,
+              "max": 60
+            }
+          ],
+          "text_template": "(56-60)% increased Evasion Rating during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Evasion\\ Rating\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Evasion\\ Rating\\ during\\ Effect$"
+          ],
+          "tier": 4
+        },
+        {
+          "id": "FlaskBuffShockEffect5",
+          "name": "of the Heron",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 82,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_shock_effect_+%_during_flask_effect",
+              "min": -65,
+              "max": -60
+            }
+          ],
+          "text_template": "(60-65)% reduced Effect of Shock on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Shock\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Shock\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 5
+        },
+        {
+          "id": "FlaskBuffAvoidIgnite5_",
+          "name": "of the Sunfish",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 82,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_ignite_%_during_flask_effect",
+              "min": 51,
+              "max": 55
+            }
+          ],
+          "text_template": "(51-55)% chance to Avoid being Ignited during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Ignited\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Ignited\\ during\\ Effect$"
+          ],
+          "tier": 6
+        },
+        {
+          "id": "FlaskBuffAvoidShock5",
+          "name": "of Bog Moss",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 82,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_shock_%_during_flask_effect",
+              "min": 51,
+              "max": 55
+            }
+          ],
+          "text_template": "(51-55)% chance to Avoid being Shocked during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Shocked\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Shocked\\ during\\ Effect$"
+          ],
+          "tier": 7
+        },
+        {
+          "id": "FlaskBuffCriticalChanceWhileHealing5",
+          "name": "of Incision",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 82,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_critical_strike_chance_+%_during_flask_effect",
+              "min": 50,
+              "max": 55
+            }
+          ],
+          "text_template": "(50-55)% increased Critical Strike Chance during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Critical\\ Strike\\ Chance\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Critical\\ Strike\\ Chance\\ during\\ Effect$"
+          ],
+          "tier": 8
+        },
+        {
+          "id": "FlaskBuffResistancesWhileHealing5_",
+          "name": "of the Rainbow",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 81,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_resistances_+%_while_healing",
+              "min": 18,
+              "max": 20
+            }
+          ],
+          "text_template": "(18-20)% additional Elemental Resistances during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ additional\\ Elemental\\ Resistances\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ additional\\ Elemental\\ Resistances\\ during\\ Effect$"
+          ],
+          "tier": 9
+        },
+        {
+          "id": "FlaskBuffAttackLifeLeechWhileHealing5",
+          "name": "of Bloodletting",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 80,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_life_leech_from_attack_damage_permyriad_while_healing",
+              "min": 80,
+              "max": 80
+            }
+          ],
+          "text_template": "0.8% of Attack Damage Leeched as Life during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Attack\\ Damage\\ Leeched\\ as\\ Life\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Attack\\ Damage\\ Leeched\\ as\\ Life\\ during\\ Effect$"
+          ],
+          "tier": 10
+        },
+        {
+          "id": "FlaskBuffSpellEnergyShieldLeechWhileHealing5",
+          "name": "of Draining",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 80,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_energy_shield_leech_from_spell_damage_permyriad_while_healing",
+              "min": 80,
+              "max": 80
+            }
+          ],
+          "text_template": "0.8% of Spell Damage Leeched as Energy Shield during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Spell\\ Damage\\ Leeched\\ as\\ Energy\\ Shield\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Spell\\ Damage\\ Leeched\\ as\\ Energy\\ Shield\\ during\\ Effect$"
+          ],
+          "tier": 11
+        },
+        {
+          "id": "FlaskBuffChillFreezeDuration5",
+          "name": "of the Bear",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 80,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_chill_effect_+%_during_flask_effect",
+              "min": -65,
+              "max": -60
+            },
+            {
+              "id": "local_self_freeze_duration_+%_during_flask_effect",
+              "min": -65,
+              "max": -60
+            }
+          ],
+          "text_template": "(60-65)% reduced Effect of Chill on you during Effect\n(60-65)% reduced Freeze Duration on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Chill\\ on\\ you\\ during\\ Effect\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Freeze\\ Duration\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Chill\\ on\\ you\\ during\\ Effect$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Freeze\\ Duration\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 12
+        },
+        {
+          "id": "FlaskBuffAvoidChillFreeze5",
+          "name": "of the Seal",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 80,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_chill_%_during_flask_effect",
+              "min": 51,
+              "max": 55
+            },
+            {
+              "id": "local_avoid_freeze_%_during_flask_effect",
+              "min": 51,
+              "max": 55
+            }
+          ],
+          "text_template": "(51-55)% chance to Avoid being Chilled during Effect\n(51-55)% chance to Avoid being Frozen during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Chilled\\ during\\ Effect\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Frozen\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Chilled\\ during\\ Effect$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Frozen\\ during\\ Effect$"
+          ],
+          "tier": 13
+        },
+        {
+          "id": "FlaskBuffAvoidStunWhileHealing5",
+          "name": "of Tenaciousness",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 80,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_avoid_stun_chance_%_during_flask_effect",
+              "min": 51,
+              "max": 55
+            }
+          ],
+          "text_template": "(51-55)% Chance to Avoid being Stunned during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$"
+          ],
+          "tier": 14
+        },
+        {
+          "id": "FlaskBuffWardWhileHealing4",
+          "name": "of Runeblazing",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 78,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_ward_+%_during_effect",
+              "min": 28,
+              "max": 30
+            }
+          ],
+          "text_template": "(28-30)% increased Ward during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Ward\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Ward\\ during\\ Effect$"
+          ],
+          "tier": 15
+        },
+        {
+          "id": "FlaskBuffStunRecoveryWhileHealing5",
+          "name": "of Stabilisation",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 73,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_stun_recovery_+%_while_healing",
+              "min": 75,
+              "max": 80
+            }
+          ],
+          "text_template": "(75-80)% increased Block and Stun Recovery during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Block\\ and\\ Stun\\ Recovery\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Block\\ and\\ Stun\\ Recovery\\ during\\ Effect$"
+          ],
+          "tier": 16
+        },
+        {
+          "id": "FlaskBuffFreezeShockIgniteChanceWhileHealing4_",
+          "name": "of Infliction",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 72,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_chance_to_freeze_shock_ignite_%_while_healing",
+              "min": 31,
+              "max": 34
+            }
+          ],
+          "text_template": "(31-34)% chance to Freeze, Shock and Ignite during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Freeze,\\ Shock\\ and\\ Ignite\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Freeze,\\ Shock\\ and\\ Ignite\\ during\\ Effect$"
+          ],
+          "tier": 17
+        },
+        {
+          "id": "FlaskBuffCriticalChanceWhileHealing4__",
+          "name": "of Penetrating",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 66,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_critical_strike_chance_+%_during_flask_effect",
+              "min": 44,
+              "max": 49
+            }
+          ],
+          "text_template": "(44-49)% increased Critical Strike Chance during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Critical\\ Strike\\ Chance\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Critical\\ Strike\\ Chance\\ during\\ Effect$"
+          ],
+          "tier": 18
+        },
+        {
+          "id": "FlaskBuffCurseEffect4",
+          "name": "of the Kakapo",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 65,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_curse_effect_+%_during_flask_effect",
+              "min": -59,
+              "max": -52
+            }
+          ],
+          "text_template": "(52-59)% reduced Effect of Curses on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Curses\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Curses\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 19
+        },
+        {
+          "id": "FlaskBuffMovementSpeedWhileHealing2",
+          "name": "of the Lynx",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 65,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_movement_speed_+%_while_healing",
+              "min": 9,
+              "max": 11
+            }
+          ],
+          "text_template": "(9-11)% increased Movement Speed during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Movement\\ Speed\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Movement\\ Speed\\ during\\ Effect$"
+          ],
+          "tier": 20
+        },
+        {
+          "id": "FlaskBuffShockEffect4",
+          "name": "of the Sanderling",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 63,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_shock_effect_+%_during_flask_effect",
+              "min": -59,
+              "max": -52
+            }
+          ],
+          "text_template": "(52-59)% reduced Effect of Shock on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Shock\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Shock\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 21
+        },
+        {
+          "id": "FlaskBuffAvoidIgnite4___",
+          "name": "of the Catfish",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 63,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_ignite_%_during_flask_effect",
+              "min": 46,
+              "max": 50
+            }
+          ],
+          "text_template": "(46-50)% chance to Avoid being Ignited during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Ignited\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Ignited\\ during\\ Effect$"
+          ],
+          "tier": 22
+        },
+        {
+          "id": "FlaskBuffAvoidShock4_____",
+          "name": "of Plume Moss",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 63,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_shock_%_during_flask_effect",
+              "min": 46,
+              "max": 50
+            }
+          ],
+          "text_template": "(46-50)% chance to Avoid being Shocked during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Shocked\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Shocked\\ during\\ Effect$"
+          ],
+          "tier": 23
+        },
+        {
+          "id": "FlaskBuffAvoidStunWhileHealing4",
+          "name": "of Relentlessness",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 63,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_avoid_stun_chance_%_during_flask_effect",
+              "min": 46,
+              "max": 50
+            }
+          ],
+          "text_template": "(46-50)% Chance to Avoid being Stunned during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$"
+          ],
+          "tier": 24
+        },
+        {
+          "id": "FlaskBuffChillFreezeDuration4",
+          "name": "of the Sable",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 61,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_chill_effect_+%_during_flask_effect",
+              "min": -59,
+              "max": -52
+            },
+            {
+              "id": "local_self_freeze_duration_+%_during_flask_effect",
+              "min": -59,
+              "max": -52
+            }
+          ],
+          "text_template": "(52-59)% reduced Effect of Chill on you during Effect\n(52-59)% reduced Freeze Duration on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Chill\\ on\\ you\\ during\\ Effect\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Freeze\\ Duration\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Chill\\ on\\ you\\ during\\ Effect$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Freeze\\ Duration\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 25
+        },
+        {
+          "id": "FlaskBuffAvoidChillFreeze4",
+          "name": "of the Beluga",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 61,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_chill_%_during_flask_effect",
+              "min": 46,
+              "max": 50
+            },
+            {
+              "id": "local_avoid_freeze_%_during_flask_effect",
+              "min": 46,
+              "max": 50
+            }
+          ],
+          "text_template": "(46-50)% chance to Avoid being Chilled during Effect\n(46-50)% chance to Avoid being Frozen during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Chilled\\ during\\ Effect\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Frozen\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Chilled\\ during\\ Effect$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Frozen\\ during\\ Effect$"
+          ],
+          "tier": 26
+        },
+        {
+          "id": "FlaskBuffAttackLifeLeechWhileHealing4",
+          "name": "of Butchery",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 60,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_life_leech_from_attack_damage_permyriad_while_healing",
+              "min": 70,
+              "max": 70
+            }
+          ],
+          "text_template": "0.7% of Attack Damage Leeched as Life during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Attack\\ Damage\\ Leeched\\ as\\ Life\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Attack\\ Damage\\ Leeched\\ as\\ Life\\ during\\ Effect$"
+          ],
+          "tier": 27
+        },
+        {
+          "id": "FlaskBuffSpellEnergyShieldLeechWhileHealing4",
+          "name": "of Siphoning",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 60,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_energy_shield_leech_from_spell_damage_permyriad_while_healing",
+              "min": 70,
+              "max": 70
+            }
+          ],
+          "text_template": "0.7% of Spell Damage Leeched as Energy Shield during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Spell\\ Damage\\ Leeched\\ as\\ Energy\\ Shield\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Spell\\ Damage\\ Leeched\\ as\\ Energy\\ Shield\\ during\\ Effect$"
+          ],
+          "tier": 28
+        },
+        {
+          "id": "FlaskBuffArmourWhileHealing3",
+          "name": "of the Pangolin",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 58,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_armour_+%_while_healing",
+              "min": 51,
+              "max": 55
+            }
+          ],
+          "text_template": "(51-55)% increased Armour during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Armour\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Armour\\ during\\ Effect$"
+          ],
+          "tier": 29
+        },
+        {
+          "id": "FlaskBuffEvasionWhileHealing3_",
+          "name": "of the Ibex",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 58,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_evasion_+%_while_healing",
+              "min": 51,
+              "max": 55
+            }
+          ],
+          "text_template": "(51-55)% increased Evasion Rating during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Evasion\\ Rating\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Evasion\\ Rating\\ during\\ Effect$"
+          ],
+          "tier": 30
+        },
+        {
+          "id": "FlaskBuffStunRecoveryWhileHealing4",
+          "name": "of Counterpoise",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 55,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_stun_recovery_+%_while_healing",
+              "min": 69,
+              "max": 74
+            }
+          ],
+          "text_template": "(69-74)% increased Block and Stun Recovery during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Block\\ and\\ Stun\\ Recovery\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Block\\ and\\ Stun\\ Recovery\\ during\\ Effect$"
+          ],
+          "tier": 31
+        },
+        {
+          "id": "FlaskBuffFreezeShockIgniteChanceWhileHealing3",
+          "name": "of Wreaking",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 52,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_chance_to_freeze_shock_ignite_%_while_healing",
+              "min": 27,
+              "max": 30
+            }
+          ],
+          "text_template": "(27-30)% chance to Freeze, Shock and Ignite during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Freeze,\\ Shock\\ and\\ Ignite\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Freeze,\\ Shock\\ and\\ Ignite\\ during\\ Effect$"
+          ],
+          "tier": 32
+        },
+        {
+          "id": "FlaskBuffWardWhileHealing3",
+          "name": "of Runeflaring",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 52,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_ward_+%_during_effect",
+              "min": 25,
+              "max": 27
+            }
+          ],
+          "text_template": "(25-27)% increased Ward during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Ward\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Ward\\ during\\ Effect$"
+          ],
+          "tier": 33
+        },
+        {
+          "id": "FlaskBuffCriticalChanceWhileHealing3",
+          "name": "of Rupturing",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 50,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_critical_strike_chance_+%_during_flask_effect",
+              "min": 38,
+              "max": 43
+            }
+          ],
+          "text_template": "(38-43)% increased Critical Strike Chance during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Critical\\ Strike\\ Chance\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Critical\\ Strike\\ Chance\\ during\\ Effect$"
+          ],
+          "tier": 34
+        },
+        {
+          "id": "FlaskBuffCurseEffect3_",
+          "name": "of the Curlew",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 46,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_curse_effect_+%_during_flask_effect",
+              "min": -52,
+              "max": -48
+            }
+          ],
+          "text_template": "(48-52)% reduced Effect of Curses on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Curses\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Curses\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 35
+        },
+        {
+          "id": "FlaskBuffAvoidStunWhileHealing3",
+          "name": "of Persistence",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 46,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_avoid_stun_chance_%_during_flask_effect",
+              "min": 41,
+              "max": 45
+            }
+          ],
+          "text_template": "(41-45)% Chance to Avoid being Stunned during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$"
+          ],
+          "tier": 36
+        },
+        {
+          "id": "FlaskBuffShockEffect3___",
+          "name": "of the Cormorant",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 44,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_shock_effect_+%_during_flask_effect",
+              "min": -52,
+              "max": -48
+            }
+          ],
+          "text_template": "(48-52)% reduced Effect of Shock on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Shock\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Shock\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 37
+        },
+        {
+          "id": "FlaskBuffAvoidIgnite3",
+          "name": "of the Carp",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 44,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_ignite_%_during_flask_effect",
+              "min": 41,
+              "max": 45
+            }
+          ],
+          "text_template": "(41-45)% chance to Avoid being Ignited during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Ignited\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Ignited\\ during\\ Effect$"
+          ],
+          "tier": 38
+        },
+        {
+          "id": "FlaskBuffAvoidShock3",
+          "name": "of Tooth Moss",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 44,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_shock_%_during_flask_effect",
+              "min": 41,
+              "max": 45
+            }
+          ],
+          "text_template": "(41-45)% chance to Avoid being Shocked during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Shocked\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Shocked\\ during\\ Effect$"
+          ],
+          "tier": 39
+        },
+        {
+          "id": "FlaskBuffChillFreezeDuration3_",
+          "name": "of the Fox",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 42,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_chill_effect_+%_during_flask_effect",
+              "min": -52,
+              "max": -48
+            },
+            {
+              "id": "local_self_freeze_duration_+%_during_flask_effect",
+              "min": -52,
+              "max": -48
+            }
+          ],
+          "text_template": "(48-52)% reduced Effect of Chill on you during Effect\n(48-52)% reduced Freeze Duration on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Chill\\ on\\ you\\ during\\ Effect\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Freeze\\ Duration\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Chill\\ on\\ you\\ during\\ Effect$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Freeze\\ Duration\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 40
+        },
+        {
+          "id": "FlaskBuffAvoidChillFreeze3",
+          "name": "of the Narwhal",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 42,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_chill_%_during_flask_effect",
+              "min": 41,
+              "max": 45
+            },
+            {
+              "id": "local_avoid_freeze_%_during_flask_effect",
+              "min": 41,
+              "max": 45
+            }
+          ],
+          "text_template": "(41-45)% chance to Avoid being Chilled during Effect\n(41-45)% chance to Avoid being Frozen during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Chilled\\ during\\ Effect\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Frozen\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Chilled\\ during\\ Effect$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Frozen\\ during\\ Effect$"
+          ],
+          "tier": 41
+        },
+        {
+          "id": "FlaskBuffResistancesWhileHealing3",
+          "name": "of the Kaleidoscope",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 41,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_resistances_+%_while_healing",
+              "min": 15,
+              "max": 17
+            }
+          ],
+          "text_template": "(15-17)% additional Elemental Resistances during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ additional\\ Elemental\\ Resistances\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ additional\\ Elemental\\ Resistances\\ during\\ Effect$"
+          ],
+          "tier": 42
+        },
+        {
+          "id": "FlaskBuffAttackLifeLeechWhileHealing3",
+          "name": "of Carnage",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 40,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_life_leech_from_attack_damage_permyriad_while_healing",
+              "min": 60,
+              "max": 60
+            }
+          ],
+          "text_template": "0.6% of Attack Damage Leeched as Life during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Attack\\ Damage\\ Leeched\\ as\\ Life\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Attack\\ Damage\\ Leeched\\ as\\ Life\\ during\\ Effect$"
+          ],
+          "tier": 43
+        },
+        {
+          "id": "FlaskBuffSpellEnergyShieldLeechWhileHealing3_____",
+          "name": "of Tapping",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 40,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_energy_shield_leech_from_spell_damage_permyriad_while_healing",
+              "min": 60,
+              "max": 60
+            }
+          ],
+          "text_template": "0.6% of Spell Damage Leeched as Energy Shield during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Spell\\ Damage\\ Leeched\\ as\\ Energy\\ Shield\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Spell\\ Damage\\ Leeched\\ as\\ Energy\\ Shield\\ during\\ Effect$"
+          ],
+          "tier": 44
+        },
+        {
+          "id": "FlaskBuffStunRecoveryWhileHealing3",
+          "name": "of Ballast",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 37,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_stun_recovery_+%_while_healing",
+              "min": 63,
+              "max": 68
+            }
+          ],
+          "text_template": "(63-68)% increased Block and Stun Recovery during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Block\\ and\\ Stun\\ Recovery\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Block\\ and\\ Stun\\ Recovery\\ during\\ Effect$"
+          ],
+          "tier": 45
+        },
+        {
+          "id": "FlaskBuffCriticalChanceWhileHealing2_",
+          "name": "of Piercing",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 34,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_critical_strike_chance_+%_during_flask_effect",
+              "min": 32,
+              "max": 37
+            }
+          ],
+          "text_template": "(32-37)% increased Critical Strike Chance during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Critical\\ Strike\\ Chance\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Critical\\ Strike\\ Chance\\ during\\ Effect$"
+          ],
+          "tier": 46
+        },
+        {
+          "id": "FlaskBuffArmourWhileHealing2",
+          "name": "of the Tortoise",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 32,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_armour_+%_while_healing",
+              "min": 46,
+              "max": 50
+            }
+          ],
+          "text_template": "(46-50)% increased Armour during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Armour\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Armour\\ during\\ Effect$"
+          ],
+          "tier": 47
+        },
+        {
+          "id": "FlaskBuffEvasionWhileHealing2",
+          "name": "of the Antelope",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 32,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_evasion_+%_while_healing",
+              "min": 46,
+              "max": 50
+            }
+          ],
+          "text_template": "(46-50)% increased Evasion Rating during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Evasion\\ Rating\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Evasion\\ Rating\\ during\\ Effect$"
+          ],
+          "tier": 48
+        },
+        {
+          "id": "FlaskBuffFreezeShockIgniteChanceWhileHealing2____",
+          "name": "of Imposing",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 32,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_chance_to_freeze_shock_ignite_%_while_healing",
+              "min": 23,
+              "max": 26
+            }
+          ],
+          "text_template": "(23-26)% chance to Freeze, Shock and Ignite during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Freeze,\\ Shock\\ and\\ Ignite\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Freeze,\\ Shock\\ and\\ Ignite\\ during\\ Effect$"
+          ],
+          "tier": 49
+        },
+        {
+          "id": "FlaskBuffAvoidStunWhileHealing2",
+          "name": "of Surefootedness",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 29,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_avoid_stun_chance_%_during_flask_effect",
+              "min": 36,
+              "max": 40
+            }
+          ],
+          "text_template": "(36-40)% Chance to Avoid being Stunned during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$"
+          ],
+          "tier": 50
+        },
+        {
+          "id": "FlaskBuffCurseEffect2",
+          "name": "of the Mockingbird",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 27,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_curse_effect_+%_during_flask_effect",
+              "min": -47,
+              "max": -42
+            }
+          ],
+          "text_template": "(42-47)% reduced Effect of Curses on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Curses\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Curses\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 51
+        },
+        {
+          "id": "FlaskBuffWardWhileHealing2_",
+          "name": "of Runeshining",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 26,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_ward_+%_during_effect",
+              "min": 22,
+              "max": 24
+            }
+          ],
+          "text_template": "(22-24)% increased Ward during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Ward\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Ward\\ during\\ Effect$"
+          ],
+          "tier": 52
+        },
+        {
+          "id": "FlaskBuffShockEffect2",
+          "name": "of the Sandpiper",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 25,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_shock_effect_+%_during_flask_effect",
+              "min": -47,
+              "max": -42
+            }
+          ],
+          "text_template": "(42-47)% reduced Effect of Shock on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Shock\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Shock\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 53
+        },
+        {
+          "id": "FlaskBuffAvoidIgnite2",
+          "name": "of the Goldfish",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 25,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_ignite_%_during_flask_effect",
+              "min": 36,
+              "max": 40
+            }
+          ],
+          "text_template": "(36-40)% chance to Avoid being Ignited during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Ignited\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Ignited\\ during\\ Effect$"
+          ],
+          "tier": 54
+        },
+        {
+          "id": "FlaskBuffAvoidShock2_",
+          "name": "of Turf Moss",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 25,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_shock_%_during_flask_effect",
+              "min": 36,
+              "max": 40
+            }
+          ],
+          "text_template": "(36-40)% chance to Avoid being Shocked during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Shocked\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Shocked\\ during\\ Effect$"
+          ],
+          "tier": 55
+        },
+        {
+          "id": "FlaskBuffChillFreezeDuration2_",
+          "name": "of the Cat",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 23,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_chill_effect_+%_during_flask_effect",
+              "min": -47,
+              "max": -42
+            },
+            {
+              "id": "local_self_freeze_duration_+%_during_flask_effect",
+              "min": -47,
+              "max": -42
+            }
+          ],
+          "text_template": "(42-47)% reduced Effect of Chill on you during Effect\n(42-47)% reduced Freeze Duration on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Chill\\ on\\ you\\ during\\ Effect\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Freeze\\ Duration\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Chill\\ on\\ you\\ during\\ Effect$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Freeze\\ Duration\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 56
+        },
+        {
+          "id": "FlaskBuffAvoidChillFreeze2",
+          "name": "of the Sea Lion",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 23,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_chill_%_during_flask_effect",
+              "min": 36,
+              "max": 40
+            },
+            {
+              "id": "local_avoid_freeze_%_during_flask_effect",
+              "min": 36,
+              "max": 40
+            }
+          ],
+          "text_template": "(36-40)% chance to Avoid being Chilled during Effect\n(36-40)% chance to Avoid being Frozen during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Chilled\\ during\\ Effect\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Frozen\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Chilled\\ during\\ Effect$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Frozen\\ during\\ Effect$"
+          ],
+          "tier": 57
+        },
+        {
+          "id": "FlaskBuffAttackLifeLeechWhileHealing2",
+          "name": "of Gore",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 20,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_life_leech_from_attack_damage_permyriad_while_healing",
+              "min": 50,
+              "max": 50
+            }
+          ],
+          "text_template": "0.5% of Attack Damage Leeched as Life during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Attack\\ Damage\\ Leeched\\ as\\ Life\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Attack\\ Damage\\ Leeched\\ as\\ Life\\ during\\ Effect$"
+          ],
+          "tier": 58
+        },
+        {
+          "id": "FlaskBuffSpellEnergyShieldLeechWhileHealing2_",
+          "name": "of Depletion",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 20,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_energy_shield_leech_from_spell_damage_permyriad_while_healing",
+              "min": 50,
+              "max": 50
+            }
+          ],
+          "text_template": "0.5% of Spell Damage Leeched as Energy Shield during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Spell\\ Damage\\ Leeched\\ as\\ Energy\\ Shield\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Spell\\ Damage\\ Leeched\\ as\\ Energy\\ Shield\\ during\\ Effect$"
+          ],
+          "tier": 59
+        },
+        {
+          "id": "FlaskBuffStunRecoveryWhileHealing2",
+          "name": "of Bracing",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 19,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_stun_recovery_+%_while_healing",
+              "min": 57,
+              "max": 62
+            }
+          ],
+          "text_template": "(57-62)% increased Block and Stun Recovery during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Block\\ and\\ Stun\\ Recovery\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Block\\ and\\ Stun\\ Recovery\\ during\\ Effect$"
+          ],
+          "tier": 60
+        },
+        {
+          "id": "FlaskBuffCriticalChanceWhileHealing1_",
+          "name": "of Stinging",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 18,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_critical_strike_chance_+%_during_flask_effect",
+              "min": 26,
+              "max": 31
+            }
+          ],
+          "text_template": "(26-31)% increased Critical Strike Chance during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Critical\\ Strike\\ Chance\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Critical\\ Strike\\ Chance\\ during\\ Effect$"
+          ],
+          "tier": 61
+        },
+        {
+          "id": "FlaskBuffAvoidStunWhileHealing1_",
+          "name": "of Composure",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 12,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_avoid_stun_chance_%_during_flask_effect",
+              "min": 31,
+              "max": 35
+            }
+          ],
+          "text_template": "(31-35)% Chance to Avoid being Stunned during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ Chance\\ to\\ Avoid\\ being\\ Stunned\\ during\\ Effect$"
+          ],
+          "tier": 62
+        },
+        {
+          "id": "FlaskBuffFreezeShockIgniteChanceWhileHealing1_",
+          "name": "of Foisting",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 12,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_chance_to_freeze_shock_ignite_%_while_healing",
+              "min": 19,
+              "max": 22
+            }
+          ],
+          "text_template": "(19-22)% chance to Freeze, Shock and Ignite during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Freeze,\\ Shock\\ and\\ Ignite\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Freeze,\\ Shock\\ and\\ Ignite\\ during\\ Effect$"
+          ],
+          "tier": 63
+        },
+        {
+          "id": "FlaskBuffWardWhileHealing1",
+          "name": "of Runegleaming",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 12,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_ward_+%_during_effect",
+              "min": 19,
+              "max": 21
+            }
+          ],
+          "text_template": "(19-21)% increased Ward during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Ward\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Ward\\ during\\ Effect$"
+          ],
+          "tier": 64
+        },
+        {
+          "id": "FlaskBuffAttackLifeLeechWhileHealing1",
+          "name": "of Bloodshed",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 10,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_life_leech_from_attack_damage_permyriad_while_healing",
+              "min": 40,
+              "max": 40
+            }
+          ],
+          "text_template": "0.4% of Attack Damage Leeched as Life during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Attack\\ Damage\\ Leeched\\ as\\ Life\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Attack\\ Damage\\ Leeched\\ as\\ Life\\ during\\ Effect$"
+          ],
+          "tier": 65
+        },
+        {
+          "id": "FlaskBuffSpellEnergyShieldLeechWhileHealing1",
+          "name": "of Diverting",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 10,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_energy_shield_leech_from_spell_damage_permyriad_while_healing",
+              "min": 40,
+              "max": 40
+            }
+          ],
+          "text_template": "0.4% of Spell Damage Leeched as Energy Shield during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Spell\\ Damage\\ Leeched\\ as\\ Energy\\ Shield\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Spell\\ Damage\\ Leeched\\ as\\ Energy\\ Shield\\ during\\ Effect$"
+          ],
+          "tier": 66
+        },
+        {
+          "id": "FlaskBuffCurseEffect1",
+          "name": "of the Petrel",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 8,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_curse_effect_+%_during_flask_effect",
+              "min": -41,
+              "max": -36
+            }
+          ],
+          "text_template": "(36-41)% reduced Effect of Curses on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Curses\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Curses\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 67
+        },
+        {
+          "id": "FlaskBuffArmourWhileHealing1",
+          "name": "of the Abalone",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 6,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_armour_+%_while_healing",
+              "min": 41,
+              "max": 45
+            }
+          ],
+          "text_template": "(41-45)% increased Armour during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Armour\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Armour\\ during\\ Effect$"
+          ],
+          "tier": 68
+        },
+        {
+          "id": "FlaskBuffEvasionWhileHealing",
+          "name": "of the Gazelle",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 6,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "expedition_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_evasion_+%_while_healing",
+              "min": 41,
+              "max": 45
+            }
+          ],
+          "text_template": "(41-45)% increased Evasion Rating during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Evasion\\ Rating\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Evasion\\ Rating\\ during\\ Effect$"
+          ],
+          "tier": 69
+        },
+        {
+          "id": "FlaskBuffShockEffect1",
+          "name": "of the Plover",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 6,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_shock_effect_+%_during_flask_effect",
+              "min": -41,
+              "max": -36
+            }
+          ],
+          "text_template": "(36-41)% reduced Effect of Shock on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Shock\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Shock\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 70
+        },
+        {
+          "id": "FlaskBuffAvoidIgnite1",
+          "name": "of the Guppy",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 6,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_ignite_%_during_flask_effect",
+              "min": 31,
+              "max": 35
+            }
+          ],
+          "text_template": "(31-35)% chance to Avoid being Ignited during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Ignited\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Ignited\\ during\\ Effect$"
+          ],
+          "tier": 71
+        },
+        {
+          "id": "FlaskBuffAvoidShock1",
+          "name": "of Tree Moss",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 6,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_shock_%_during_flask_effect",
+              "min": 31,
+              "max": 35
+            }
+          ],
+          "text_template": "(31-35)% chance to Avoid being Shocked during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Shocked\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Shocked\\ during\\ Effect$"
+          ],
+          "tier": 72
+        },
+        {
+          "id": "FlaskBuffMovementSpeedWhileHealing",
+          "name": "of the Hare",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 5,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_movement_speed_+%_while_healing",
+              "min": 6,
+              "max": 8
+            }
+          ],
+          "text_template": "(6-8)% increased Movement Speed during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Movement\\ Speed\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Movement\\ Speed\\ during\\ Effect$"
+          ],
+          "tier": 73
+        },
+        {
+          "id": "FlaskBuffChillFreezeDuration1",
+          "name": "of the Rabbit",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 4,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_self_chill_effect_+%_during_flask_effect",
+              "min": -41,
+              "max": -36
+            },
+            {
+              "id": "local_self_freeze_duration_+%_during_flask_effect",
+              "min": -41,
+              "max": -36
+            }
+          ],
+          "text_template": "(36-41)% reduced Effect of Chill on you during Effect\n(36-41)% reduced Freeze Duration on you during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Chill\\ on\\ you\\ during\\ Effect\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Freeze\\ Duration\\ on\\ you\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Effect\\ of\\ Chill\\ on\\ you\\ during\\ Effect$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Freeze\\ Duration\\ on\\ you\\ during\\ Effect$"
+          ],
+          "tier": 74
+        },
+        {
+          "id": "FlaskBuffAvoidChillFreeze1_",
+          "name": "of the Orca",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 4,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_avoid_chill_%_during_flask_effect",
+              "min": 31,
+              "max": 35
+            },
+            {
+              "id": "local_avoid_freeze_%_during_flask_effect",
+              "min": 31,
+              "max": 35
+            }
+          ],
+          "text_template": "(31-35)% chance to Avoid being Chilled during Effect\n(31-35)% chance to Avoid being Frozen during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Chilled\\ during\\ Effect\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Frozen\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Chilled\\ during\\ Effect$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ Avoid\\ being\\ Frozen\\ during\\ Effect$"
+          ],
+          "tier": 75
+        },
+        {
+          "id": "FlaskBuffStunRecoveryWhileHealing",
+          "name": "of Stiffness",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 1,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 600
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_stun_recovery_+%_while_healing",
+              "min": 51,
+              "max": 56
+            }
+          ],
+          "text_template": "(51-56)% increased Block and Stun Recovery during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Block\\ and\\ Stun\\ Recovery\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Block\\ and\\ Stun\\ Recovery\\ during\\ Effect$"
+          ],
+          "tier": 76
+        },
+        {
+          "id": "FlaskBuffResistancesWhileHealing",
+          "name": "of the Crystal",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "suffix",
+          "required_level": 1,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 750
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_resistances_+%_while_healing",
+              "min": 12,
+              "max": 14
+            }
+          ],
+          "text_template": "(12-14)% additional Elemental Resistances during Effect",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ additional\\ Elemental\\ Resistances\\ during\\ Effect$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ additional\\ Elemental\\ Resistances\\ during\\ Effect$"
+          ],
+          "tier": 77
+        }
+      ]
+    },
+    {
+      "group": "FlaskFreezeAndChillImmunityDuringEffect",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskFreezeAndChillImmunityDuringEffect3__",
+          "name": "of the Penguin",
+          "group": "FlaskFreezeAndChillImmunityDuringEffect",
+          "groups": [
+            "FlaskFreezeAndChillImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 72,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_freeze_and_chill_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -39,
+              "max": -35
+            }
+          ],
+          "text_template": "Immunity to Freeze and Chill during Effect\n(35-39)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Freeze\\ and\\ Chill\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Freeze\\ and\\ Chill\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskFreezeAndChillImmunityDuringEffect2",
+          "name": "of the Walrus",
+          "group": "FlaskFreezeAndChillImmunityDuringEffect",
+          "groups": [
+            "FlaskFreezeAndChillImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 38,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_freeze_and_chill_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -44,
+              "max": -40
+            }
+          ],
+          "text_template": "Immunity to Freeze and Chill during Effect\n(40-44)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Freeze\\ and\\ Chill\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Freeze\\ and\\ Chill\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskFreezeAndChillImmunityDuringEffect",
+          "name": "of the Deer",
+          "group": "FlaskFreezeAndChillImmunityDuringEffect",
+          "groups": [
+            "FlaskFreezeAndChillImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 4,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_freeze_and_chill_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -49,
+              "max": -45
+            }
+          ],
+          "text_template": "Immunity to Freeze and Chill during Effect\n(45-49)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Freeze\\ and\\ Chill\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Freeze\\ and\\ Chill\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 3
+        }
+      ]
+    },
+    {
+      "group": "FlaskIgniteImmunityDuringEffect",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskIgniteImmunityDuringEffect3",
+          "name": "of the Starfish",
+          "group": "FlaskIgniteImmunityDuringEffect",
+          "groups": [
+            "FlaskIgniteImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 74,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_dispels_burning_and_ignite_immunity_during_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -39,
+              "max": -35
+            }
+          ],
+          "text_template": "Immunity to Ignite during Effect\nRemoves Burning on use\n(35-39)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Ignite\\ during\\ Effect\\\nRemoves\\ Burning\\ on\\ use\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Ignite\\ during\\ Effect\\\nRemoves\\ Burning\\ on\\ use$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskIgniteImmunityDuringEffect2",
+          "name": "of the Mussel",
+          "group": "FlaskIgniteImmunityDuringEffect",
+          "groups": [
+            "FlaskIgniteImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 40,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_dispels_burning_and_ignite_immunity_during_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -44,
+              "max": -40
+            }
+          ],
+          "text_template": "Immunity to Ignite during Effect\nRemoves Burning on use\n(40-44)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Ignite\\ during\\ Effect\\\nRemoves\\ Burning\\ on\\ use\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Ignite\\ during\\ Effect\\\nRemoves\\ Burning\\ on\\ use$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskIgniteImmunityDuringEffect_",
+          "name": "of the Urchin",
+          "group": "FlaskIgniteImmunityDuringEffect",
+          "groups": [
+            "FlaskIgniteImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 6,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_dispels_burning_and_ignite_immunity_during_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -49,
+              "max": -45
+            }
+          ],
+          "text_template": "Immunity to Ignite during Effect\nRemoves Burning on use\n(45-49)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Ignite\\ during\\ Effect\\\nRemoves\\ Burning\\ on\\ use\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Ignite\\ during\\ Effect\\\nRemoves\\ Burning\\ on\\ use$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 3
+        }
+      ]
+    },
+    {
+      "group": "FlaskPoisonImmunityDuringEffect",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskPoisonImmunityDuringEffect3",
+          "name": "of the Opossum",
+          "group": "FlaskPoisonImmunityDuringEffect",
+          "groups": [
+            "FlaskPoisonImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 76,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_poison_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -39,
+              "max": -35
+            }
+          ],
+          "text_template": "Immunity to Poison during Effect\n(35-39)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Poison\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Poison\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskPoisonImmunityDuringEffect2",
+          "name": "of the Hedgehog",
+          "group": "FlaskPoisonImmunityDuringEffect",
+          "groups": [
+            "FlaskPoisonImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 46,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_poison_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -44,
+              "max": -40
+            }
+          ],
+          "text_template": "Immunity to Poison during Effect\n(40-44)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Poison\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Poison\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskPoisonImmunityDuringEffect",
+          "name": "of the Skunk",
+          "group": "FlaskPoisonImmunityDuringEffect",
+          "groups": [
+            "FlaskPoisonImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 16,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_poison_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -49,
+              "max": -45
+            }
+          ],
+          "text_template": "Immunity to Poison during Effect\n(45-49)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Poison\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Poison\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 3
+        }
+      ]
+    },
+    {
+      "group": "FlaskShockImmunityDuringEffect",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskShockImmunityDuringEffect3",
+          "name": "of the Eel",
+          "group": "FlaskShockImmunityDuringEffect",
+          "groups": [
+            "FlaskShockImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 74,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_shock_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -39,
+              "max": -35
+            }
+          ],
+          "text_template": "Immunity to Shock during Effect\n(35-39)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Shock\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Shock\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskShockImmunityDuringEffect2___",
+          "name": "of the Moray",
+          "group": "FlaskShockImmunityDuringEffect",
+          "groups": [
+            "FlaskShockImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 40,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_shock_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -44,
+              "max": -40
+            }
+          ],
+          "text_template": "Immunity to Shock during Effect\n(40-44)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Shock\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Shock\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskShockImmunityDuringEffect",
+          "name": "of the Conger",
+          "group": "FlaskShockImmunityDuringEffect",
+          "groups": [
+            "FlaskShockImmunityDuringEffect"
+          ],
+          "affix": "suffix",
+          "required_level": 6,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 1000
+            },
+            {
+              "tag": "default",
+              "weight": 0
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_shock_during_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%_final",
+              "min": -49,
+              "max": -45
+            }
+          ],
+          "text_template": "Immunity to Shock during Effect\n(45-49)% less Duration",
+          "text_pattern": "^Immunity\\ to\\ Shock\\ during\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$",
+          "line_patterns": [
+            "^Immunity\\ to\\ Shock\\ during\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ less\\ Duration$"
+          ],
+          "tier": 3
+        }
+      ]
+    }
+  ]
+}

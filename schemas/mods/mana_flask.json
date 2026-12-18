@@ -1,0 +1,3377 @@
+{
+  "schema_version": 1,
+  "placeholder": false,
+  "item_class": "ManaFlask",
+  "slug": "mana_flask",
+  "category": "flask",
+  "max_prefixes": 1,
+  "max_suffixes": 1,
+  "supports_influences": false,
+  "prefixes": [
+    {
+      "group": "FlaskBuffWhileHealing",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskFullInstantRecovery1",
+          "name": "Seething",
+          "group": "FlaskBuffWhileHealing",
+          "groups": [
+            "FlaskBuffWhileHealing"
+          ],
+          "affix": "prefix",
+          "required_level": 7,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 3000
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_recovers_instantly",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": -66,
+              "max": -66
+            }
+          ],
+          "text_template": "Instant Recovery\n66% reduced Amount Recovered",
+          "text_pattern": "^Instant\\ Recovery\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered$",
+          "line_patterns": [
+            "^Instant\\ Recovery$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered$"
+          ],
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "group": "FlaskChargesUsed",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskChargesUsed5",
+          "name": "Chemist's",
+          "group": "FlaskChargesUsed",
+          "groups": [
+            "FlaskChargesUsed"
+          ],
+          "affix": "prefix",
+          "required_level": 82,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_used_+%",
+              "min": -28,
+              "max": -26
+            }
+          ],
+          "text_template": "(26-28)% reduced Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskChargesUsed4__",
+          "name": "Brewer's",
+          "group": "FlaskChargesUsed",
+          "groups": [
+            "FlaskChargesUsed"
+          ],
+          "affix": "prefix",
+          "required_level": 65,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_used_+%",
+              "min": -25,
+              "max": -23
+            }
+          ],
+          "text_template": "(23-25)% reduced Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskChargesUsed3__",
+          "name": "Practitioner's",
+          "group": "FlaskChargesUsed",
+          "groups": [
+            "FlaskChargesUsed"
+          ],
+          "affix": "prefix",
+          "required_level": 48,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_used_+%",
+              "min": -22,
+              "max": -20
+            }
+          ],
+          "text_template": "(20-22)% reduced Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskChargesUsed2",
+          "name": "Scholar's",
+          "group": "FlaskChargesUsed",
+          "groups": [
+            "FlaskChargesUsed"
+          ],
+          "affix": "prefix",
+          "required_level": 31,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_used_+%",
+              "min": -19,
+              "max": -17
+            }
+          ],
+          "text_template": "(17-19)% reduced Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$"
+          ],
+          "tier": 4
+        },
+        {
+          "id": "FlaskChargesUsed1",
+          "name": "Apprentice's",
+          "group": "FlaskChargesUsed",
+          "groups": [
+            "FlaskChargesUsed"
+          ],
+          "affix": "prefix",
+          "required_level": 14,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_used_+%",
+              "min": -16,
+              "max": -14
+            }
+          ],
+          "text_template": "(14-16)% reduced Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Charges\\ per\\ use$"
+          ],
+          "tier": 5
+        }
+      ]
+    },
+    {
+      "group": "FlaskEffectNotRemovedOnFullMana",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskEffectNotRemovedOnFullMana1",
+          "name": "Enduring",
+          "group": "FlaskEffectNotRemovedOnFullMana",
+          "groups": [
+            "FlaskEffectNotRemovedOnFullMana"
+          ],
+          "affix": "prefix",
+          "required_level": 16,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "life_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 3000
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_effect_not_removed_at_full_mana",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_duration_+%",
+              "min": 0,
+              "max": 0
+            },
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": -66,
+              "max": -66
+            }
+          ],
+          "text_template": "Effect is not removed when Unreserved Mana is Filled\nEffect does not Queue\n0% increased Duration\n66% reduced Amount Recovered",
+          "text_pattern": "^Effect\\ is\\ not\\ removed\\ when\\ Unreserved\\ Mana\\ is\\ Filled\\\nEffect\\ does\\ not\\ Queue\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered$",
+          "line_patterns": [
+            "^Effect\\ is\\ not\\ removed\\ when\\ Unreserved\\ Mana\\ is\\ Filled\\\nEffect\\ does\\ not\\ Queue$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Duration$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered$"
+          ],
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "group": "FlaskIncreasedHealingCharges",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskIncreasedHealingCharges5",
+          "name": "Gypsum",
+          "group": "FlaskIncreasedHealingCharges",
+          "groups": [
+            "FlaskIncreasedHealingCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 82,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": 45,
+              "max": 50
+            },
+            {
+              "id": "local_charges_used_+%",
+              "min": 20,
+              "max": 25
+            }
+          ],
+          "text_template": "(45-50)% increased Amount Recovered\n(20-25)% increased Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charges\\ per\\ use$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskIncreasedHealingCharges4____",
+          "name": "Kainite",
+          "group": "FlaskIncreasedHealingCharges",
+          "groups": [
+            "FlaskIncreasedHealingCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 64,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": 39,
+              "max": 44
+            },
+            {
+              "id": "local_charges_used_+%",
+              "min": 20,
+              "max": 25
+            }
+          ],
+          "text_template": "(39-44)% increased Amount Recovered\n(20-25)% increased Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charges\\ per\\ use$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskIncreasedHealingCharges3",
+          "name": "Kieserite",
+          "group": "FlaskIncreasedHealingCharges",
+          "groups": [
+            "FlaskIncreasedHealingCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 46,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": 33,
+              "max": 38
+            },
+            {
+              "id": "local_charges_used_+%",
+              "min": 20,
+              "max": 25
+            }
+          ],
+          "text_template": "(33-38)% increased Amount Recovered\n(20-25)% increased Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charges\\ per\\ use$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskIncreasedHealingCharges2",
+          "name": "Dolomite",
+          "group": "FlaskIncreasedHealingCharges",
+          "groups": [
+            "FlaskIncreasedHealingCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 28,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": 27,
+              "max": 32
+            },
+            {
+              "id": "local_charges_used_+%",
+              "min": 20,
+              "max": 25
+            }
+          ],
+          "text_template": "(27-32)% increased Amount Recovered\n(20-25)% increased Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charges\\ per\\ use$"
+          ],
+          "tier": 4
+        },
+        {
+          "id": "FlaskIncreasedHealingCharges1",
+          "name": "Nitrate",
+          "group": "FlaskIncreasedHealingCharges",
+          "groups": [
+            "FlaskIncreasedHealingCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 10,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": 21,
+              "max": 26
+            },
+            {
+              "id": "local_charges_used_+%",
+              "min": 20,
+              "max": 25
+            }
+          ],
+          "text_template": "(21-26)% increased Amount Recovered\n(20-25)% increased Charges per use",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charges\\ per\\ use$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charges\\ per\\ use$"
+          ],
+          "tier": 5
+        }
+      ]
+    },
+    {
+      "group": "FlaskManaRecoveryAtEnd",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskManaRecoveryAtEnd1_",
+          "name": "Foreboding",
+          "group": "FlaskManaRecoveryAtEnd",
+          "groups": [
+            "FlaskManaRecoveryAtEnd"
+          ],
+          "affix": "prefix",
+          "required_level": 16,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "life_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 3000
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_mana_recovery_occurs_instantly_at_end_of_flask_effect",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": 66,
+              "max": 66
+            }
+          ],
+          "text_template": "Mana Recovery occurs instantly at the end of Effect\n66% increased Amount Recovered",
+          "text_pattern": "^Mana\\ Recovery\\ occurs\\ instantly\\ at\\ the\\ end\\ of\\ Effect\\n(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$",
+          "line_patterns": [
+            "^Mana\\ Recovery\\ occurs\\ instantly\\ at\\ the\\ end\\ of\\ Effect$",
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$"
+          ],
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "group": "FlaskNumCharges",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskExtraCharges5",
+          "name": "Ample",
+          "group": "FlaskNumCharges",
+          "groups": [
+            "FlaskNumCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 82,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_extra_max_charges",
+              "min": 32,
+              "max": 35
+            }
+          ],
+          "text_template": "+(32-35) to Maximum Charges",
+          "text_pattern": "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$",
+          "line_patterns": [
+            "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskExtraCharges4__",
+          "name": "Abundant",
+          "group": "FlaskNumCharges",
+          "groups": [
+            "FlaskNumCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 62,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_extra_max_charges",
+              "min": 28,
+              "max": 31
+            }
+          ],
+          "text_template": "+(28-31) to Maximum Charges",
+          "text_pattern": "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$",
+          "line_patterns": [
+            "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskExtraCharges3_",
+          "name": "Bountiful",
+          "group": "FlaskNumCharges",
+          "groups": [
+            "FlaskNumCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 42,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_extra_max_charges",
+              "min": 24,
+              "max": 27
+            }
+          ],
+          "text_template": "+(24-27) to Maximum Charges",
+          "text_pattern": "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$",
+          "line_patterns": [
+            "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskExtraCharges2__",
+          "name": "Plentiful",
+          "group": "FlaskNumCharges",
+          "groups": [
+            "FlaskNumCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 22,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_extra_max_charges",
+              "min": 20,
+              "max": 23
+            }
+          ],
+          "text_template": "+(20-23) to Maximum Charges",
+          "text_pattern": "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$",
+          "line_patterns": [
+            "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$"
+          ],
+          "tier": 4
+        },
+        {
+          "id": "FlaskExtraCharges1",
+          "name": "Wide",
+          "group": "FlaskNumCharges",
+          "groups": [
+            "FlaskNumCharges"
+          ],
+          "affix": "prefix",
+          "required_level": 2,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_extra_max_charges",
+              "min": 16,
+              "max": 19
+            }
+          ],
+          "text_template": "+(16-19) to Maximum Charges",
+          "text_pattern": "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$",
+          "line_patterns": [
+            "^\\+?(?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ to\\ Maximum\\ Charges$"
+          ],
+          "tier": 5
+        }
+      ]
+    },
+    {
+      "group": "FlaskRechargeRate",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskChargesAddedIncreasePercent5__",
+          "name": "Perpetual",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 83,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 46,
+              "max": 50
+            }
+          ],
+          "text_template": "(46-50)% increased Charge Recovery",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskChanceRechargeOnCrit5",
+          "name": "Surgeon's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 80,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_recharge_on_crit_%",
+              "min": 31,
+              "max": 35
+            }
+          ],
+          "text_template": "(31-35)% chance to gain a Flask Charge when you deal a Critical Strike",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskFullRechargeOnHit5___",
+          "name": "Flagellant's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 80,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_gain_X_charges_when_hit",
+              "min": 3,
+              "max": 3
+            }
+          ],
+          "text_template": "Gain 3 Charges when you are Hit by an Enemy",
+          "text_pattern": "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charges\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$",
+          "line_patterns": [
+            "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charges\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskChargesAddedIncreasePercent4_",
+          "name": "Bottomless",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 63,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 31,
+              "max": 45
+            }
+          ],
+          "text_template": "(31-45)% increased Charge Recovery",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$"
+          ],
+          "tier": 4
+        },
+        {
+          "id": "FlaskFullRechargeOnHit4_",
+          "name": "Masochist's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 63,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_gain_X_charges_when_hit",
+              "min": 2,
+              "max": 2
+            }
+          ],
+          "text_template": "Gain 2 Charges when you are Hit by an Enemy",
+          "text_pattern": "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charges\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$",
+          "line_patterns": [
+            "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charges\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$"
+          ],
+          "tier": 5
+        },
+        {
+          "id": "FlaskChanceRechargeOnCrit4",
+          "name": "Specialist's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 62,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_recharge_on_crit_%",
+              "min": 26,
+              "max": 30
+            }
+          ],
+          "text_template": "(26-30)% chance to gain a Flask Charge when you deal a Critical Strike",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$"
+          ],
+          "tier": 6
+        },
+        {
+          "id": "FlaskChanceRechargeOnCrit3___",
+          "name": "Doctor's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 44,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_recharge_on_crit_%",
+              "min": 21,
+              "max": 25
+            }
+          ],
+          "text_template": "(21-25)% chance to gain a Flask Charge when you deal a Critical Strike",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$"
+          ],
+          "tier": 7
+        },
+        {
+          "id": "FlaskChargesAddedIncreasePercent3_",
+          "name": "Endless",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 43,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 26,
+              "max": 30
+            }
+          ],
+          "text_template": "(26-30)% increased Charge Recovery",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$"
+          ],
+          "tier": 8
+        },
+        {
+          "id": "FlaskFullRechargeOnHit2_",
+          "name": "Transgressor's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 29,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_gain_X_charges_when_hit",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "text_template": "Gain 1 Charge when you are Hit by an Enemy",
+          "text_pattern": "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charge\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$",
+          "line_patterns": [
+            "^Gain\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ Charge\\ when\\ you\\ are\\ Hit\\ by\\ an\\ Enemy$"
+          ],
+          "tier": 9
+        },
+        {
+          "id": "FlaskChanceRechargeOnCrit2",
+          "name": "Physician's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 26,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_recharge_on_crit_%",
+              "min": 16,
+              "max": 20
+            }
+          ],
+          "text_template": "(16-20)% chance to gain a Flask Charge when you deal a Critical Strike",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$"
+          ],
+          "tier": 10
+        },
+        {
+          "id": "FlaskChargesAddedIncreasePercent2_",
+          "name": "Continuous",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 23,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 21,
+              "max": 25
+            }
+          ],
+          "text_template": "(21-25)% increased Charge Recovery",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$"
+          ],
+          "tier": 11
+        },
+        {
+          "id": "FlaskChanceRechargeOnCrit1",
+          "name": "Medic's",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 8,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_recharge_on_crit_%",
+              "min": 11,
+              "max": 15
+            }
+          ],
+          "text_template": "(11-15)% chance to gain a Flask Charge when you deal a Critical Strike",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ chance\\ to\\ gain\\ a\\ Flask\\ Charge\\ when\\ you\\ deal\\ a\\ Critical\\ Strike$"
+          ],
+          "tier": 12
+        },
+        {
+          "id": "FlaskChargesAddedIncreasePercent1",
+          "name": "Constant",
+          "group": "FlaskRechargeRate",
+          "groups": [
+            "FlaskRechargeRate"
+          ],
+          "affix": "prefix",
+          "required_level": 3,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_charges_added_+%",
+              "min": 16,
+              "max": 20
+            }
+          ],
+          "text_template": "(16-20)% increased Charge Recovery",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Charge\\ Recovery$"
+          ],
+          "tier": 13
+        }
+      ]
+    },
+    {
+      "group": "FlaskRecoveryAmount",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskExtraManaCostsLife5_",
+          "name": "Caustic",
+          "group": "FlaskRecoveryAmount",
+          "groups": [
+            "FlaskRecoveryAmount"
+          ],
+          "affix": "prefix",
+          "required_level": 81,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "life_flask",
+              "weight": 0
+            },
+            {
+              "tag": "hybrid_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_mana_to_recover_+%",
+              "min": 65,
+              "max": 70
+            },
+            {
+              "id": "local_flask_removes_%_of_mana_recovery_from_life_on_use",
+              "min": 15,
+              "max": 15
+            }
+          ],
+          "text_template": "(65-70)% increased Mana Recovered\nRemoves 15% of Mana Recovered from Life when used",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Mana\\ Recovered\\nRemoves\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Mana\\ Recovered\\ from\\ Life\\ when\\ used$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Mana\\ Recovered$",
+            "^Removes\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Mana\\ Recovered\\ from\\ Life\\ when\\ used$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskIncreasedRecoveryAmount5",
+          "name": "Saturated",
+          "group": "FlaskRecoveryAmount",
+          "groups": [
+            "FlaskRecoveryAmount"
+          ],
+          "affix": "prefix",
+          "required_level": 81,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": 65,
+              "max": 70
+            },
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": -33,
+              "max": -33
+            }
+          ],
+          "text_template": "(65-70)% increased Amount Recovered\n33% reduced Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Recovery\\ rate$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskExtraManaCostsLife4",
+          "name": "Turbid",
+          "group": "FlaskRecoveryAmount",
+          "groups": [
+            "FlaskRecoveryAmount"
+          ],
+          "affix": "prefix",
+          "required_level": 64,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "life_flask",
+              "weight": 0
+            },
+            {
+              "tag": "hybrid_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_mana_to_recover_+%",
+              "min": 59,
+              "max": 64
+            },
+            {
+              "id": "local_flask_removes_%_of_mana_recovery_from_life_on_use",
+              "min": 15,
+              "max": 15
+            }
+          ],
+          "text_template": "(59-64)% increased Mana Recovered\nRemoves 15% of Mana Recovered from Life when used",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Mana\\ Recovered\\nRemoves\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Mana\\ Recovered\\ from\\ Life\\ when\\ used$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Mana\\ Recovered$",
+            "^Removes\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Mana\\ Recovered\\ from\\ Life\\ when\\ used$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskIncreasedRecoveryAmount4",
+          "name": "Concentrated",
+          "group": "FlaskRecoveryAmount",
+          "groups": [
+            "FlaskRecoveryAmount"
+          ],
+          "affix": "prefix",
+          "required_level": 61,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": 59,
+              "max": 64
+            },
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": -33,
+              "max": -33
+            }
+          ],
+          "text_template": "(59-64)% increased Amount Recovered\n33% reduced Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Recovery\\ rate$"
+          ],
+          "tier": 4
+        },
+        {
+          "id": "FlaskExtraManaCostsLife3_",
+          "name": "Congealed",
+          "group": "FlaskRecoveryAmount",
+          "groups": [
+            "FlaskRecoveryAmount"
+          ],
+          "affix": "prefix",
+          "required_level": 47,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "life_flask",
+              "weight": 0
+            },
+            {
+              "tag": "hybrid_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_mana_to_recover_+%",
+              "min": 53,
+              "max": 58
+            },
+            {
+              "id": "local_flask_removes_%_of_mana_recovery_from_life_on_use",
+              "min": 15,
+              "max": 15
+            }
+          ],
+          "text_template": "(53-58)% increased Mana Recovered\nRemoves 15% of Mana Recovered from Life when used",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Mana\\ Recovered\\nRemoves\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Mana\\ Recovered\\ from\\ Life\\ when\\ used$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Mana\\ Recovered$",
+            "^Removes\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Mana\\ Recovered\\ from\\ Life\\ when\\ used$"
+          ],
+          "tier": 5
+        },
+        {
+          "id": "FlaskIncreasedRecoveryAmount3",
+          "name": "Full-bodied",
+          "group": "FlaskRecoveryAmount",
+          "groups": [
+            "FlaskRecoveryAmount"
+          ],
+          "affix": "prefix",
+          "required_level": 41,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": 53,
+              "max": 58
+            },
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": -33,
+              "max": -33
+            }
+          ],
+          "text_template": "(53-58)% increased Amount Recovered\n33% reduced Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Recovery\\ rate$"
+          ],
+          "tier": 6
+        },
+        {
+          "id": "FlaskExtraManaCostsLife2",
+          "name": "Fermented",
+          "group": "FlaskRecoveryAmount",
+          "groups": [
+            "FlaskRecoveryAmount"
+          ],
+          "affix": "prefix",
+          "required_level": 30,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "life_flask",
+              "weight": 0
+            },
+            {
+              "tag": "hybrid_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_mana_to_recover_+%",
+              "min": 47,
+              "max": 52
+            },
+            {
+              "id": "local_flask_removes_%_of_mana_recovery_from_life_on_use",
+              "min": 15,
+              "max": 15
+            }
+          ],
+          "text_template": "(47-52)% increased Mana Recovered\nRemoves 15% of Mana Recovered from Life when used",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Mana\\ Recovered\\nRemoves\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Mana\\ Recovered\\ from\\ Life\\ when\\ used$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Mana\\ Recovered$",
+            "^Removes\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Mana\\ Recovered\\ from\\ Life\\ when\\ used$"
+          ],
+          "tier": 7
+        },
+        {
+          "id": "FlaskIncreasedRecoveryAmount2_",
+          "name": "Opaque",
+          "group": "FlaskRecoveryAmount",
+          "groups": [
+            "FlaskRecoveryAmount"
+          ],
+          "affix": "prefix",
+          "required_level": 21,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": 47,
+              "max": 52
+            },
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": -33,
+              "max": -33
+            }
+          ],
+          "text_template": "(47-52)% increased Amount Recovered\n33% reduced Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Recovery\\ rate$"
+          ],
+          "tier": 8
+        },
+        {
+          "id": "FlaskExtraManaCostsLife1",
+          "name": "Aged",
+          "group": "FlaskRecoveryAmount",
+          "groups": [
+            "FlaskRecoveryAmount"
+          ],
+          "affix": "prefix",
+          "required_level": 13,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "life_flask",
+              "weight": 0
+            },
+            {
+              "tag": "hybrid_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_mana_to_recover_+%",
+              "min": 41,
+              "max": 46
+            },
+            {
+              "id": "local_flask_removes_%_of_mana_recovery_from_life_on_use",
+              "min": 15,
+              "max": 15
+            }
+          ],
+          "text_template": "(41-46)% increased Mana Recovered\nRemoves 15% of Mana Recovered from Life when used",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Mana\\ Recovered\\nRemoves\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Mana\\ Recovered\\ from\\ Life\\ when\\ used$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Mana\\ Recovered$",
+            "^Removes\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Mana\\ Recovered\\ from\\ Life\\ when\\ used$"
+          ],
+          "tier": 9
+        },
+        {
+          "id": "FlaskIncreasedRecoveryAmount1",
+          "name": "Substantial",
+          "group": "FlaskRecoveryAmount",
+          "groups": [
+            "FlaskRecoveryAmount"
+          ],
+          "affix": "prefix",
+          "required_level": 1,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": 41,
+              "max": 46
+            },
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": -33,
+              "max": -33
+            }
+          ],
+          "text_template": "(41-46)% increased Amount Recovered\n33% reduced Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Amount\\ Recovered$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Recovery\\ rate$"
+          ],
+          "tier": 10
+        }
+      ]
+    },
+    {
+      "group": "FlaskRecoverySpeed",
+      "affix": "prefix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskIncreasedRecoverySpeed5",
+          "name": "Catalysed",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 81,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": 65,
+              "max": 70
+            }
+          ],
+          "text_template": "(65-70)% increased Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskPartialInstantRecovery5_",
+          "name": "Bubbling",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 79,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_recovery_amount_%_to_recover_instantly",
+              "min": 50,
+              "max": 50
+            },
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": -39,
+              "max": -36
+            },
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": 135,
+              "max": 135
+            }
+          ],
+          "text_template": "50% of Recovery applied Instantly\n(36-39)% reduced Amount Recovered\n135% increased Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Recovery\\ applied\\ Instantly\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered\\n(?P<v2>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Recovery\\ applied\\ Instantly$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered$",
+            "^(?P<v2>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskIncreasedRecoverySpeed4",
+          "name": "Condensed",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 61,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": 59,
+              "max": 64
+            }
+          ],
+          "text_template": "(59-64)% increased Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskPartialInstantRecovery4",
+          "name": "Effervescent",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 60,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_recovery_amount_%_to_recover_instantly",
+              "min": 50,
+              "max": 50
+            },
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": -43,
+              "max": -40
+            },
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": 135,
+              "max": 135
+            }
+          ],
+          "text_template": "50% of Recovery applied Instantly\n(40-43)% reduced Amount Recovered\n135% increased Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Recovery\\ applied\\ Instantly\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered\\n(?P<v2>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Recovery\\ applied\\ Instantly$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered$",
+            "^(?P<v2>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$"
+          ],
+          "tier": 4
+        },
+        {
+          "id": "FlaskPartialInstantRecovery3",
+          "name": "Effusive",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 41,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_recovery_amount_%_to_recover_instantly",
+              "min": 50,
+              "max": 50
+            },
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": -47,
+              "max": -44
+            },
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": 135,
+              "max": 135
+            }
+          ],
+          "text_template": "50% of Recovery applied Instantly\n(44-47)% reduced Amount Recovered\n135% increased Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Recovery\\ applied\\ Instantly\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered\\n(?P<v2>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Recovery\\ applied\\ Instantly$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered$",
+            "^(?P<v2>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$"
+          ],
+          "tier": 5
+        },
+        {
+          "id": "FlaskIncreasedRecoverySpeed3_",
+          "name": "Viscous",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 41,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": 53,
+              "max": 58
+            }
+          ],
+          "text_template": "(53-58)% increased Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$"
+          ],
+          "tier": 6
+        },
+        {
+          "id": "FlaskPartialInstantRecovery2",
+          "name": "Ebullient",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 22,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_recovery_amount_%_to_recover_instantly",
+              "min": 50,
+              "max": 50
+            },
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": -51,
+              "max": -48
+            },
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": 135,
+              "max": 135
+            }
+          ],
+          "text_template": "50% of Recovery applied Instantly\n(48-51)% reduced Amount Recovered\n135% increased Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Recovery\\ applied\\ Instantly\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered\\n(?P<v2>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Recovery\\ applied\\ Instantly$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered$",
+            "^(?P<v2>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$"
+          ],
+          "tier": 7
+        },
+        {
+          "id": "FlaskIncreasedRecoverySpeed2",
+          "name": "Thickened",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 21,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": 47,
+              "max": 52
+            }
+          ],
+          "text_template": "(47-52)% increased Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$"
+          ],
+          "tier": 8
+        },
+        {
+          "id": "FlaskPartialInstantRecovery1",
+          "name": "Simmering",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 3,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_recovery_amount_%_to_recover_instantly",
+              "min": 50,
+              "max": 50
+            },
+            {
+              "id": "local_flask_amount_to_recover_+%",
+              "min": -55,
+              "max": -52
+            },
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": 135,
+              "max": 135
+            }
+          ],
+          "text_template": "50% of Recovery applied Instantly\n(52-55)% reduced Amount Recovered\n135% increased Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Recovery\\ applied\\ Instantly\\n(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered\\n(?P<v2>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ of\\ Recovery\\ applied\\ Instantly$",
+            "^(?P<v1>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Amount\\ Recovered$",
+            "^(?P<v2>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$"
+          ],
+          "tier": 9
+        },
+        {
+          "id": "FlaskIncreasedRecoverySpeed1",
+          "name": "Undiluted",
+          "group": "FlaskRecoverySpeed",
+          "groups": [
+            "FlaskRecoverySpeed"
+          ],
+          "affix": "prefix",
+          "required_level": 1,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 600
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_recovery_speed_+%",
+              "min": 41,
+              "max": 46
+            }
+          ],
+          "text_template": "(41-46)% increased Recovery rate",
+          "text_pattern": "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$",
+          "line_patterns": [
+            "^(?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ increased\\ Recovery\\ rate$"
+          ],
+          "tier": 10
+        }
+      ]
+    }
+  ],
+  "suffixes": [
+    {
+      "group": "FlaskCurseImmunity",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskCurseImmunity1",
+          "name": "of Warding",
+          "group": "FlaskCurseImmunity",
+          "groups": [
+            "FlaskCurseImmunity"
+          ],
+          "affix": "suffix",
+          "required_level": 18,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 3000
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_remove_curses_on_use",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "text_template": "Removes Curses on use",
+          "text_pattern": "^Removes\\ Curses\\ on\\ use$",
+          "line_patterns": [
+            "^Removes\\ Curses\\ on\\ use$"
+          ],
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "group": "FlaskDispellBurning",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskIgniteImmunity4",
+          "name": "of Quenching",
+          "group": "FlaskDispellBurning",
+          "groups": [
+            "FlaskDispellBurning"
+          ],
+          "affix": "suffix",
+          "required_level": 78,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_ignite_immunity_if_ignited_and_remove_burning_s",
+              "min": 15,
+              "max": 17
+            }
+          ],
+          "text_template": "Grants Immunity to Ignite for (15-17) seconds if used while Ignited\nRemoves all Burning when used",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Ignite\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Ignited\\\nRemoves\\ all\\ Burning\\ when\\ used$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Ignite\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Ignited\\\nRemoves\\ all\\ Burning\\ when\\ used$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskIgniteImmunity3_",
+          "name": "of Quelling",
+          "group": "FlaskDispellBurning",
+          "groups": [
+            "FlaskDispellBurning"
+          ],
+          "affix": "suffix",
+          "required_level": 54,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_ignite_immunity_if_ignited_and_remove_burning_s",
+              "min": 12,
+              "max": 14
+            }
+          ],
+          "text_template": "Grants Immunity to Ignite for (12-14) seconds if used while Ignited\nRemoves all Burning when used",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Ignite\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Ignited\\\nRemoves\\ all\\ Burning\\ when\\ used$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Ignite\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Ignited\\\nRemoves\\ all\\ Burning\\ when\\ used$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskIgniteImmunity2_",
+          "name": "of Quashing",
+          "group": "FlaskDispellBurning",
+          "groups": [
+            "FlaskDispellBurning"
+          ],
+          "affix": "suffix",
+          "required_level": 30,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_ignite_immunity_if_ignited_and_remove_burning_s",
+              "min": 9,
+              "max": 11
+            }
+          ],
+          "text_template": "Grants Immunity to Ignite for (9-11) seconds if used while Ignited\nRemoves all Burning when used",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Ignite\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Ignited\\\nRemoves\\ all\\ Burning\\ when\\ used$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Ignite\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Ignited\\\nRemoves\\ all\\ Burning\\ when\\ used$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskIgniteImmunity1",
+          "name": "of Damping",
+          "group": "FlaskDispellBurning",
+          "groups": [
+            "FlaskDispellBurning"
+          ],
+          "affix": "suffix",
+          "required_level": 6,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_ignite_immunity_if_ignited_and_remove_burning_s",
+              "min": 6,
+              "max": 8
+            }
+          ],
+          "text_template": "Grants Immunity to Ignite for (6-8) seconds if used while Ignited\nRemoves all Burning when used",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Ignite\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Ignited\\\nRemoves\\ all\\ Burning\\ when\\ used$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Ignite\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Ignited\\\nRemoves\\ all\\ Burning\\ when\\ used$"
+          ],
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "group": "FlaskDispellChill",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskChillFreezeImmunity4",
+          "name": "of Thawing",
+          "group": "FlaskDispellChill",
+          "groups": [
+            "FlaskDispellChill"
+          ],
+          "affix": "suffix",
+          "required_level": 76,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_chill_or_freeze_immunity_if_chilled_or_frozen_s",
+              "min": 15,
+              "max": 17
+            }
+          ],
+          "text_template": "Grants Immunity to Chill for (15-17) seconds if used while Chilled\nGrants Immunity to Freeze for (15-17) seconds if used while Frozen",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Chill\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Chilled\\\nGrants\\ Immunity\\ to\\ Freeze\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Frozen$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Chill\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Chilled\\\nGrants\\ Immunity\\ to\\ Freeze\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Frozen$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskChillFreezeImmunity3",
+          "name": "of Entropy",
+          "group": "FlaskDispellChill",
+          "groups": [
+            "FlaskDispellChill"
+          ],
+          "affix": "suffix",
+          "required_level": 52,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_chill_or_freeze_immunity_if_chilled_or_frozen_s",
+              "min": 12,
+              "max": 14
+            }
+          ],
+          "text_template": "Grants Immunity to Chill for (12-14) seconds if used while Chilled\nGrants Immunity to Freeze for (12-14) seconds if used while Frozen",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Chill\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Chilled\\\nGrants\\ Immunity\\ to\\ Freeze\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Frozen$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Chill\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Chilled\\\nGrants\\ Immunity\\ to\\ Freeze\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Frozen$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskChillFreezeImmunity2",
+          "name": "of Thermodynamics",
+          "group": "FlaskDispellChill",
+          "groups": [
+            "FlaskDispellChill"
+          ],
+          "affix": "suffix",
+          "required_level": 28,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_chill_or_freeze_immunity_if_chilled_or_frozen_s",
+              "min": 9,
+              "max": 11
+            }
+          ],
+          "text_template": "Grants Immunity to Chill for (9-11) seconds if used while Chilled\nGrants Immunity to Freeze for (9-11) seconds if used while Frozen",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Chill\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Chilled\\\nGrants\\ Immunity\\ to\\ Freeze\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Frozen$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Chill\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Chilled\\\nGrants\\ Immunity\\ to\\ Freeze\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Frozen$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskChillFreezeImmunity1",
+          "name": "of Convection",
+          "group": "FlaskDispellChill",
+          "groups": [
+            "FlaskDispellChill"
+          ],
+          "affix": "suffix",
+          "required_level": 4,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_chill_or_freeze_immunity_if_chilled_or_frozen_s",
+              "min": 6,
+              "max": 8
+            }
+          ],
+          "text_template": "Grants Immunity to Chill for (6-8) seconds if used while Chilled\nGrants Immunity to Freeze for (6-8) seconds if used while Frozen",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Chill\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Chilled\\\nGrants\\ Immunity\\ to\\ Freeze\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Frozen$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Chill\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Chilled\\\nGrants\\ Immunity\\ to\\ Freeze\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Frozen$"
+          ],
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "group": "FlaskDispellPoison",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskPoisonImmunity4",
+          "name": "of the Antidote",
+          "group": "FlaskDispellPoison",
+          "groups": [
+            "FlaskDispellPoison"
+          ],
+          "affix": "suffix",
+          "required_level": 82,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_poison_immunity_if_poisoned_s",
+              "min": 15,
+              "max": 17
+            }
+          ],
+          "text_template": "Grants Immunity to Poison for (15-17) seconds if used while Poisoned",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Poison\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Poisoned$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Poison\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Poisoned$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskPoisonImmunity3",
+          "name": "of the Cure",
+          "group": "FlaskDispellPoison",
+          "groups": [
+            "FlaskDispellPoison"
+          ],
+          "affix": "suffix",
+          "required_level": 60,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_poison_immunity_if_poisoned_s",
+              "min": 12,
+              "max": 14
+            }
+          ],
+          "text_template": "Grants Immunity to Poison for (12-14) seconds if used while Poisoned",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Poison\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Poisoned$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Poison\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Poisoned$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskPoisonImmunity2",
+          "name": "of the Remedy",
+          "group": "FlaskDispellPoison",
+          "groups": [
+            "FlaskDispellPoison"
+          ],
+          "affix": "suffix",
+          "required_level": 38,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_poison_immunity_if_poisoned_s",
+              "min": 9,
+              "max": 11
+            }
+          ],
+          "text_template": "Grants Immunity to Poison for (9-11) seconds if used while Poisoned",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Poison\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Poisoned$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Poison\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Poisoned$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskPoisonImmunity1__",
+          "name": "of the Antitoxin",
+          "group": "FlaskDispellPoison",
+          "groups": [
+            "FlaskDispellPoison"
+          ],
+          "affix": "suffix",
+          "required_level": 16,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_poison_immunity_if_poisoned_s",
+              "min": 6,
+              "max": 8
+            }
+          ],
+          "text_template": "Grants Immunity to Poison for (6-8) seconds if used while Poisoned",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Poison\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Poisoned$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Poison\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Poisoned$"
+          ],
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "group": "FlaskRemovesBleeding",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskBleedCorruptingBloodImmunity4_",
+          "name": "of Assuaging",
+          "group": "FlaskRemovesBleeding",
+          "groups": [
+            "FlaskRemovesBleeding"
+          ],
+          "affix": "suffix",
+          "required_level": 80,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_bleeding_immunity_if_bleeding_and_remove_corrupted_blood_s",
+              "min": 15,
+              "max": 17
+            }
+          ],
+          "text_template": "Grants Immunity to Bleeding for (15-17) seconds if used while Bleeding\nGrants Immunity to Corrupted Blood for (15-17) seconds if used while affected by Corrupted Blood",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Bleeding\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Bleeding\\\nGrants\\ Immunity\\ to\\ Corrupted\\ Blood\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ affected\\ by\\ Corrupted\\ Blood$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Bleeding\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Bleeding\\\nGrants\\ Immunity\\ to\\ Corrupted\\ Blood\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ affected\\ by\\ Corrupted\\ Blood$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskBleedCorruptingBloodImmunity3______",
+          "name": "of Allaying",
+          "group": "FlaskRemovesBleeding",
+          "groups": [
+            "FlaskRemovesBleeding"
+          ],
+          "affix": "suffix",
+          "required_level": 56,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_bleeding_immunity_if_bleeding_and_remove_corrupted_blood_s",
+              "min": 12,
+              "max": 14
+            }
+          ],
+          "text_template": "Grants Immunity to Bleeding for (12-14) seconds if used while Bleeding\nGrants Immunity to Corrupted Blood for (12-14) seconds if used while affected by Corrupted Blood",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Bleeding\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Bleeding\\\nGrants\\ Immunity\\ to\\ Corrupted\\ Blood\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ affected\\ by\\ Corrupted\\ Blood$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Bleeding\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Bleeding\\\nGrants\\ Immunity\\ to\\ Corrupted\\ Blood\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ affected\\ by\\ Corrupted\\ Blood$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskBleedCorruptingBloodImmunity2",
+          "name": "of Alleviation",
+          "group": "FlaskRemovesBleeding",
+          "groups": [
+            "FlaskRemovesBleeding"
+          ],
+          "affix": "suffix",
+          "required_level": 32,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_bleeding_immunity_if_bleeding_and_remove_corrupted_blood_s",
+              "min": 9,
+              "max": 11
+            }
+          ],
+          "text_template": "Grants Immunity to Bleeding for (9-11) seconds if used while Bleeding\nGrants Immunity to Corrupted Blood for (9-11) seconds if used while affected by Corrupted Blood",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Bleeding\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Bleeding\\\nGrants\\ Immunity\\ to\\ Corrupted\\ Blood\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ affected\\ by\\ Corrupted\\ Blood$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Bleeding\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Bleeding\\\nGrants\\ Immunity\\ to\\ Corrupted\\ Blood\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ affected\\ by\\ Corrupted\\ Blood$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskBleedCorruptingBloodImmunity1",
+          "name": "of Sealing",
+          "group": "FlaskRemovesBleeding",
+          "groups": [
+            "FlaskRemovesBleeding"
+          ],
+          "affix": "suffix",
+          "required_level": 8,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_bleeding_immunity_if_bleeding_and_remove_corrupted_blood_s",
+              "min": 6,
+              "max": 8
+            }
+          ],
+          "text_template": "Grants Immunity to Bleeding for (6-8) seconds if used while Bleeding\nGrants Immunity to Corrupted Blood for (6-8) seconds if used while affected by Corrupted Blood",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Bleeding\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Bleeding\\\nGrants\\ Immunity\\ to\\ Corrupted\\ Blood\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ affected\\ by\\ Corrupted\\ Blood$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Bleeding\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Bleeding\\\nGrants\\ Immunity\\ to\\ Corrupted\\ Blood\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ affected\\ by\\ Corrupted\\ Blood$"
+          ],
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "group": "FlaskRemovesShock",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "FlaskShockImmunity4_",
+          "name": "of the Dielectric",
+          "group": "FlaskRemovesShock",
+          "groups": [
+            "FlaskRemovesShock"
+          ],
+          "affix": "suffix",
+          "required_level": 78,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_shock_immunity_if_shocked_s",
+              "min": 15,
+              "max": 17
+            }
+          ],
+          "text_template": "Grants Immunity to Shock for (15-17) seconds if used while Shocked",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Shock\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Shocked$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Shock\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Shocked$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "FlaskShockImmunity3",
+          "name": "of Insulation",
+          "group": "FlaskRemovesShock",
+          "groups": [
+            "FlaskRemovesShock"
+          ],
+          "affix": "suffix",
+          "required_level": 54,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_shock_immunity_if_shocked_s",
+              "min": 12,
+              "max": 14
+            }
+          ],
+          "text_template": "Grants Immunity to Shock for (12-14) seconds if used while Shocked",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Shock\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Shocked$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Shock\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Shocked$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "FlaskShockImmunity2",
+          "name": "of Grounding",
+          "group": "FlaskRemovesShock",
+          "groups": [
+            "FlaskRemovesShock"
+          ],
+          "affix": "suffix",
+          "required_level": 30,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_shock_immunity_if_shocked_s",
+              "min": 9,
+              "max": 11
+            }
+          ],
+          "text_template": "Grants Immunity to Shock for (9-11) seconds if used while Shocked",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Shock\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Shocked$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Shock\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Shocked$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "FlaskShockImmunity1",
+          "name": "of Earthing",
+          "group": "FlaskRemovesShock",
+          "groups": [
+            "FlaskRemovesShock"
+          ],
+          "affix": "suffix",
+          "required_level": 6,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_shock_immunity_if_shocked_s",
+              "min": 6,
+              "max": 8
+            }
+          ],
+          "text_template": "Grants Immunity to Shock for (6-8) seconds if used while Shocked",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Shock\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Shocked$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Shock\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Shocked$"
+          ],
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "group": "LocalFlaskImmuneToHinder",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "LocalFlaskImmuneToMaimAndHinder4",
+          "name": "of Liberation",
+          "group": "LocalFlaskImmuneToHinder",
+          "groups": [
+            "LocalFlaskImmuneToHinder"
+          ],
+          "affix": "suffix",
+          "required_level": 82,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_hinder_for_x_seconds_if_hindered",
+              "min": 15,
+              "max": 17
+            },
+            {
+              "id": "local_flask_immune_to_maim_for_x_seconds_if_maimed",
+              "min": 15,
+              "max": 17
+            }
+          ],
+          "text_template": "Grants Immunity to Hinder for (15-17) seconds if used while Hindered\nGrants Immunity to Maim for (15-17) seconds if used while Maimed",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Hinder\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Hindered\\nGrants\\ Immunity\\ to\\ Maim\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Maimed$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Hinder\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Hindered$",
+            "^Grants\\ Immunity\\ to\\ Maim\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Maimed$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "LocalFlaskImmuneToMaimAndHinder3",
+          "name": "of Freedom",
+          "group": "LocalFlaskImmuneToHinder",
+          "groups": [
+            "LocalFlaskImmuneToHinder"
+          ],
+          "affix": "suffix",
+          "required_level": 60,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_hinder_for_x_seconds_if_hindered",
+              "min": 12,
+              "max": 14
+            },
+            {
+              "id": "local_flask_immune_to_maim_for_x_seconds_if_maimed",
+              "min": 12,
+              "max": 14
+            }
+          ],
+          "text_template": "Grants Immunity to Hinder for (12-14) seconds if used while Hindered\nGrants Immunity to Maim for (12-14) seconds if used while Maimed",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Hinder\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Hindered\\nGrants\\ Immunity\\ to\\ Maim\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Maimed$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Hinder\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Hindered$",
+            "^Grants\\ Immunity\\ to\\ Maim\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Maimed$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "LocalFlaskImmuneToMaimAndHinder2",
+          "name": "of Motion",
+          "group": "LocalFlaskImmuneToHinder",
+          "groups": [
+            "LocalFlaskImmuneToHinder"
+          ],
+          "affix": "suffix",
+          "required_level": 38,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_hinder_for_x_seconds_if_hindered",
+              "min": 9,
+              "max": 11
+            },
+            {
+              "id": "local_flask_immune_to_maim_for_x_seconds_if_maimed",
+              "min": 9,
+              "max": 11
+            }
+          ],
+          "text_template": "Grants Immunity to Hinder for (9-11) seconds if used while Hindered\nGrants Immunity to Maim for (9-11) seconds if used while Maimed",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Hinder\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Hindered\\nGrants\\ Immunity\\ to\\ Maim\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Maimed$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Hinder\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Hindered$",
+            "^Grants\\ Immunity\\ to\\ Maim\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Maimed$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "LocalFlaskImmuneToMaimAndHinder1",
+          "name": "of Movement",
+          "group": "LocalFlaskImmuneToHinder",
+          "groups": [
+            "LocalFlaskImmuneToHinder"
+          ],
+          "affix": "suffix",
+          "required_level": 16,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_immune_to_hinder_for_x_seconds_if_hindered",
+              "min": 6,
+              "max": 8
+            },
+            {
+              "id": "local_flask_immune_to_maim_for_x_seconds_if_maimed",
+              "min": 6,
+              "max": 8
+            }
+          ],
+          "text_template": "Grants Immunity to Hinder for (6-8) seconds if used while Hindered\nGrants Immunity to Maim for (6-8) seconds if used while Maimed",
+          "text_pattern": "^Grants\\ Immunity\\ to\\ Hinder\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Hindered\\nGrants\\ Immunity\\ to\\ Maim\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Maimed$",
+          "line_patterns": [
+            "^Grants\\ Immunity\\ to\\ Hinder\\ for\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Hindered$",
+            "^Grants\\ Immunity\\ to\\ Maim\\ for\\ (?P<v1>[+-]?\\d+(?:\\.\\d+)?)\\ seconds\\ if\\ used\\ while\\ Maimed$"
+          ],
+          "tier": 4
+        }
+      ]
+    },
+    {
+      "group": "LocalManaFlaskHinderNearbyEnemies",
+      "affix": "suffix",
+      "source": "natural",
+      "influence": null,
+      "placeholder": false,
+      "tiers": [
+        {
+          "id": "LocalManaFlaskHinderNearbyEnemies4",
+          "name": "of Restraint",
+          "group": "LocalManaFlaskHinderNearbyEnemies",
+          "groups": [
+            "LocalManaFlaskHinderNearbyEnemies"
+          ],
+          "affix": "suffix",
+          "required_level": 84,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "life_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_hinder_nearby_enemies_%_for_4_seconds_if_not_on_full_mana",
+              "min": 35,
+              "max": 40
+            }
+          ],
+          "text_template": "Hinders Enemies within 3 metres with (35-40)% reduced Movement Speed if used while not on Full Mana",
+          "text_pattern": "^Hinders\\ Enemies\\ within\\ 3\\ metres\\ with\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Movement\\ Speed\\ if\\ used\\ while\\ not\\ on\\ Full\\ Mana$",
+          "line_patterns": [
+            "^Hinders\\ Enemies\\ within\\ 3\\ metres\\ with\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Movement\\ Speed\\ if\\ used\\ while\\ not\\ on\\ Full\\ Mana$"
+          ],
+          "tier": 1
+        },
+        {
+          "id": "LocalManaFlaskHinderNearbyEnemies3",
+          "name": "of Occlusion",
+          "group": "LocalManaFlaskHinderNearbyEnemies",
+          "groups": [
+            "LocalManaFlaskHinderNearbyEnemies"
+          ],
+          "affix": "suffix",
+          "required_level": 66,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "life_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_hinder_nearby_enemies_%_for_4_seconds_if_not_on_full_mana",
+              "min": 29,
+              "max": 34
+            }
+          ],
+          "text_template": "Hinders Enemies within 3 metres with (29-34)% reduced Movement Speed if used while not on Full Mana",
+          "text_pattern": "^Hinders\\ Enemies\\ within\\ 3\\ metres\\ with\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Movement\\ Speed\\ if\\ used\\ while\\ not\\ on\\ Full\\ Mana$",
+          "line_patterns": [
+            "^Hinders\\ Enemies\\ within\\ 3\\ metres\\ with\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Movement\\ Speed\\ if\\ used\\ while\\ not\\ on\\ Full\\ Mana$"
+          ],
+          "tier": 2
+        },
+        {
+          "id": "LocalManaFlaskHinderNearbyEnemies2",
+          "name": "of Obstruction",
+          "group": "LocalManaFlaskHinderNearbyEnemies",
+          "groups": [
+            "LocalManaFlaskHinderNearbyEnemies"
+          ],
+          "affix": "suffix",
+          "required_level": 48,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "life_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_hinder_nearby_enemies_%_for_4_seconds_if_not_on_full_mana",
+              "min": 23,
+              "max": 28
+            }
+          ],
+          "text_template": "Hinders Enemies within 3 metres with (23-28)% reduced Movement Speed if used while not on Full Mana",
+          "text_pattern": "^Hinders\\ Enemies\\ within\\ 3\\ metres\\ with\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Movement\\ Speed\\ if\\ used\\ while\\ not\\ on\\ Full\\ Mana$",
+          "line_patterns": [
+            "^Hinders\\ Enemies\\ within\\ 3\\ metres\\ with\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Movement\\ Speed\\ if\\ used\\ while\\ not\\ on\\ Full\\ Mana$"
+          ],
+          "tier": 3
+        },
+        {
+          "id": "LocalManaFlaskHinderNearbyEnemies1_",
+          "name": "of Interference",
+          "group": "LocalManaFlaskHinderNearbyEnemies",
+          "groups": [
+            "LocalManaFlaskHinderNearbyEnemies"
+          ],
+          "affix": "suffix",
+          "required_level": 30,
+          "domain": "flask",
+          "source": "natural",
+          "influence": null,
+          "is_essence_only": false,
+          "placeholder": false,
+          "spawn_weights": [
+            {
+              "tag": "life_flask",
+              "weight": 0
+            },
+            {
+              "tag": "utility_flask",
+              "weight": 0
+            },
+            {
+              "tag": "default",
+              "weight": 750
+            }
+          ],
+          "stats": [
+            {
+              "id": "local_flask_hinder_nearby_enemies_%_for_4_seconds_if_not_on_full_mana",
+              "min": 17,
+              "max": 22
+            }
+          ],
+          "text_template": "Hinders Enemies within 3 metres with (17-22)% reduced Movement Speed if used while not on Full Mana",
+          "text_pattern": "^Hinders\\ Enemies\\ within\\ 3\\ metres\\ with\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Movement\\ Speed\\ if\\ used\\ while\\ not\\ on\\ Full\\ Mana$",
+          "line_patterns": [
+            "^Hinders\\ Enemies\\ within\\ 3\\ metres\\ with\\ (?P<v0>[+-]?\\d+(?:\\.\\d+)?)%\\ reduced\\ Movement\\ Speed\\ if\\ used\\ while\\ not\\ on\\ Full\\ Mana$"
+          ],
+          "tier": 4
+        }
+      ]
+    }
+  ]
+}

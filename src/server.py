@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Standard-library HTTP server exposing the PoECraft API and static web UI."""
+
+from __future__ import annotations
+
+import argparse
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import mimetypes
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+
+from src.catalog import Catalog
+from src.parser import parse_item_text
+from src.pool import compute_mod_pool
+
+
+class PoECraftApp:
+    """Application controller handling API routes independently of sockets."""
+
+    def __init__(self, schemas_dir: Path | str = Path("schemas"), web_dir: Path | str = Path("web")) -> None:
+        self.catalog = Catalog(schemas_dir=schemas_dir)
+        self.web_dir = Path(web_dir)
+
+    def handle_get_api(self, path: str, query: dict[str, list[str]]) -> tuple[int, dict[str, Any]]:
+        if path == "/api/catalog":
+            return HTTPStatus.OK, self.catalog.index
+
+        if path == "/api/bases":
+            item_class = (query.get("item_class") or [None])[0]
+            if item_class:
+                try:
+                    resolved = self.catalog.resolve_item_class(item_class)
+                    if not resolved:
+                        raise KeyError(item_class)
+                    return HTTPStatus.OK, self.catalog.bases_data["classes"][resolved]
+                except KeyError:
+                    return HTTPStatus.NOT_FOUND, {"error": f"Unknown item_class: {item_class}"}
+            return HTTPStatus.OK, self.catalog.bases_data
+
+        if path == "/api/mods":
+            item_class = (query.get("item_class") or [None])[0]
+            if not item_class:
+                return HTTPStatus.BAD_REQUEST, {"error": "Missing item_class query parameter."}
+            try:
+                return HTTPStatus.OK, self.catalog.get_mods(item_class)
+            except KeyError:
+                return HTTPStatus.NOT_FOUND, {"error": f"Unknown item_class: {item_class}"}
+
+        return HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {path}"}
+
+    def handle_post_api(self, path: str, payload: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+        if path == "/api/parse":
+            text = str(payload.get("text", ""))
+            sources = payload.get("sources")
+            try:
+                parsed = parse_item_text(text, self.catalog)
+                pool = compute_mod_pool(
+                    self.catalog,
+                    item_class=parsed["item_class"],
+                    base_name=parsed["base_name"],
+                    tags=parsed["tags"],
+                    item_level=parsed["item_level"],
+                    influences=parsed["influences"],
+                    prefixes=parsed["prefixes"],
+                    suffixes=parsed["suffixes"],
+                    allowed_sources=sources,
+                )
+                return HTTPStatus.OK, {"item": parsed, "pool": pool}
+            except (ValueError, KeyError) as exc:
+                return HTTPStatus.BAD_REQUEST, {"error": str(exc)}
+
+        if path == "/api/pool":
+            item_class = payload.get("item_class")
+            if not item_class:
+                return HTTPStatus.BAD_REQUEST, {"error": "Missing item_class."}
+            try:
+                pool = compute_mod_pool(
+                    self.catalog,
+                    item_class=str(item_class),
+                    base_name=payload.get("base_name"),
+                    tags=payload.get("tags"),
+                    item_level=int(payload.get("item_level", 86)),
+                    influences=payload.get("influences") or [],
+                    prefixes=payload.get("prefixes") or [],
+                    suffixes=payload.get("suffixes") or [],
+                    allowed_sources=payload.get("sources"),
+                )
+                return HTTPStatus.OK, pool
+            except (ValueError, KeyError) as exc:
+                return HTTPStatus.BAD_REQUEST, {"error": str(exc)}
+
+        return HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint: {path}"}
+
+
+def make_handler(app: PoECraftApp) -> type[BaseHTTPRequestHandler]:
+    class Handler(BaseHTTPRequestHandler):
+        def _send_json(self, status: int, data: dict[str, Any]) -> None:
+            body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _serve_static(self, req_path: str) -> None:
+            rel = "index.html" if req_path in {"", "/"} else req_path.lstrip("/")
+            target = (app.web_dir / rel).resolve()
+            web_root = app.web_dir.resolve()
+            if not str(target).startswith(str(web_root)) or not target.is_file():
+                self.send_error(HTTPStatus.NOT_FOUND, "File not found")
+                return
+            mime, _ = mimetypes.guess_type(str(target))
+            content = target.read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", mime or "application/octet-stream")
+            self.send_header("Content-Length", str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+
+        def do_GET(self) -> None:  # noqa: N802
+            parsed = urlparse(self.path)
+            if parsed.path.startswith("/api/"):
+                status, data = app.handle_get_api(parsed.path, parse_qs(parsed.query))
+                self._send_json(status, data)
+                return
+            self._serve_static(parsed.path)
+
+        def do_POST(self) -> None:  # noqa: N802
+            parsed = urlparse(self.path)
+            if not parsed.path.startswith("/api/"):
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Not found"})
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            raw_body = self.rfile.read(length) if length > 0 else b"{}"
+            try:
+                payload = json.loads(raw_body.decode("utf-8"))
+            except json.JSONDecodeError:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid JSON body"})
+                return
+            status, data = app.handle_post_api(parsed.path, payload)
+            self._send_json(status, data)
+
+        def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+            return
+
+    return Handler
+
+
+def create_server(
+    host: str = "127.0.0.1",
+    port: int = 8000,
+    schemas_dir: Path | str = Path("schemas"),
+    web_dir: Path | str = Path("web"),
+) -> ThreadingHTTPServer:
+    app = PoECraftApp(schemas_dir=schemas_dir, web_dir=web_dir)
+    return ThreadingHTTPServer((host, port), make_handler(app))
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run PoECraft local HTTP server.")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--schemas-dir", type=Path, default=Path("schemas"))
+    parser.add_argument("--web-dir", type=Path, default=Path("web"))
+    args = parser.parse_args(argv)
+
+    server = create_server(
+        host=args.host,
+        port=args.port,
+        schemas_dir=args.schemas_dir,
+        web_dir=args.web_dir,
+    )
+    print(f"PoECraft server listening on http://{args.host}:{args.port}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

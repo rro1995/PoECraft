@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoECraft — Simulador e Analisador PoE 1</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>PoECraft</h1>
+      <span class="subtitle">Catálogo dinâmico PoE 1 (RePoE)</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button id="tab-paste" class="tab active" data-mode="paste" role="tab" aria-selected="true">
+        Colar Ctrl+C
+      </button>
+      <button id="tab-builder" class="tab" data-mode="builder" role="tab" aria-selected="false">
+        Montar item
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- MODO 1: COLAR CTRL+C -->
+    <section id="mode-paste" class="panel">
+      <div class="panel-header">
+        <h2>Colar item do jogo (Ctrl+C)</h2>
+        <div class="sample-buttons">
+          <button class="btn-secondary" data-sample="sword">Exemplo Espada (3/3)</button>
+          <button class="btn-secondary" data-sample="jewel">Exemplo Joia (2/2)</button>
+          <button class="btn-secondary" data-sample="flask">Exemplo Flask (1/1)</button>
+        </div>
+      </div>
+
+      <textarea
+        id="paste-input"
+        rows="10"
+        placeholder="Cole aqui o texto copiado com Ctrl+C no Path of Exile 1..."
+      ></textarea>
+
+      <div class="actions-row">
+        <button id="btn-parse" class="btn-primary">Analisar Item</button>
+        <button id="btn-clear-paste" class="btn-secondary">Limpar</button>
+      </div>
+
+      <div id="paste-error" class="alert-error hidden"></div>
+
+      <div id="paste-result" class="result-grid hidden">
+        <div class="card">
+          <h3>Item Detectado</h3>
+          <div id="paste-item-summary"></div>
+          <div class="affix-columns">
+            <div>
+              <h4>Prefixos (<span id="paste-prefix-count">0/3</span>)</h4>
+              <ul id="paste-prefixes" class="mod-list"></ul>
+            </div>
+            <div>
+              <h4>Sufixos (<span id="paste-suffix-count">0/3</span>)</h4>
+              <ul id="paste-suffixes" class="mod-list"></ul>
+            </div>
+          </div>
+          <div id="paste-warnings"></div>
+        </div>
+
+        <div class="card">
+          <h3>Pool Disponível</h3>
+          <div id="paste-pool-view" class="pool-columns"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODO 2: MONTAR ITEM -->
+    <section id="mode-builder" class="panel hidden">
+      <div class="panel-header">
+        <h2>Montar item manualmente</h2>
+        <span id="builder-limits-badge" class="badge">Limites: 3P / 3S</span>
+      </div>
+
+      <div class="controls-grid">
+        <label class="field">
+          <span>Classe (item_class)</span>
+          <select id="builder-class"></select>
+        </label>
+
+        <label class="field">
+          <span>Base</span>
+          <select id="builder-base"></select>
+        </label>
+
+        <label class="field">
+          <span>Item Level</span>
+          <input id="builder-ilvl" type="number" min="1" max="100" value="86" />
+        </label>
+      </div>
+
+      <div class="filters-row">
+        <div class="filter-group" id="influences-container">
+          <span class="filter-title">Influências:</span>
+          <label><input type="checkbox" name="influence" value="shaper" /> Shaper</label>
+          <label><input type="checkbox" name="influence" value="elder" /> Elder</label>
+          <label><input type="checkbox" name="influence" value="crusader" /> Crusader</label>
+          <label><input type="checkbox" name="influence" value="redeemer" /> Redeemer</label>
+          <label><input type="checkbox" name="influence" value="hunter" /> Hunter</label>
+          <label><input type="checkbox" name="influence" value="warlord" /> Warlord</label>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-title">Fontes:</span>
+          <label><input type="checkbox" name="source" value="natural" checked /> Natural</label>
+          <label><input type="checkbox" name="source" value="influence" checked /> Influência</label>
+          <label><input type="checkbox" name="source" value="essence" /> Essência</label>
+          <label><input type="checkbox" name="source" value="fossil" /> Fóssil</label>
+          <label><input type="checkbox" name="source" value="veiled" /> Veiled</label>
+          <label><input type="checkbox" name="source" value="bench" /> Bench</label>
+          <label><input type="checkbox" name="source" value="harvest" /> Harvest</label>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="card">
+          <div class="card-header-inline">
+            <h3>Mods Selecionados</h3>
+            <button id="btn-reset-builder" class="btn-secondary">Resetar Mods</button>
+          </div>
+          <div class="affix-columns">
+            <div>
+              <h4>Prefixos (<span id="builder-prefix-count">0/3</span>)</h4>
+              <ul id="builder-selected-prefixes" class="mod-list"></ul>
+            </div>
+            <div>
+              <h4>Sufixos (<span id="builder-suffix-count">0/3</span>)</h4>
+              <ul id="builder-selected-suffixes" class="mod-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Pool Disponível (clique em um tier para adicionar)</h3>
+          <div id="builder-pool-view" class="pool-columns"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

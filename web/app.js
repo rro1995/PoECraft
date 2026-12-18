@@ -1,0 +1,426 @@
+(() => {
+  const CATEGORY_LABELS = {
+    weapon: "Armas (3P / 3S)",
+    armour: "Armaduras & Off-hands (3P / 3S)",
+    accessory: "Acessórios (3P / 3S)",
+    jewel: "Joias (2P / 2S)",
+    flask: "Flasks & Tinctures (1P / 1S)",
+  };
+
+  const SAMPLES = {
+    sword: `Item Class: One Hand Swords
+Rarity: Rare
+Bramble Bite
+Eternal Sword
+--------
+Item Level: 84
+--------
+175% increased Physical Damage
+Adds 28 to 50 Physical Damage
+26% increased Attack Speed
+--------
+Shaper Item`,
+    jewel: `Item Class: Jewels
+Rarity: Rare
+Gale Shard
+Crimson Jewel
+--------
+Item Level: 83
+--------
+7% increased maximum Life
++11% to Global Critical Strike Multiplier`,
+    flask: `Item Class: Utility Flasks
+Rarity: Magic
+Experimenter's Quicksilver Flask of the Cheetah
+--------
+Item Level: 85
+--------
+36% increased Duration
+13% increased Movement Speed during Effect`,
+  };
+
+  const state = {
+    catalog: null,
+    basesByClass: {},
+    selectedClass: null,
+    selectedBase: null,
+    ilvl: 86,
+    influences: [],
+    sources: ["natural", "influence"],
+    selectedPrefixes: [],
+    selectedSuffixes: [],
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  async function apiGet(url) {
+    const res = await fetch(url);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  async function apiPost(url, body) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  function switchMode(mode) {
+    document.querySelectorAll(".tab").forEach((btn) => {
+      const active = btn.dataset.mode === mode;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    $("mode-paste").classList.toggle("hidden", mode !== "paste");
+    $("mode-builder").classList.toggle("hidden", mode !== "builder");
+  }
+
+  function renderPool(container, pool, interactive) {
+    container.innerHTML = "";
+    const sides = [
+      {
+        title: `Prefixos abertos (${pool.open_prefixes}/${pool.max_prefixes})`,
+        cls: "prefix-title",
+        groups: pool.available_prefixes,
+        affix: "prefix",
+        canAdd: pool.open_prefixes > 0,
+      },
+      {
+        title: `Sufixos abertos (${pool.open_suffixes}/${pool.max_suffixes})`,
+        cls: "suffix-title",
+        groups: pool.available_suffixes,
+        affix: "suffix",
+        canAdd: pool.open_suffixes > 0,
+      },
+    ];
+
+    sides.forEach((side) => {
+      const col = document.createElement("div");
+      const h4 = document.createElement("h4");
+      h4.className = side.cls;
+      h4.textContent = side.title;
+      col.appendChild(h4);
+
+      if (!side.groups.length) {
+        const empty = document.createElement("p");
+        empty.className = "mod-meta";
+        empty.textContent = side.canAdd
+          ? "Nenhum mod elegível com os filtros atuais."
+          : "Limite máximo atingido para esta classe.";
+        col.appendChild(empty);
+      } else {
+        side.groups.forEach((grp) => {
+          const box = document.createElement("div");
+          box.className = "pool-group";
+
+          const header = document.createElement("div");
+          header.className = "pool-group-header";
+          const sourceLabel = grp.influence ? `${grp.source}:${grp.influence}` : grp.source;
+          header.innerHTML = `<span>${grp.group} (${sourceLabel})</span><span>${grp.chance_pct}%</span>`;
+          box.appendChild(header);
+
+          grp.tiers.forEach((tier) => {
+            if (interactive) {
+              const btn = document.createElement("button");
+              btn.className = "btn-tier";
+              btn.disabled = !side.canAdd;
+              btn.innerHTML = `<span>T${tier.tier} (ilvl ${tier.required_level}) — ${tier.text_template}</span><span>${tier.chance_pct}%</span>`;
+              btn.addEventListener("click", () => addBuilderMod(side.affix, grp, tier));
+              box.appendChild(btn);
+            } else {
+              const row = document.createElement("div");
+              row.className = "mod-meta";
+              row.textContent = `T${tier.tier} (ilvl ${tier.required_level}) — ${tier.text_template} [${tier.chance_pct}%]`;
+              box.appendChild(row);
+            }
+          });
+          col.appendChild(box);
+        });
+      }
+      container.appendChild(col);
+    });
+  }
+
+  // --- MODO PASTE ---
+  async function handleParse() {
+    const text = $("paste-input").value.trim();
+    const errBox = $("paste-error");
+    const resultBox = $("paste-result");
+    errBox.classList.add("hidden");
+
+    if (!text) {
+      errBox.textContent = "Cole o texto de um item antes de analisar.";
+      errBox.classList.remove("hidden");
+      resultBox.classList.add("hidden");
+      return;
+    }
+
+    try {
+      const data = await apiPost("/api/parse", { text });
+      const { item, pool } = data;
+
+      $("paste-item-summary").innerHTML = `
+        <p><strong>${item.name || item.base_name}</strong> (${item.base_name})</p>
+        <p class="mod-meta">
+          Classe: <strong>${item.item_class}</strong> |
+          Raridade: ${item.rarity} |
+          ilvl: ${item.item_level} |
+          Influências: ${item.influences.length ? item.influences.join(", ") : "Nenhuma"}
+        </p>
+      `;
+
+      $("paste-prefix-count").textContent = `${item.prefixes.length}/${item.max_prefixes}`;
+      $("paste-suffix-count").textContent = `${item.suffixes.length}/${item.max_suffixes}`;
+
+      const renderList = (ul, mods) => {
+        ul.innerHTML = "";
+        if (!mods.length) {
+          ul.innerHTML = `<li class="mod-meta">Nenhum</li>`;
+          return;
+        }
+        mods.forEach((m) => {
+          const li = document.createElement("li");
+          li.className = "mod-item";
+          li.innerHTML = `<div>${m.text}<span class="mod-meta">T${m.tier} · ${m.name} · ${m.source}</span></div>`;
+          ul.appendChild(li);
+        });
+      };
+
+      renderList($("paste-prefixes"), item.prefixes);
+      renderList($("paste-suffixes"), item.suffixes);
+
+      const warnContainer = $("paste-warnings");
+      warnContainer.innerHTML = "";
+      const notes = [...(item.warnings || [])];
+      if (item.unmatched_lines && item.unmatched_lines.length) {
+        notes.push(`Linhas não reconhecidas: ${item.unmatched_lines.join(" | ")}`);
+      }
+      if (notes.length) {
+        const div = document.createElement("div");
+        div.className = "warning-box";
+        div.textContent = notes.join(" — ");
+        warnContainer.appendChild(div);
+      }
+
+      renderPool($("paste-pool-view"), pool, false);
+      resultBox.classList.remove("hidden");
+    } catch (err) {
+      errBox.textContent = err.message;
+      errBox.classList.remove("hidden");
+      resultBox.classList.add("hidden");
+    }
+  }
+
+  // --- MODO BUILDER ---
+  function getCurrentClassMeta() {
+    return state.catalog?.classes?.[state.selectedClass] || null;
+  }
+
+  function renderSelectedMods() {
+    const meta = getCurrentClassMeta();
+    const maxP = meta ? meta.max_prefixes : 3;
+    const maxS = meta ? meta.max_suffixes : 3;
+
+    $("builder-limits-badge").textContent = `Limites: ${maxP}P / ${maxS}S`;
+    $("builder-prefix-count").textContent = `${state.selectedPrefixes.length}/${maxP}`;
+    $("builder-suffix-count").textContent = `${state.selectedSuffixes.length}/${maxS}`;
+
+    const draw = (ul, list, affix) => {
+      ul.innerHTML = "";
+      if (!list.length) {
+        ul.innerHTML = `<li class="mod-meta">Nenhum selecionado</li>`;
+        return;
+      }
+      list.forEach((mod, idx) => {
+        const li = document.createElement("li");
+        li.className = "mod-item";
+        const info = document.createElement("div");
+        info.innerHTML = `${mod.text_template}<span class="mod-meta">T${mod.tier} · ${mod.name} · ${mod.group}</span>`;
+        const btn = document.createElement("button");
+        btn.className = "btn-remove";
+        btn.textContent = "Remover";
+        btn.addEventListener("click", () => {
+          list.splice(idx, 1);
+          renderSelectedMods();
+          refreshBuilderPool();
+        });
+        li.appendChild(info);
+        li.appendChild(btn);
+        ul.appendChild(li);
+      });
+    };
+
+    draw($("builder-selected-prefixes"), state.selectedPrefixes, "prefix");
+    draw($("builder-selected-suffixes"), state.selectedSuffixes, "suffix");
+  }
+
+  function addBuilderMod(affix, grp, tier) {
+    const meta = getCurrentClassMeta();
+    if (!meta) return;
+    if (affix === "prefix") {
+      if (state.selectedPrefixes.length >= meta.max_prefixes) return;
+      state.selectedPrefixes.push({ ...tier, group: grp.group });
+    } else {
+      if (state.selectedSuffixes.length >= meta.max_suffixes) return;
+      state.selectedSuffixes.push({ ...tier, group: grp.group });
+    }
+    renderSelectedMods();
+    refreshBuilderPool();
+  }
+
+  async function refreshBuilderPool() {
+    if (!state.selectedClass) return;
+    const pool = await apiPost("/api/pool", {
+      item_class: state.selectedClass,
+      base_name: state.selectedBase,
+      item_level: state.ilvl,
+      influences: state.influences,
+      prefixes: state.selectedPrefixes,
+      suffixes: state.selectedSuffixes,
+      sources: state.sources,
+    });
+    renderPool($("builder-pool-view"), pool, true);
+  }
+
+  async function loadBasesForClass(itemClass) {
+    if (!state.basesByClass[itemClass]) {
+      const data = await apiGet(`/api/bases?item_class=${encodeURIComponent(itemClass)}`);
+      state.basesByClass[itemClass] = data.bases || [];
+    }
+    const bases = state.basesByClass[itemClass];
+    const baseSelect = $("builder-base");
+    baseSelect.innerHTML = "";
+    bases.forEach((b) => {
+      const opt = document.createElement("option");
+      opt.value = b.name;
+      opt.textContent = `${b.name} (drop lvl ${b.drop_level})`;
+      baseSelect.appendChild(opt);
+    });
+    state.selectedBase = bases[0]?.name || null;
+
+    const meta = getCurrentClassMeta();
+    const supportsInf = Boolean(meta?.supports_influences);
+    const infContainer = $("influences-container");
+    infContainer.classList.toggle("disabled", !supportsInf);
+    infContainer.querySelectorAll('input[name="influence"]').forEach((cb) => {
+      cb.disabled = !supportsInf;
+      if (!supportsInf) cb.checked = false;
+    });
+    if (!supportsInf) state.influences = [];
+  }
+
+  async function initBuilder() {
+    state.catalog = await apiGet("/api/catalog");
+    const classSelect = $("builder-class");
+    classSelect.innerHTML = "";
+
+    const byCategory = {};
+    Object.values(state.catalog.classes || {}).forEach((meta) => {
+      const cat = meta.category || "other";
+      if (!byCategory[cat]) byCategory[cat] = [];
+      byCategory[cat].push(meta);
+    });
+
+    Object.keys(byCategory).forEach((cat) => {
+      const group = document.createElement("optgroup");
+      group.label = CATEGORY_LABELS[cat] || cat;
+      byCategory[cat]
+        .sort((a, b) => a.item_class.localeCompare(b.item_class))
+        .forEach((meta) => {
+          const opt = document.createElement("option");
+          opt.value = meta.item_class;
+          opt.textContent = `${meta.item_class} (${meta.max_prefixes}P/${meta.max_suffixes}S)`;
+          group.appendChild(opt);
+        });
+      classSelect.appendChild(group);
+    });
+
+    const firstClass = Object.keys(state.catalog.classes || {})[0];
+    if (firstClass) {
+      state.selectedClass = firstClass;
+      classSelect.value = firstClass;
+      await loadBasesForClass(firstClass);
+      renderSelectedMods();
+      await refreshBuilderPool();
+    }
+  }
+
+  function bindEvents() {
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchMode(btn.dataset.mode));
+    });
+
+    document.querySelectorAll("[data-sample]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("paste-input").value = SAMPLES[btn.dataset.sample] || "";
+        handleParse();
+      });
+    });
+
+    $("btn-parse").addEventListener("click", handleParse);
+    $("btn-clear-paste").addEventListener("click", () => {
+      $("paste-input").value = "";
+      $("paste-result").classList.add("hidden");
+      $("paste-error").classList.add("hidden");
+    });
+
+    $("builder-class").addEventListener("change", async (e) => {
+      state.selectedClass = e.target.value;
+      state.selectedPrefixes = [];
+      state.selectedSuffixes = [];
+      await loadBasesForClass(state.selectedClass);
+      renderSelectedMods();
+      await refreshBuilderPool();
+    });
+
+    $("builder-base").addEventListener("change", async (e) => {
+      state.selectedBase = e.target.value;
+      await refreshBuilderPool();
+    });
+
+    $("builder-ilvl").addEventListener("input", async (e) => {
+      state.ilvl = Math.max(1, Math.min(100, Number(e.target.value) || 1));
+      await refreshBuilderPool();
+    });
+
+    document.querySelectorAll('input[name="influence"]').forEach((cb) => {
+      cb.addEventListener("change", async () => {
+        state.influences = Array.from(
+          document.querySelectorAll('input[name="influence"]:checked')
+        ).map((el) => el.value);
+        await refreshBuilderPool();
+      });
+    });
+
+    document.querySelectorAll('input[name="source"]').forEach((cb) => {
+      cb.addEventListener("change", async () => {
+        state.sources = Array.from(
+          document.querySelectorAll('input[name="source"]:checked')
+        ).map((el) => el.value);
+        await refreshBuilderPool();
+      });
+    });
+
+    $("btn-reset-builder").addEventListener("click", async () => {
+      state.selectedPrefixes = [];
+      state.selectedSuffixes = [];
+      renderSelectedMods();
+      await refreshBuilderPool();
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    bindEvents();
+    try {
+      await initBuilder();
+    } catch (err) {
+      console.error("Erro ao inicializar catálogo:", err);
+    }
+  });
+})();
